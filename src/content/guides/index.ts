@@ -120,7 +120,7 @@ export const guides: ArticleMeta[] = [
       "Check if GoHighLevel is down on the official status page, tell an outage from an account problem, fix loading and login issues, and reach GHL support.",
     summary: "How to check HighLevel's status page, tell an outage from an account problem, fix loading and login issues and contact support.",
     published: "2026-10-29",
-    updated: "2026-10-29",
+    updated: "2026-12-01",
     faqs: [
       { q: "Is GoHighLevel down right now?", a: "Check HighLevel's official status page at status.gohighlevel.com. It shows whether all services are online, the uptime of each part of the platform and any incidents reported today." },
       { q: "Why is GoHighLevel not loading for me when it works for others?", a: "The cause is usually local: stored site data or cookies, a browser extension, a VPN or web protection software, or your user's access. Try an incognito window and a different network first." },
