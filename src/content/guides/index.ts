@@ -54,7 +54,7 @@ export const guides: ArticleMeta[] = [
       "A step-by-step plan to move funnels, contacts, products and email sequences from ClickFunnels to GoHighLevel, with checks so nothing is lost.",
     summary: "The order of work for a ClickFunnels to GHL move: inventory, custom fields, contacts, pages, checkout, sequences, testing and cut-over.",
     published: "2026-10-26",
-    updated: "2026-10-26",
+    updated: "2026-11-30",
     faqs: [
       { q: "Can I import ClickFunnels funnels into GoHighLevel?", a: "GHL can import ClickFunnels pages by URL, one page at a time. Results vary, and some pages need rebuilding." },
       { q: "How do I move contacts from ClickFunnels to GHL?", a: "Export contacts from ClickFunnels as a CSV, create any custom fields in GHL first, then import the file and map every column. Tag the batch so you can check it afterwards." },

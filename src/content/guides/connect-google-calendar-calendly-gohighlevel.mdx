@@ -127,7 +127,23 @@ Coming from ClickFunnels as well? Our [ClickFunnels migration guide](/guides/mig
 
 ## What we see in real accounts
 
-<mark className="todo">[[EXPERIENCE: When you connect a client's Google Calendar or Calendly to GoHighLevel, what goes wrong most often (double bookings, events not showing, bookings missing from Google, workflows firing twice)? And do you usually keep clients on Calendly or move them to GoHighLevel calendars, and why?]]</mark>
+The Calendly problem we fix most is duplicate bookings. The booking reaches GoHighLevel two ways at once: the native integration or Zapier, plus a webhook someone added later. Each path creates or updates the contact and starts the booking workflow, so the lead gets two confirmation texts and two emails, and sometimes ends up with two opportunities in the pipeline. The fix is to pick one path. On one account we sent Calendly's `invitee.created` webhook into its own GoHighLevel workflow and made sure nothing else was pushing bookings in.
+
+A reschedule or cancellation can also arrive looking like a brand-new booking. Calendly sends a cancel for the old time and a create for the new one, so a workflow that only listens for "created" treats a reschedule as a second appointment. We handle cancels and reschedules as separate events.
+
+Double bookings from calendar sync usually come down to setup:
+
+- The client connected Google but didn't pick the right calendar to check for conflicts, so personal events or a second work calendar don't block slots.
+- Google is connected under one team member, but bookings go to a different user or a round robin.
+- The time zones in the sub-account, the calendar settings and the Google account don't match. Slots show an hour off, or someone books a time the client thinks is taken.
+
+When appointments stop showing up, the integration has usually disconnected quietly after an expired Google token or a password change, or events are syncing one way only. Everything looks fine until the client says "I never saw that appointment." We check the sync status after setup and again after the first few real bookings.
+
+AI booking adds one more risk. On a mortgage client's n8n booking bot, the bot could book a second appointment for someone who already had one. We fixed that by passing an "Appointment Booked Already" flag from GoHighLevel into the bot and having it check real free slots from the calendar instead of guessing.
+
+We move clients to GoHighLevel calendars when we can. The booking, contact, pipeline stage, reminders and no-show follow-ups all live in one place, and a booking fires the workflow directly, with no webhook or Zapier in the middle to break or fire twice. Reminders use GoHighLevel's appointment time fields, so the times are always right, and reschedules and no-shows update the same appointment.
+
+We keep Calendly when the client is attached to it, it's tied to other tools they use, or their team won't change how they work. Then Calendly becomes the single source of bookings, connected one way only, and we build the GoHighLevel side around its webhook events.
 
 ## Want your calendars connected for you?
 
