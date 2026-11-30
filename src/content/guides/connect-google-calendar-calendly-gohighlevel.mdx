@@ -1,0 +1,147 @@
+<p className="answer">To connect Google Calendar or Calendly to GoHighLevel, open Calendars in the sub-account, click Calendar Settings, go to the Connections tab and click + Add New. Each user connects their own account. Google can receive your GoHighLevel bookings and block busy times. Calendly syncs one way only, pulling its bookings into GoHighLevel as appointments.</p>
+
+Below: how each connection works, the steps for Google and for Calendly, what syncs in each direction, the Calendly workflow triggers, and fixes for the most common sync errors. Every step comes from HighLevel's help center, checked on 30 November 2026.
+
+## Should you connect Google Calendar or Calendly to GoHighLevel?
+
+Connect Google Calendar if you want GoHighLevel to take the bookings and keep your Google calendar in step. Connect Calendly if you want to keep booking through Calendly and still get those appointments, contacts and workflows in GoHighLevel. You can also use both, with Google as the linked calendar and Calendly added as a conflict calendar.
+
+| | Google Calendar | Calendly |
+| --- | --- | --- |
+| Sync direction | GoHighLevel bookings can be written to Google, and Google events come back in | One way: Calendly into GoHighLevel |
+| Can it be the Linked Calendar (where bookings go)? | Yes | No. Conflict calendar only |
+| Blocks busy times in GoHighLevel | Yes, for events marked Busy | Yes, when added as a conflict calendar |
+| Creates contacts | Only with Two-Way Sync on | Yes, from the guest's name and email |
+| Cancellations and reschedules | Written back to Google when write-back is on | Not updated in GoHighLevel's synced appointments |
+| Plan needed | Any Google or Google Workspace account | Calendly Standard, Teams or Enterprise |
+
+Outlook and iCloud connect from the same Connections tab and can also be the Linked Calendar.
+
+## How do you connect Google Calendar to GoHighLevel?
+
+Each user connects their own Google account from Calendars &gt; Calendar Settings &gt; Connections. HighLevel ties the connection to the user, not the business, so one person can't connect a calendar for someone else. You have to grant full read and write calendar access, or bookings won't sync back to Google.
+
+1. In the sub-account, open **Calendars** from the left menu and click **Calendar Settings** in the top right.
+2. Open the **Connections** tab and click **+ Add New**.
+3. Click **Connect** next to Google Calendar and choose the Google account. Gmail and Google Workspace accounts both work.
+4. Accept every permission Google asks for: Calendar (read and write), profile and email.
+5. Under **Linked Calendar**, click **Add**, choose the Google calendar that should receive bookings and click **Save**.
+6. Turn on **Write Back Appointments** on that linked calendar so new GoHighLevel bookings appear in Google.
+7. Add any other calendars, such as a personal one, as **conflict calendars** so their busy times block new bookings.
+8. Book a test appointment from your booking link and check it shows up in Google.
+
+HighLevel says not to use "login as" to connect another user's Google account. Each person signs in with their own account. If you're setting up the account from scratch, our [GoHighLevel setup guide](/guides/how-to-set-up-gohighlevel) covers creating the booking calendar first.
+
+## What is the difference between a linked calendar and a conflict calendar?
+
+The linked calendar is the one outside calendar that GoHighLevel syncs bookings with, and each user picks one. Conflict calendars are only checked for busy time, so overlapping slots show as unavailable. HighLevel adds the linked calendar as a conflict calendar by default, and you can add more.
+
+| | Linked calendar | Conflict calendar |
+| --- | --- | --- |
+| How many | One per user | As many as you need |
+| GoHighLevel bookings written to it | Yes, with Write Back Appointments on | No |
+| Blocks booking slots | Yes (it's a conflict calendar by default) | Yes |
+| Which events block time | Events marked Busy | Events marked Busy |
+| Providers | Google, Outlook, iCloud | Google, Outlook, iCloud, Calendly |
+
+Events marked Free in Google are read but don't block anything. With the default sync, Google events come into GoHighLevel as blocked time with no contact and no workflow. With **Two-Way Sync** turned on, they come in as appointments, a contact is created for each guest, and workflows can trigger.
+
+When write-back is on, cancellations and reschedules in GoHighLevel also update Google. Marking an appointment Showed or No Show does not.
+
+## How do you connect Calendly to GoHighLevel?
+
+Connect Calendly from the same Connections tab: click + Add New, choose Calendly, sign in, tick the calendars to sync and save. You need a paid Calendly plan (Standard, Teams or Enterprise). On connecting, HighLevel imports upcoming events and past events from the last 180 days.
+
+1. Go to **Calendars &gt; Calendar Settings** and open the **Connections** tab.
+2. Click **+ Add New**, choose **Calendly** and click **Connect**.
+3. Enter your Calendly email and click **Continue**, or sign in with Google or Microsoft if that's how you log in to Calendly.
+4. Select the Calendly calendars to sync, tick the consent box and click **Save**.
+5. If your Calendly booking form asks for a phone number, choose which field to map it from, or pick **Do not sync**.
+6. Book a test in Calendly and check the appointment and contact appear in GoHighLevel.
+
+Free and Essentials Calendly plans aren't supported. A Calendly trial works, but the sync stops when the trial ends unless you upgrade. Each user can connect one Calendly account per sub-account, though one Calendly account can be shared across several users or sub-accounts.
+
+## What syncs from Calendly into GoHighLevel?
+
+New Calendly bookings arrive in GoHighLevel in real time or close to it, as appointments with a contact attached. HighLevel syncs the date and time, guest name and email, the event title, the source and the phone number. Cancellations and reschedules made in Calendly don't update the synced appointment, and nothing goes back to Calendly.
+
+| Syncs into GoHighLevel | Doesn't sync |
+| --- | --- |
+| Event date and time | Cancellations and reschedules |
+| Guest name and email (creates or updates the contact) | Calendly Q&A answers and custom fields, other than phone |
+| Event title and the Calendly calendar it came from | Notes and attachments |
+| Phone number from the location or a mapped form field | Events from more than 180 days before you connected |
+| Source marked as Calendly | Anything created in GoHighLevel (nothing goes back to Calendly) |
+
+Imported past events don't trigger workflows. Only future bookings do. For a personal Calendly link, the user who connected it owns the appointment. For a shared Calendly event, HighLevel assigns one of the connected users at random.
+
+If you deselect a Calendly calendar and select it again later, HighLevel doesn't backfill the bookings you missed in between.
+
+## Can GoHighLevel workflows react to Calendly bookings?
+
+Yes. HighLevel has a Calendly app inside workflows with five triggers and nine actions. All of them are premium workflow components, so they use premium action credits. Connect it from a workflow by searching Calendly in the Apps tab and clicking Connect your account, then approve access in Calendly.
+
+| Calendly triggers | When it fires |
+| --- | --- |
+| Invitee created | Instantly when someone books |
+| Invitee canceled | Instantly when someone cancels |
+| Invitee no show created | Instantly when a no-show is marked |
+| New routing form submission | Instantly |
+| Event cancelled | Checked every 5 minutes |
+
+The actions are Create one-off meeting, Book meeting for invitee, Find event, Cancel an event, Mark invitee as no show, Create contact, Find contact, Update contact and Find user.
+
+A reschedule in Calendly fires two triggers: Invitee canceled for the old time and Invitee created for the new one. HighLevel suggests adding a wait step before any cancellation follow-up, so a rescheduled lead doesn't get a "sorry you cancelled" message. If a workflow still doesn't fire, our [workflow not triggering guide](/guides/ghl-workflow-not-triggering) walks through the checks.
+
+## Why isn't my Google Calendar syncing with GoHighLevel?
+
+Most sync problems come from missing permissions, an expired connection, or the wrong calendar settings. Check Settings &gt; Integrations for a missing-permissions warning and click Reconnect, then confirm the right calendar is chosen as the linked calendar with sync and write-back turned on.
+
+| Problem | Fix from HighLevel's help center |
+| --- | --- |
+| "You need to have writer access" error | The calendar owner shares it with the connected Google account and sets permission to "Make changes to events" |
+| Google account missing in Connections | Click **+ Add New** and connect the same Google account again, granting every permission |
+| Events not showing in GoHighLevel | Edit the linked calendar and turn on **Sync Events** |
+| Slots still bookable during busy time | Edit the conflict calendar and turn on **Use as Conflict Calendar** |
+| Bookings not appearing in Google | Edit the linked calendar and turn on **Write Back Appointments** |
+| Duplicate events in Google | Turn off write-back on secondary calendars, or unlink the extras |
+| Red banner on the connection | **Settings &gt; Calendars &gt; Connections**, then **Reconnect** |
+
+HighLevel lists token expiry, a deleted calendar and revoked permissions as the usual causes of a broken sync, and recommends reconnecting after a Google password change. Appointments booked while the connection was down sync once you reconnect.
+
+## How do you move from Calendly to GoHighLevel calendars?
+
+Nothing moves across automatically. You rebuild each Calendly event type as a GoHighLevel calendar, recreate availability, buffers and payment settings, connect Google or Outlook as each user's linked calendar, then export Calendly contacts to CSV and import them. Replace every Calendly link on your site and emails last.
+
+1. List every Calendly event type with its duration, availability, buffers, minimum notice and daily limit.
+2. Add any missing team members in GoHighLevel.
+3. Recreate each event type under **Calendars &gt; Calendar Settings** as a new calendar.
+4. Connect each user's Google or Outlook calendar as their linked calendar.
+5. Rebuild Calendly booking questions as custom fields on a GoHighLevel form.
+6. Connect Stripe in GoHighLevel and turn on payments for paid calendars. HighLevel warns that paid Calendly event types become free once Stripe is disconnected there, so switch the links over first.
+7. Rebuild reminders and follow-ups as GoHighLevel workflows.
+8. Export Calendly contacts to CSV and import them into GoHighLevel.
+9. Swap every Calendly link on your website and in your emails for the new GoHighLevel booking links.
+
+Coming from ClickFunnels as well? Our [ClickFunnels migration guide](/guides/migrate-clickfunnels-to-gohighlevel) covers moving funnels, contacts and sequences in the right order.
+
+## What we see in real accounts
+
+<mark className="todo">[[EXPERIENCE: When you connect a client's Google Calendar or Calendly to GoHighLevel, what goes wrong most often (double bookings, events not showing, bookings missing from Google, workflows firing twice)? And do you usually keep clients on Calendly or move them to GoHighLevel calendars, and why?]]</mark>
+
+## Want your calendars connected for you?
+
+Connecting a calendar takes a few clicks. Getting every user's linked and conflict calendars right, the workflows firing once per booking, and old Calendly links replaced takes longer. Our [integrations service](/services/integrations) connects and fixes GoHighLevel calendar setups, and our [GHL setup service](/services/ghl-setup) builds booking calendars from scratch.
+
+## Sources
+
+All checked on 30 November 2026.
+
+- [Integrating Google with HighLevel Calendars](https://help.gohighlevel.com/support/solutions/articles/155000002369-integrating-google-with-highlevel-calendars), HighLevel help center, last modified 11 November 2026: connection steps, permissions, per-user connections and broken-sync causes.
+- [Setting Up Linked Calendars & Conflict Calendars](https://help.gohighlevel.com/support/solutions/articles/155000002374-setting-up-linked-calendars-conflict-calendars), help center, last modified 8 July 2026: linked vs conflict calendars, sync modes, write-back and troubleshooting.
+- [Troubleshoot a Missing Google Calendar Account in HighLevel](https://help.gohighlevel.com/support/solutions/articles/48001184594-no-google-accounts-added-in-integrations-settings-yet-even-if-google-account-is-connected-as-the-user), help center, last modified 15 September 2026: reconnecting and missing permissions.
+- [Google Calendar Writer Access Error](https://help.gohighlevel.com/support/solutions/articles/48001064575-google-calendar-writer-access-error), help center, last modified 22 August 2022: writer access error and fix.
+- [Integrate Calendly with HighLevel Calendars](https://help.gohighlevel.com/support/solutions/articles/155000002373-integrate-calendly-with-highlevel-calendars), help center, last modified 2 November 2026: connection steps, supported Calendly plans, 180-day import and limits.
+- [How Calendly Syncs With HighLevel Calendars](https://help.gohighlevel.com/support/solutions/articles/155000005050-how-calendly-syncs-with-highlevel-calendars), help center, last modified 13 August 2026: what syncs, contacts and appointment owners.
+- [Calendly - Workflow Actions & Triggers](https://help.gohighlevel.com/support/solutions/articles/155000008110-calendly-workflow-actions-triggers), help center, last modified 18 June 2026: triggers, actions, premium credits and reschedules.
+- [Calendly to HighLevel (Migration Guide)](https://help.gohighlevel.com/support/solutions/articles/155000003308-calendly-to-highlevel-migration-guide-), help center, last modified 23 December 2025: migration steps and the Stripe warning.
