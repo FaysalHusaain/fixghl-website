@@ -54,7 +54,7 @@ export const guides: ArticleMeta[] = [
       "A step-by-step plan to move funnels, contacts, products and email sequences from ClickFunnels to GoHighLevel, with checks so nothing is lost.",
     summary: "The order of work for a ClickFunnels to GHL move: inventory, custom fields, contacts, pages, checkout, sequences, testing and cut-over.",
     published: "2026-10-26",
-    updated: "2026-10-26",
+    updated: "2026-11-30",
     faqs: [
       { q: "Can I import ClickFunnels funnels into GoHighLevel?", a: "GHL can import ClickFunnels pages by URL, one page at a time. Results vary, and some pages need rebuilding." },
       { q: "How do I move contacts from ClickFunnels to GHL?", a: "Export contacts from ClickFunnels as a CSV, create any custom fields in GHL first, then import the file and map every column. Tag the batch so you can check it afterwards." },
@@ -312,6 +312,29 @@ export const guides: ArticleMeta[] = [
       { href: "/glossary/agency-vs-location", label: "Agency vs location in GHL" },
       { href: "/guides/how-much-does-gohighlevel-cost", label: "How much does GoHighLevel cost?" },
       { href: "/guides/ghl-workflow-not-triggering", label: "GoHighLevel workflow not triggering: how to fix it" },
+    ],
+  },
+  {
+    slug: "connect-google-calendar-calendly-gohighlevel",
+    title: "How to connect Google Calendar or Calendly to GoHighLevel",
+    metaTitle: "Connect Google Calendar or Calendly to GoHighLevel",
+    description:
+      "Connect Google Calendar or Calendly to GoHighLevel: setup steps, linked vs conflict calendars, what syncs each way, Calendly triggers and sync fixes.",
+    summary: "Google Calendar and Calendly in GHL: connection steps, linked vs conflict calendars, write-back, what Calendly syncs, workflow triggers and sync fixes.",
+    published: "2026-11-30",
+    updated: "2026-11-30",
+    ctaLine: "Calendars double-booking or not syncing? We'll connect and test them with you. The first 30-minute call is free.",
+    faqs: [
+      { q: "Where do I connect Google Calendar in GoHighLevel?", a: "In the sub-account, open Calendars, click Calendar Settings, go to the Connections tab and click + Add New, then Connect next to Google Calendar. Each user connects their own Google account and grants read and write access." },
+      { q: "Does Calendly sync both ways with GoHighLevel?", a: "No. HighLevel says Calendly syncs one way, from Calendly into GoHighLevel. Cancellations and reschedules made in Calendly don't update the synced appointment, and nothing created in GoHighLevel goes back to Calendly." },
+      { q: "Which Calendly plan do I need to connect it to GoHighLevel?", a: "HighLevel supports Calendly Standard, Teams and Enterprise. Free and Essentials plans aren't supported, and a trial connection stops when the Calendly trial ends." },
+      { q: "Why are my GoHighLevel bookings not showing in Google Calendar?", a: "Write-back is usually off. Edit the linked calendar in Calendar Settings and turn on Write Back Appointments. Also check that the connected Google account has writer access to that calendar." },
+    ],
+    related: [
+      { href: "/services/integrations", label: "GoHighLevel integrations" },
+      { href: "/guides/how-to-set-up-gohighlevel", label: "How to set up GoHighLevel" },
+      { href: "/guides/ghl-workflow-not-triggering", label: "GoHighLevel workflow not triggering: how to fix it" },
+      { href: "/guides/migrate-clickfunnels-to-gohighlevel", label: "How to migrate from ClickFunnels to GoHighLevel" },
     ],
   },
   {
