@@ -27,8 +27,8 @@ export type Service = {
   youSend?: string[];
   youGet?: string[];
   failures?: { intro: string; items: { title: string; body: string }[] }; // "Common workflow failures we fix"
-  realAccounts?: string; // "What we see in real accounts"; a [[TODO: ...]] until Faysal writes it
-  screenshots?: string[]; // [[TODO: ...]] placeholders for real screenshots (no stock or AI images)
+  realAccounts?: string; // "What we see in real accounts", from our own projects; the section is hidden when empty
+  screenshots?: string[]; // real screenshots only (no stock or AI images); shown in the real-accounts section
   relatedGuides: string[];
   related: string[];
   parent?: string;
@@ -82,11 +82,6 @@ export const services: Service[] = [
         { title: "Calendar and payment events", body: "Appointment and payment triggers fire at different moments from form triggers, so a reminder or receipt workflow ends up listening for the wrong event." },
       ],
     },
-    realAccounts: "[[TODO: Faysal to write 3 to 5 sentences on the workflow failures we fix most often, from our own projects.]]",
-    screenshots: [
-      "[[TODO: screenshot of a workflow execution log showing the failed step, client details blurred]]",
-      "[[TODO: screenshot of a trigger's filters before and after a fix]]",
-    ],
     process: commonProcess("Fix and test"),
     timeline: "",
     questions: [
@@ -191,12 +186,6 @@ export const services: Service[] = [
       "Onboarding and member access that start after payment",
       "A recorded walkthrough of your account",
       "14 days of free changes after launch, then a 90-day build guarantee",
-    ],
-    realAccounts: "[[TODO: Faysal to write 3 to 5 sentences on what we see in coaches' GoHighLevel accounts, from our own projects.]]",
-    screenshots: [
-      "[[TODO: screenshot of a discovery-call calendar built in GHL, client details blurred]]",
-      "[[TODO: screenshot of the no-show recovery workflow]]",
-      "[[TODO: screenshot of a coaching pipeline from application to client]]",
     ],
     timeline: "",
     questions: [
@@ -322,12 +311,6 @@ export const services: Service[] = [
       "301 redirects for every changed URL",
       "A recorded walkthrough of your new setup",
       "14 days of free changes after launch, then a 90-day build guarantee",
-    ],
-    realAccounts: "[[TODO: Faysal to write 3 to 5 sentences on what breaks most often in real ClickFunnels to GoHighLevel migrations, from our own projects.]]",
-    screenshots: [
-      "[[TODO: screenshot of a ClickFunnels page next to the same page rebuilt in GHL, client details blurred]]",
-      "[[TODO: screenshot of a GHL two-step order form with the order bump switched on]]",
-      "[[TODO: screenshot of the URL redirects list in GHL after a migration]]",
     ],
     timeline: "",
     questions: [
