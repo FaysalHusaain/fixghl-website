@@ -21,6 +21,14 @@ export type Service = {
   questions: QA[]; // questions to ask before hiring, answered from our side
   faqs: QA[];
   moves?: { item: string; how: string }[]; // migrations only
+  guarantee?: string; // shown under the price line in the first screen; must match /pricing
+  minPrice?: number; // the visible "From $X", for the Service schema offer
+  weeks?: { stage: string; body: string }[]; // week-by-week process, replaces the four common stages
+  youSend?: string[];
+  youGet?: string[];
+  failures?: { intro: string; items: { title: string; body: string }[] }; // "Common workflow failures we fix"
+  realAccounts?: string; // "What we see in real accounts"; a [[TODO: ...]] until Faysal writes it
+  screenshots?: string[]; // [[TODO: ...]] placeholders for real screenshots (no stock or AI images)
   relatedGuides: string[];
   related: string[];
   parent?: string;
@@ -39,12 +47,14 @@ export const services: Service[] = [
     path: "/services/ghl-fixes",
     name: "GHL fixes",
     symptom: "Something in GHL is broken",
-    h1: "GoHighLevel fixes and troubleshooting",
-    metaTitle: "GoHighLevel Fixes & Troubleshooting | FixGHL",
+    h1: "GoHighLevel workflow fixes and troubleshooting",
+    metaTitle: "GoHighLevel Workflow Fix Service | From $99 | FixGHL",
     metaDescription:
       "Workflows not firing, emails in spam, bookings missed? FixGHL finds the cause in your GoHighLevel account and fixes it. Book a free 30-minute call.",
     answer:
       "GHL fixes is our troubleshooting service for GoHighLevel accounts that have stopped doing what they should. We find the cause of broken workflows, missed bookings, email deliverability problems and failed integrations, fix it at the source, and document what changed. It suits coaches, agencies and local businesses already running on GHL.",
+    guarantee: "Fixed price before we start. If we can't fix it, you get a full refund.",
+    minPrice: 99,
     fragment: "workflow",
     problems: [
       "A workflow that worked last month now enrolls nobody, or enrolls the same contact twice.",
@@ -60,6 +70,23 @@ export const services: Service[] = [
       { title: "A regression check", body: "We test the paths around the fix so the change does not break a neighboring automation." },
       { title: "Written notes", body: "A short record of what was wrong, what we changed and how to spot it next time." },
     ],
+    failures: {
+      intro: "These are the causes we check first in a workflow that has stopped working. Our [guide to a GoHighLevel workflow that is not triggering](/guides/ghl-workflow-not-triggering) walks through each one if you would rather check it yourself.",
+      items: [
+        { title: "Trigger filters no contact can meet", body: "Every filter on a trigger has to be true at once. One filter on a tag that a later step adds, or on a form that was deleted, stops every enrollment." },
+        { title: "Re-entry switched off", body: "A contact who has been through the workflow once will not enter again. That is right for a welcome sequence and wrong for a booking reminder." },
+        { title: "A workflow that was never published", body: "Draft workflows ignore live events, and events that happened while the workflow was in draft are not replayed." },
+        { title: "Missing inputs", body: "SMS needs a valid phone number and a sending number, and email needs an address and a sending domain. Contacts on Do Not Disturb are skipped." },
+        { title: "Duplicate contacts", body: "The event lands on a duplicate record, so the contact you are watching never enrolls, or one person gets two sets of messages." },
+        { title: "Webhooks", body: "An inbound webhook sends incomplete data, or an outbound webhook action errors. The execution log shows which step failed." },
+        { title: "Calendar and payment events", body: "Appointment and payment triggers fire at different moments from form triggers, so a reminder or receipt workflow ends up listening for the wrong event." },
+      ],
+    },
+    realAccounts: "[[TODO: Faysal to write 3 to 5 sentences on the workflow failures we fix most often, from our own projects.]]",
+    screenshots: [
+      "[[TODO: screenshot of a workflow execution log showing the failed step, client details blurred]]",
+      "[[TODO: screenshot of a trigger's filters before and after a fix]]",
+    ],
     process: commonProcess("Fix and test"),
     timeline: "",
     questions: [
@@ -72,6 +99,12 @@ export const services: Service[] = [
       { q: "Do you fix GHL email deliverability?", a: "Yes. We check the sending domain, SPF, DKIM and DMARC records, list hygiene and sending patterns, then fix what is wrong and set up a sensible warm-up." },
       { q: "How quickly can you start?", a: "Tell us how urgent it is when you book. We confirm on the call when we can start, and the start date goes into your written quote." },
       { q: "What does a fix cost?", a: "Fixes start at $99 and are fixed in 1–3 business days. You get a fixed price before we start, and if we can't fix it, you get a full refund. [See our full pricing page](/pricing)" },
+      { q: "Why does my GoHighLevel workflow run twice for the same contact?", a: "Usually because the contact exists twice, two workflows listen for the same event, or re-entry lets the same event start it again. We check enrollment history to see which one it is." },
+      { q: "Why did my workflow start but stop part way?", a: "The execution log shows where it stopped. The usual causes are an If/Else branch with no actions, a wait step that is still waiting, a send that failed for lack of a phone number or email, or a goal that ended the workflow by design." },
+      { q: "Can you fix workflows someone else built?", a: "Yes. We read the workflow and its execution logs, find what each part is meant to do, fix what is broken and leave notes so the next person can follow it." },
+      { q: "Can you fix webhooks and Zapier connections?", a: "Yes. We trace the data from the sending tool to the workflow, find the step where it fails and fix it there. Bigger integration work falls under our [integrations service](/services/integrations)." },
+      { q: "What if you can't find the cause?", a: "On a Quick Fix, you get a full refund. If the cause sits outside GoHighLevel, such as a form on another platform, we tell you where it is and what it would take to fix." },
+      { q: "Do I need to share my password?", a: "No. You add us as a user on the sub-account, and you can remove us the day the job is done." },
     ],
     relatedGuides: ["ghl-workflow-not-triggering", "ghl-emails-going-to-spam", "is-gohighlevel-down"],
     related: ["automation", "integrations", "ghl-setup"],
@@ -114,6 +147,77 @@ export const services: Service[] = [
     ],
     relatedGuides: ["how-to-set-up-gohighlevel", "ghl-emails-going-to-spam", "ghl-workflow-not-triggering"],
     related: ["automation", "funnels-websites", "migrations"],
+  },
+  {
+    slug: "gohighlevel-for-coaches",
+    path: "/services/gohighlevel-for-coaches",
+    name: "GHL for coaches",
+    symptom: "Running a coaching business on GHL",
+    h1: "GoHighLevel setup for coaches",
+    metaTitle: "GoHighLevel for Coaches: Setup Service | From $697 | FixGHL",
+    metaDescription:
+      "GoHighLevel built for coaches: application funnels, discovery-call booking, no-show follow-up, nurture, Stripe and memberships. From $697, live in 7–14 days.",
+    answer:
+      "GoHighLevel for coaches is our GHL Setup offer built around how a coaching business sells: an application funnel, a discovery-call calendar, reminders and no-show follow-up, nurture emails, Stripe checkout and a members area for your program. We build it in your account, test it with test bookings and payments, and hand it over with a recorded walkthrough.",
+    guarantee: "50% to start, 50% once it's live and you've approved it. 14 days of free changes after launch, then a 90-day build guarantee.",
+    minPrice: 697,
+    fragment: "calendar",
+    problems: [
+      "Applications arrive by email or in a separate form tool, and you sort them by hand.",
+      "Discovery calls get booked, then people don't show up and nobody follows up.",
+      "Leads who aren't ready yet hear nothing from you until they have forgotten you.",
+      "After every sale, you take the payment and give access to the program by hand.",
+    ],
+    included: [
+      { title: "Application funnel", body: "An application page whose answers land on the contact record, with applicants you want to talk to sent straight to booking." },
+      { title: "Discovery-call booking", body: "A calendar with your availability, buffers and booking questions, plus confirmations and reminders by email and SMS." },
+      { title: "No-show recovery", body: "When a call is marked as a no-show, the contact gets a rebooking sequence and the opportunity moves to the right pipeline stage." },
+      { title: "Nurture", body: "Email follow-up for leads who aren't ready yet, which stops as soon as they book or buy." },
+      { title: "Stripe checkout", body: "Your Stripe account connected to GHL, with order forms for your programs, one-off or recurring." },
+      { title: "Onboarding and memberships", body: "After payment, an onboarding sequence and access to your course or members area in GHL Memberships." },
+    ],
+    process: commonProcess("Build"),
+    youSend: [
+      "A user on your GoHighLevel sub-account",
+      "Your offers, prices and the questions you ask applicants",
+      "Your calendar availability and call length",
+      "Access to connect your Stripe account",
+      "Access to your domain's DNS",
+    ],
+    youGet: [
+      "An application funnel and discovery-call calendar, tested with test bookings",
+      "Reminders, no-show recovery and nurture workflows, tested with fresh contacts",
+      "Stripe checkout tested with a test payment",
+      "Onboarding and member access that start after payment",
+      "A recorded walkthrough of your account",
+      "14 days of free changes after launch, then a 90-day build guarantee",
+    ],
+    realAccounts: "[[TODO: Faysal to write 3 to 5 sentences on what we see in coaches' GoHighLevel accounts, from our own projects.]]",
+    screenshots: [
+      "[[TODO: screenshot of a discovery-call calendar built in GHL, client details blurred]]",
+      "[[TODO: screenshot of the no-show recovery workflow]]",
+      "[[TODO: screenshot of a coaching pipeline from application to client]]",
+    ],
+    timeline: "",
+    questions: [
+      { q: "Will I be able to change it myself?", a: "Yes. You get a recorded walkthrough and written notes, and the first 14 days after launch include free changes." },
+      { q: "Can it work with my current website?", a: "Yes. The application form and booking calendar can sit on your current site or on GHL pages. We agree which in the quote." },
+      { q: "Who owns the account?", a: "You do. We build inside your GoHighLevel account and you keep full control after handover." },
+    ],
+    faqs: [
+      { q: "How much does a GoHighLevel setup for coaches cost?", a: "It starts at $697, the same as our GHL Setup, for a fixed price agreed before we start. Several programs, a large members area or a move from another platform cost more, and you get the full price in writing after the call. [See our full pricing page](/pricing)" },
+      { q: "How long does it take?", a: "Most coaching setups go live in 7 to 14 days. Your written quote confirms the timeline once we have seen what you need." },
+      { q: "Which GoHighLevel plan do I need?", a: "You need an active GoHighLevel account, which HighLevel bills directly, with plans from $97/month. We tell you on the call whether your plan covers what you want to run." },
+      { q: "Can GoHighLevel host my course or group program?", a: "Yes. GHL Memberships hosts courses and members areas, and we set up access so it starts after payment." },
+      { q: "Do you set up text message reminders?", a: "Yes. Texting US numbers needs an approved A2P 10DLC registration first. Our free [A2P 10DLC checklist](/resources/a2p-10dlc-checklist) shows what gets checked, and we help with the registration as part of the setup." },
+      { q: "What happens when someone misses a discovery call?", a: "When the call is marked as a no-show, the contact gets a rebooking sequence and the opportunity moves to the right pipeline stage." },
+      { q: "Can I take payments through GoHighLevel?", a: "Yes. We connect your Stripe account to GHL and set up order forms for your programs, one-off or recurring, then test them with a test payment." },
+      { q: "Can you move me from Kajabi or ClickFunnels?", a: "Yes. That is a migration rather than a setup, and it starts at $997. See our [Kajabi](/services/migrations/kajabi-to-ghl) and [ClickFunnels](/services/migrations/clickfunnels-to-ghl) migration pages." },
+      { q: "Do I need to give you my password?", a: "No. You add us as a user on your sub-account, and you can remove us the day the job is done." },
+      { q: "What support do I get after launch?", a: "The first 14 days after launch include free changes, and if anything we built breaks within 90 days of launch, we repair it free. For new requests, the GHL Care Plan covers up to 5 requests a month for $297/month." },
+    ],
+    relatedGuides: ["how-to-set-up-gohighlevel", "how-to-set-up-a2p-10dlc-gohighlevel", "connect-google-calendar-calendly-gohighlevel"],
+    related: ["ghl-setup", "automation", "funnels-websites"],
   },
   {
     slug: "migrations",
@@ -160,17 +264,20 @@ export const services: Service[] = [
     parent: "migrations",
     name: "ClickFunnels to GHL",
     symptom: "Moving from ClickFunnels",
-    h1: "ClickFunnels to GoHighLevel migration",
-    metaTitle: "ClickFunnels to GoHighLevel Migration | FixGHL",
+    h1: "ClickFunnels to GoHighLevel Migration Service",
+    metaTitle: "ClickFunnels to GoHighLevel Migration Service | From $997 | FixGHL",
     metaDescription:
-      "Move funnels, contacts, products and email sequences from ClickFunnels to GoHighLevel with a tested plan and no downtime. Book a free 30-minute call.",
+      "We move your funnels, checkout, contacts, sequences and members area from ClickFunnels to GoHighLevel. From $997, live in 2–3 weeks, tested before launch.",
     answer:
       "A ClickFunnels to GoHighLevel migration moves your funnel pages, contacts, products and follow-up sequences into GHL. Some pages can be imported by URL; the rest, plus automations and checkout, are rebuilt. We plan each asset, keep ClickFunnels live during the build and switch domains once everything is tested.",
+    guarantee: "50% to start, 50% once it's live and you've approved it. 14 days of free changes after launch, then a 90-day build guarantee.",
+    minPrice: 997,
     fragment: "funnel",
     problems: [
       "Your ClickFunnels bill has grown and GHL would cover the CRM, email and calendar too.",
       "Your funnels use order bumps and upsells that need rebuilding with care.",
       "Email sequences live in ClickFunnels and would stop when the account closes.",
+      "Your members area lives in ClickFunnels, and GHL's funnel importer does not bring it across.",
     ],
     included: [
       { title: "Funnel pages", body: "Pages imported with GHL's ClickFunnels importer where it works, rebuilt where it does not, and checked on mobile." },
@@ -179,21 +286,65 @@ export const services: Service[] = [
       { title: "Domain cut-over", body: "Your domain moved to GHL in a planned window, with redirects for any changed URLs." },
     ],
     moves: [
-      { item: "Funnel pages", how: "Imported page by page by URL where supported, otherwise rebuilt" },
-      { item: "Contacts", how: "CSV export and import with mapped fields and tags" },
-      { item: "Products and checkout", how: "Rebuilt in GHL and connected to Stripe" },
-      { item: "Email sequences and automations", how: "Rebuilt as GHL workflows" },
-      { item: "Membership content", how: "Moved into GHL memberships, with member access re-created" },
+      { item: "Funnel pages", how: "Imported one funnel step at a time with HighLevel's ClickFunnels importer, which works for ClickFunnels 1.0 and 2.0 funnels. Pages that do not come across cleanly are rebuilt, then checked on mobile. [HighLevel: import a funnel from ClickFunnels](https://help.gohighlevel.com/support/solutions/articles/48000980322-how-to-import-a-funnel-from-clickfunnels-)" },
+      { item: "Order bumps", how: "Rebuilt on GHL's two-step order form, which supports order bumps, then tested with a purchase. [HighLevel: two-step order form](https://help.gohighlevel.com/support/solutions/articles/48000980307)" },
+      { item: "Upsells and downsells", how: "Rebuilt as steps in the GHL funnel and tested end to end with a test purchase, as HighLevel's migration guide recommends. [HighLevel: ClickFunnels migration guide](https://help.gohighlevel.com/support/solutions/articles/155000003389-clickfunnels-to-highlevel-migration-guide-)" },
+      { item: "Products", how: "Exported from ClickFunnels as a CSV and imported under Payments > Products, or imported from Stripe. [HighLevel: ClickFunnels migration guide](https://help.gohighlevel.com/support/solutions/articles/155000003389-clickfunnels-to-highlevel-migration-guide-)" },
+      { item: "Stripe", how: "Your Stripe account connected to the GHL sub-account under Payments > Integrations. Existing recurring prices can be imported from Stripe instead of recreated. [HighLevel: connect Stripe](https://help.gohighlevel.com/support/solutions/articles/48000981400-how-to-connect-stripe-to-your-sub-account) · [import products from Stripe](https://help.gohighlevel.com/support/solutions/articles/48001202184-import-products-price-from-stripe)" },
+      { item: "Contacts", how: "Exported from ClickFunnels as a CSV and bulk imported, with counts and sample records checked against the original. [HighLevel: import contacts from a CSV](https://help.gohighlevel.com/support/solutions/articles/155000004432-importing-contacts-using-a-csv-file)" },
+      { item: "Tags", how: "Kept with each contact. GHL's CSV import can tag the contacts it imports, so we import tag groups in separate batches where needed. [HighLevel: import contacts from a CSV](https://help.gohighlevel.com/support/solutions/articles/155000004432-importing-contacts-using-a-csv-file)" },
+      { item: "Custom fields", how: "ClickFunnels 2.0 custom attributes become GHL custom fields. GHL only maps a CSV column to a field that already exists, so we create the fields before the import. [HighLevel: import contacts from a CSV](https://help.gohighlevel.com/support/solutions/articles/155000004432-importing-contacts-using-a-csv-file)" },
+      { item: "Email sequences", how: "Documented with their triggers, content and timing, then rebuilt as GHL workflows with the Send Email action. Broadcasts become email campaigns. [HighLevel: ClickFunnels migration guide](https://help.gohighlevel.com/support/solutions/articles/155000003389-clickfunnels-to-highlevel-migration-guide-)" },
+      { item: "Automations", how: "Each ClickFunnels workflow rebuilt as a GHL workflow with the matching trigger, then tested with fresh contacts." },
+      { item: "Courses and memberships", how: "Members areas do not import with the funnel importer, so we rebuild each course in GHL Memberships, re-create member access and test access and completion tracking. [HighLevel: import a funnel from ClickFunnels](https://help.gohighlevel.com/support/solutions/articles/48000980322-how-to-import-a-funnel-from-clickfunnels-)" },
+      { item: "Domains and 301 redirects", how: "Your domain connected to GHL in a planned window. Any URL that changes gets a 301 redirect, so old links and search traffic land on the right page. [HighLevel: 301 URL redirects](https://help.gohighlevel.com/support/solutions/articles/48001202713-how-to-setup-301-url-redirects)" },
+      { item: "Tracking pixels", how: "Page-level and site-wide tracking code added again in GHL and checked on every page. GHL leaves page-level tracking code off copied pages, so we never rely on copies. [HighLevel: add tracking code](https://help.gohighlevel.com/support/solutions/articles/48000980311-add-tracking-code-script-to-funnels-and-websites)" },
+      { item: "A/B tests", how: "Test results stay in ClickFunnels, so we record them first. The winning page becomes the control, and any test you still want runs again with GHL's split testing, which is on every plan. [HighLevel: split testing in funnels](https://help.gohighlevel.com/support/solutions/articles/48001230918-split-testing-in-funnels)" },
     ],
     process: commonProcess("Migrate and test"),
+    weeks: [
+      { stage: "Week 1", body: "We list every funnel, page, product, sequence and integration, export your contacts and products, connect Stripe and import or rebuild the funnel pages." },
+      { stage: "Week 2", body: "We rebuild checkout with bumps, upsells and downsells, turn each email sequence and automation into a GHL workflow, and rebuild courses and the members area." },
+      { stage: "Week 3", body: "We run test purchases and test contacts through everything, then move the domain, add 301 redirects and check every old link. ClickFunnels stays live until the switch." },
+    ],
+    youSend: [
+      "A login or team access to your ClickFunnels account",
+      "A user on your GoHighLevel sub-account",
+      "Access to connect your Stripe account",
+      "Access to your domain's DNS",
+      "A list of the funnels, products and sequences you still use",
+    ],
+    youGet: [
+      "Every funnel page live in GHL and checked on mobile",
+      "Checkout, bumps and upsells tested with test purchases",
+      "Contacts imported with their tags and custom fields, with counts checked",
+      "Email sequences and automations rebuilt as workflows and tested",
+      "301 redirects for every changed URL",
+      "A recorded walkthrough of your new setup",
+      "14 days of free changes after launch, then a 90-day build guarantee",
+    ],
+    realAccounts: "[[TODO: Faysal to write 3 to 5 sentences on what breaks most often in real ClickFunnels to GoHighLevel migrations, from our own projects.]]",
+    screenshots: [
+      "[[TODO: screenshot of a ClickFunnels page next to the same page rebuilt in GHL, client details blurred]]",
+      "[[TODO: screenshot of a GHL two-step order form with the order bump switched on]]",
+      "[[TODO: screenshot of the URL redirects list in GHL after a migration]]",
+    ],
     timeline: "",
     questions: [
       { q: "Can GHL import my ClickFunnels pages directly?", a: "GHL can import some pages by URL. Results vary by page and ClickFunnels version, so we test the import and rebuild pages that do not come across cleanly." },
       { q: "What happens to my order bumps and upsells?", a: "We rebuild them in GHL's order forms and one-click upsells, then run test purchases before going live." },
     ],
     faqs: [
-      { q: "How long does a ClickFunnels to GHL migration take?", a: "It depends on the number of funnels, products and sequences. We give you a timeline in the scoped quote after the call." },
+      { q: "How much does a ClickFunnels to GoHighLevel migration cost?", a: "Our migrations start at $997 for a fixed price agreed before we start. Accounts with many funnels, products or a large members area cost more, and you get the full price in writing after the call. You pay 50% to start and 50% once it's live and you've approved it. [See our full pricing page](/pricing)" },
+      { q: "How long does a ClickFunnels to GHL migration take?", a: "Most go live in 2 to 3 weeks. The number of funnels, products, sequences and courses sets the timeline, and your written quote confirms it." },
+      { q: "Will my funnels go down during the migration?", a: "We plan for no downtime. ClickFunnels stays live while we build in GHL, and the domain moves in a planned window once everything is tested. DNS changes can take a while to reach everyone, so we pick a quiet time." },
       { q: "Will I lose my ClickFunnels contacts?", a: "No. We export them with their tags and custom fields, import them into GHL and check counts and samples against the original." },
+      { q: "Does it matter if I'm on ClickFunnels 2.0 or ClickFunnels Classic?", a: "HighLevel's ClickFunnels importer works with funnels from both versions, one funnel step at a time. The two versions export contacts and products from different menus, so we plan the export steps for your version on the call." },
+      { q: "Can you move my ClickFunnels membership or courses?", a: "Yes, but they are rebuilt. ClickFunnels members areas do not import with the funnel importer, so we recreate each course in GHL Memberships, set up member access and test it before members are moved." },
+      { q: "Will I lose my Google rankings?", a: "We keep your URLs where we can and add a 301 redirect for every one that changes, then check each old link before the switch. That keeps old links and search traffic landing on live pages. We can't promise rankings, because search engines decide those." },
+      { q: "What happens to my Stripe subscriptions?", a: "Subscriptions are billed by your payment processor, not by your funnel pages. With your Stripe account connected to GHL, existing recurring prices can be imported from Stripe. We check on the call where each subscription runs, and the quote says whether it stays as it is or customers move to a GHL order form." },
+      { q: "Can GoHighLevel do order bumps and upsells?", a: "Yes. GHL's two-step order form supports order bumps, and upsells and downsells are rebuilt as funnel steps. We test every path with a test purchase before launch." },
+      { q: "Do my email sequences move automatically?", a: "No. Sequences and automations are rebuilt as GHL workflows. We copy over your emails and timing, then test each workflow with fresh contacts." },
     ],
     relatedGuides: ["migrate-clickfunnels-to-gohighlevel"],
     related: ["migrations", "funnels-websites", "automation"],

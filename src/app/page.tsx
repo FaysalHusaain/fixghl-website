@@ -62,6 +62,7 @@ const pains = [
 // Done-for-you work first, fixes after.
 const serviceItems: ServiceItem[] = ([
   { href: "/services/ghl-setup", name: "GHL setup", symptom: "A new account built properly: domains, email, calendars, pipelines" },
+  { href: "/services/gohighlevel-for-coaches", name: "GHL for coaches", symptom: "Application funnels, discovery calls, no-show follow-up and memberships" },
   { href: "/services/automation", name: "Workflows & automation", symptom: "Follow-up, reminders and pipeline moves that run without you" },
   { href: "/services/funnels-websites", name: "Funnels & websites", symptom: "Pages that work on phones and feed your CRM" },
   {
