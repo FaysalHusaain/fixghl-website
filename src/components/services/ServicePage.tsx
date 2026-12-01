@@ -14,7 +14,8 @@ import { testimonialFor } from "@/content/testimonials";
 import { QuoteCard } from "@/components/ui/Testimonials";
 import { servicePriceLine } from "@/content/pricing";
 
-const lower = (s: string) => (s.startsWith("GHL") || s.startsWith("SaaS") ? s : s.charAt(0).toLowerCase() + s.slice(1));
+// Lowercase the first letter for use mid-sentence, but never inside a brand name ("ClickFunnels to GHL", "Wix to GHL").
+const lower = (s: string) => (/^(GHL|SaaS|ClickFunnels|Wix|Kajabi|HubSpot)\b/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 
 export function ServicePage({ s }: { s: Service }) {
   const crumbs = [{ name: "Services", path: "/services" }];
@@ -30,7 +31,7 @@ export function ServicePage({ s }: { s: Service }) {
 
   return (
     <>
-      <JsonLd data={serviceSchema({ name: s.h1, description: s.answer, path: s.path, serviceType: s.name })} />
+      <JsonLd data={serviceSchema({ name: s.h1, description: s.answer, path: s.path, serviceType: s.name, minPrice: s.minPrice })} />
 
       {/* What it is and who it is for */}
       <section aria-labelledby="svc-title" className="pt-10 md:pt-16">
@@ -44,6 +45,7 @@ export function ServicePage({ s }: { s: Service }) {
                 <Link href="/pricing" className="link inline-flex min-h-11 items-center text-small font-semibold text-ink-950">{servicePriceLine[s.slug]}</Link>
               </p>
             )}
+            {s.guarantee && <p className="max-w-[54ch] text-small text-ink-700">{s.guarantee}</p>}
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link href="/book" data-track="book_call_click" data-track-location={`service_${s.slug}`} className="btn btn-ink">
                 Book a free 30-minute GHL call <Icon name="arrow" className="size-4" />
@@ -76,6 +78,26 @@ export function ServicePage({ s }: { s: Service }) {
           </ul>
         </div>
       </section>
+
+      {/* Common failures (fix services) */}
+      {s.failures && (
+        <section aria-labelledby="failures-title" className="section">
+          <div className="frame grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <h2 id="failures-title" className="h-title" data-reveal>Common workflow failures we fix</h2>
+              <p className="mt-5 max-w-[42ch] text-ink-700" data-reveal style={{ ["--i" as string]: 1 }}><Txt>{s.failures.intro}</Txt></p>
+            </div>
+            <dl className="grid gap-2 sm:grid-cols-2 lg:col-span-7">
+              {s.failures.items.map((f, i) => (
+                <div key={f.title} data-reveal style={{ ["--i" as string]: i % 2 }} className="rounded-2xl bg-ink-100 p-6">
+                  <dt className="font-semibold text-ink-950">{f.title}</dt>
+                  <dd className="mt-2 text-ink-700"><Txt>{f.body}</Txt></dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
 
       {/* Included */}
       <section aria-labelledby="included-title" className="section">
@@ -126,7 +148,7 @@ export function ServicePage({ s }: { s: Service }) {
                   <li key={m.slug}>
                     <Link href={m.path} className="group flex items-center justify-between gap-4 rounded-2xl bg-ink-950 p-6 text-ink-50 transition-colors hover:bg-ink-800 md:p-8">
                       <span className="font-display text-[clamp(1.5rem,1.1rem+1.6vw,2.5rem)] font-semibold leading-none tracking-[-0.03em]">
-                        {m.h1.replace(" migration", "")}
+                        {m.h1.replace(/ migration( service)?$/i, "")}
                       </span>
                       <Icon name="arrow" className="size-6 shrink-0 text-gold-500 transition-transform group-hover:translate-x-1" />
                     </Link>
@@ -143,10 +165,12 @@ export function ServicePage({ s }: { s: Service }) {
         <div className="frame section">
           <h2 id="process-title" className="h-title max-w-[20ch]" data-reveal>How does the project run?</h2>
           <p className="t-lead mt-5 max-w-[54ch] text-ink-700" data-reveal style={{ ["--i" as string]: 1 }}>
-            Four stages, from a free call to a documented handover. Your timeline is set in the written quote, once we have seen the account.
+            {s.weeks
+              ? "Week by week, after a free call and a written quote. Your exact timeline is in the quote, once we have seen the account."
+              : "Four stages, from a free call to a documented handover. Your timeline is set in the written quote, once we have seen the account."}
           </p>
-          <ol className="mt-8 grid gap-1.5 md:mt-12 md:grid-cols-4">
-            {s.process.map((p, i) => (
+          <ol className={`mt-8 grid gap-1.5 md:mt-12 ${(s.weeks ?? s.process).length === 3 ? "md:grid-cols-3" : "md:grid-cols-4"}`}>
+            {(s.weeks ?? s.process).map((p, i) => (
               <li key={p.stage} data-reveal style={{ ["--i" as string]: i }} className={`flex flex-col gap-4 rounded-2xl p-6 ${i === 0 ? "on-dark bg-ink-950 text-ink-50" : "bg-ink-50"}`}>
                 <span className="font-display text-[1.5rem] font-semibold tracking-[-0.025em]">{p.stage}</span>
                 <span className={i === 0 ? "text-ink-300" : "text-ink-700"}>{p.body}</span>
@@ -155,6 +179,33 @@ export function ServicePage({ s }: { s: Service }) {
           </ol>
         </div>
       </section>
+
+      {/* What you send us / what you get */}
+      {s.youSend && s.youGet && (
+        <section aria-labelledby="exchange-title" className="section">
+          <div className="frame">
+            <h2 id="exchange-title" className="h-title max-w-[20ch]" data-reveal>What do you send us, and what do you get?</h2>
+            <div className="mt-8 grid gap-2 md:mt-12 md:grid-cols-2">
+              {[
+                { title: "What you send us", items: s.youSend },
+                { title: "What you get", items: s.youGet },
+              ].map((col, c) => (
+                <div key={col.title} data-reveal style={{ ["--i" as string]: c }} className="rounded-2xl bg-ink-100 p-6 md:p-8">
+                  <h3 className="h-sub">{col.title}</h3>
+                  <ul className="mt-5 flex flex-col gap-3">
+                    {col.items.map((it) => (
+                      <li key={it} className="flex gap-3 text-ink-800">
+                        <Icon name="check" className="mt-1 size-4 shrink-0 text-ink-950" />
+                        <span><Txt>{it}</Txt></span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Questions to ask before hiring */}
       <section aria-labelledby="ask-title" className="section">
@@ -181,6 +232,23 @@ export function ServicePage({ s }: { s: Service }) {
           </dl>
         </div>
       </section>
+
+      {/* What we see in real accounts, plus screenshot placeholders */}
+      {(s.realAccounts || s.screenshots) && (
+        <section aria-labelledby="real-title" className="section">
+          <div className="frame grid gap-10 lg:grid-cols-12">
+            <h2 id="real-title" className="h-title lg:col-span-5" data-reveal>What we see in real accounts</h2>
+            <div className="flex flex-col gap-6 lg:col-span-7">
+              {s.realAccounts && <p className="t-lead max-w-[58ch] text-ink-800"><Txt>{s.realAccounts}</Txt></p>}
+              {s.screenshots?.map((shot) => (
+                <div key={shot} className="grid min-h-40 place-items-center rounded-2xl border-2 border-dashed border-ink-300 p-6 text-center text-small text-ink-700">
+                  <Txt>{shot}</Txt>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* FAQ */}
       <section aria-labelledby="svc-faq-title" className="bg-ink-100">

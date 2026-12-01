@@ -86,7 +86,7 @@ export const pricedService = (p: { id: string; name: string; description: string
   };
 };
 
-export const service = (s: { name: string; description: string; path: string; serviceType: string }) => ({
+export const service = (s: { name: string; description: string; path: string; serviceType: string; minPrice?: number }) => ({
   "@type": "Service",
   "@id": `${absoluteUrl(s.path)}#service`,
   name: s.name,
@@ -96,6 +96,10 @@ export const service = (s: { name: string; description: string; path: string; se
   provider: { "@id": orgId },
   areaServed: site.areaServed.map((name) => ({ "@type": "Place", name })),
   audience: { "@type": "BusinessAudience", audienceType: "Coaches, agencies and local businesses" },
+  // The visible "From $X" starting price, as on /pricing.
+  ...(s.minPrice
+    ? { offers: { "@type": "Offer", url: absoluteUrl("/pricing"), priceSpecification: { "@type": "PriceSpecification", minPrice: s.minPrice, priceCurrency: "USD" } } }
+    : {}),
 });
 
 export const article = (a: { title: string; description: string; path: string; published: string; updated: string; type?: "Article" | "TechArticle" }) => ({
