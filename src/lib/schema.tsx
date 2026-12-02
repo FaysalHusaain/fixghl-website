@@ -6,7 +6,7 @@ const orgId = `${site.url}/#organization`;
 const webId = `${site.url}/#website`;
 const personId = `${site.url}/#founder`;
 
-export const organization = () => ({
+export const organization = ({ withFounder = true }: { withFounder?: boolean } = {}) => ({
   "@type": "Organization",
   "@id": orgId,
   name: site.name,
@@ -20,7 +20,7 @@ export const organization = () => ({
   areaServed: site.areaServed.map((name) => ({ "@type": "Place", name })),
   knowsAbout: ["GoHighLevel", "HighLevel CRM", "Marketing automation", "Email deliverability", "Sales funnels", "CRM migration"],
   ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
-  founder: { "@id": personId },
+  ...(withFounder ? { founder: { "@id": personId } } : {}),
 });
 
 export const founder = () => ({
@@ -102,7 +102,13 @@ export const service = (s: { name: string; description: string; path: string; se
     : {}),
 });
 
-export const article = (a: { title: string; description: string; path: string; published: string; updated: string; type?: "Article" | "TechArticle" }) => ({
+// inlineOrg: name the author and publisher in full (name, url, logo) so the Article validates on its own.
+const orgRef = (inline?: boolean) =>
+  inline
+    ? { "@type": "Organization", "@id": orgId, name: site.name, url: site.url, logo: { "@type": "ImageObject", url: absoluteUrl("/logo.png") } }
+    : { "@id": orgId };
+
+export const article = (a: { title: string; description: string; path: string; published: string; updated: string; type?: "Article" | "TechArticle"; inlineOrg?: boolean }) => ({
   "@type": a.type ?? "Article",
   headline: a.title,
   description: a.description,
@@ -110,8 +116,8 @@ export const article = (a: { title: string; description: string; path: string; p
   mainEntityOfPage: absoluteUrl(a.path),
   datePublished: a.published,
   dateModified: a.updated,
-  author: { "@id": orgId },
-  publisher: { "@id": orgId },
+  author: orgRef(a.inlineOrg),
+  publisher: orgRef(a.inlineOrg),
   image: absoluteUrl(`/og${a.path}`),
   inLanguage: "en",
 });
