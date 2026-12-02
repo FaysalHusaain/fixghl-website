@@ -2,6 +2,8 @@
 
 The scheduled guide writer takes the first unchecked topic, writes it, and checks it off in the same pull request. Add new topics to the end. Volumes are Semrush US monthly searches (Oct 30, 2026), summed across spellings.
 
+- [ ] GoHighLevel A2P 10DLC fees in 2026: every registration, vetting and carrier cost -> use slug `gohighlevel-a2p-10dlc-fees`. Cite official pages only, dated: HighLevel "A2P 10DLC Messaging Fees: Registration, Monthly, and Carrier Costs" (https://help.gohighlevel.com/support/solutions/articles/155000005200), Twilio "What pricing and fees are associated with the A2P 10DLC service?" (https://help.twilio.com/articles/1260803965530) and Twilio US SMS pricing (https://www.twilio.com/en-us/sms/pricing/us). Link to /resources/a2p-10dlc-checklist (getting approved first time avoids paying again), /guides/how-to-set-up-a2p-10dlc-gohighlevel for the steps and /guides/connect-twilio-lc-phone-gohighlevel; don't repeat their content.
+- [ ] GoHighLevel missed call text back: setup and send timing -> use slug `gohighlevel-missed-call-text-back`, link /services/automation. Cite official pages only, dated: HighLevel "Where and How to Configure the Missed Call Text Back Feature" (https://help.gohighlevel.com/support/solutions/articles/48001239140) plus any Twilio page used for SMS facts. Texting US numbers needs approved A2P 10DLC, so link to /resources/a2p-10dlc-checklist and /guides/how-to-set-up-a2p-10dlc-gohighlevel in that part.
 - [ ] How to create a sub-account in GoHighLevel (~40)
 - [ ] How to build a website on GoHighLevel (~40) -> link /services/funnels-websites
 - [ ] Custom fields vs custom values in GoHighLevel
