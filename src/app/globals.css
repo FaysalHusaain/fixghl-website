@@ -244,7 +244,7 @@
   background: var(--color-ink-100); color: var(--color-ink-950);
   transition: background-color 180ms var(--ease-out-soft), color 180ms var(--ease-out-soft), transform 160ms var(--ease-out-soft);
 }
-.calc-card-compact { padding: 0.875rem 1rem; }
+.calc-card-compact { padding: 0.875rem 0.75rem; }
 .calc-card-line { color: var(--color-ink-600); }
 .calc-card:hover .calc-card-body { background: var(--color-ink-200); }
 .calc-card:active .calc-card-body { transform: scale(0.985); }
@@ -253,6 +253,23 @@
 .calc-card input:focus-visible + .calc-card-body { outline: 2px solid var(--color-ink-950); outline-offset: 3px; }
 @media (forced-colors: active) { .calc-card input:checked + .calc-card-body { outline: 3px solid Highlight; } }
 @media (prefers-reduced-motion: reduce) { .calc-card:active .calc-card-body { transform: none; } }
+
+/* Amount choices. The grid follows its own width: 2 per row with Custom full width when narrow, 3 + 2 when each
+   card would be too narrow for its text in one row, and 5 in one row from 704px (5 cards of 133px or more, the
+   width "About 2,000 min" needs, plus 4 gaps). */
+.calc-levels { container-type: inline-size; }
+.calc-level-grid { display: grid; gap: 0.75rem 0.625rem; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0.5rem; }
+.calc-level-custom { grid-column: 1 / -1; }
+@container (min-width: 26rem) {
+  .calc-level-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .calc-level-custom { grid-column: auto; }
+}
+@container (min-width: 44rem) { .calc-level-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.calc-level { position: relative; }
+.calc-level-label { display: block; font-weight: 600; white-space: nowrap; }
+.calc-level-value { display: block; margin-top: 0.125rem; font-size: 0.8125rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Pinned to the card's top edge, so it never changes the card's height or sits on the text. */
+.calc-tag-corner { position: absolute; top: -0.625rem; right: 0.625rem; min-height: 1.25rem; padding: 0 0.5rem; font-size: 0.75rem; pointer-events: none; }
 
 /* Small filled label. Gold is a fill with ink text, never gold text on white. */
 .calc-tag { display: inline-flex; align-items: center; min-height: 1.5rem; padding: 0 0.5rem; border-radius: 999px; background: var(--color-gold-500); color: var(--color-ink-950); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
@@ -325,7 +342,7 @@
 
 /* Desktop: the summary follows you down the page and scrolls inside itself if it ever outgrows the screen. */
 @media (min-width: 64rem) {
-  .calc-summary { position: sticky; top: calc(var(--header-h) + 1.5rem); max-height: calc(100dvh - var(--header-h) - 3rem); overflow-y: auto; border-radius: 1.75rem; scrollbar-width: none; }
+  .calc-summary { position: sticky; top: calc(var(--header-h) + 1.75rem); max-height: calc(100dvh - var(--header-h) - 3.25rem); overflow-y: auto; border-radius: 1.75rem; scrollbar-width: none; }
   .calc-summary::-webkit-scrollbar { display: none; }
 }
 
