@@ -236,36 +236,59 @@
 
 /* GoHighLevel cost calculator (/resources/gohighlevel-cost-calculator). White panels on a light band, one dark summary.
    Selected states are a fill change (ink), never a border; every control keeps a 44px target. */
-.calc-option {
-  display: block; width: 100%; min-height: 44px; text-align: left; padding: 1rem 1.125rem; border-radius: 1.125rem;
+.calc-legend { font-family: var(--font-display); font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: var(--color-ink-950); }
+
+.calc-card { display: flex; cursor: pointer; }
+.calc-card-body {
+  display: flex; flex-direction: column; width: 100%; min-height: 44px; padding: 1rem 1.125rem; border-radius: 1.125rem;
   background: var(--color-ink-100); color: var(--color-ink-950);
   transition: background-color 180ms var(--ease-out-soft), color 180ms var(--ease-out-soft), transform 160ms var(--ease-out-soft);
 }
-.calc-option-line { color: var(--color-ink-600); }
-.calc-option:hover { background: var(--color-ink-200); }
-.calc-option:active { transform: scale(0.985); }
-.calc-option[aria-checked="true"] { background: var(--color-ink-950); color: var(--color-ink-50); }
-.calc-option[aria-checked="true"] .calc-option-line { color: var(--color-ink-300); }
-.calc-option:focus-visible { outline-offset: 3px; }
+.calc-card-compact { padding: 0.875rem 1rem; }
+.calc-card-line { color: var(--color-ink-600); }
+.calc-card:hover .calc-card-body { background: var(--color-ink-200); }
+.calc-card:active .calc-card-body { transform: scale(0.985); }
+.calc-card input:checked + .calc-card-body { background: var(--color-ink-950); color: var(--color-ink-50); }
+.calc-card input:checked + .calc-card-body .calc-card-line { color: var(--color-ink-300); }
+.calc-card input:focus-visible + .calc-card-body { outline: 2px solid var(--color-ink-950); outline-offset: 3px; }
+@media (forced-colors: active) { .calc-card input:checked + .calc-card-body { outline: 3px solid Highlight; } }
+@media (prefers-reduced-motion: reduce) { .calc-card:active .calc-card-body { transform: none; } }
 
-.calc-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.calc-chip { display: flex; }
-.calc-chip > span {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 4.5rem; padding: 0 1.125rem; border-radius: 999px;
-  background: var(--color-ink-100); color: var(--color-ink-900); cursor: pointer;
-  font-size: var(--text-small); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap;
-  transition: background-color 180ms var(--ease-out-soft), color 180ms var(--ease-out-soft), transform 160ms var(--ease-out-soft);
+/* Small filled label. Gold is a fill with ink text, never gold text on white. */
+.calc-tag { display: inline-flex; align-items: center; min-height: 1.5rem; padding: 0 0.5rem; border-radius: 999px; background: var(--color-gold-500); color: var(--color-ink-950); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+
+/* "i" buttons: an 18px mark inside a 44px target; the definition opens right after the button. */
+.calc-info {
+  display: inline-grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; margin: -0.875rem -0.625rem -0.875rem -0.5rem; vertical-align: middle;
+  border-radius: 999px; color: var(--color-ink-600); cursor: pointer; transition: color 160ms var(--ease-out-soft);
 }
-.calc-chip:hover > span { background: var(--color-ink-200); }
-.calc-chip:active > span { transform: scale(0.96); }
-.calc-chip input:checked + span { background: var(--color-ink-950); color: var(--color-ink-50); }
-.calc-chip input:focus-visible + span { outline: 2px solid var(--color-ink-950); outline-offset: 2px; }
+.calc-info:hover, .calc-info[aria-expanded="true"] { color: var(--color-ink-950); }
+.calc-info:focus-visible { outline: 2px solid var(--color-ink-950); outline-offset: -6px; }
+.calc-info-dark { color: var(--color-ink-400); }
+.calc-info-dark:hover, .calc-info-dark[aria-expanded="true"] { color: var(--color-ink-50); }
+.calc-info-dark:focus-visible { outline-color: var(--color-gold-500); }
+.calc-info-text {
+  display: block; margin-block: 0.625rem 0.25rem; padding: 0.75rem 1rem; border-radius: 0.875rem; max-width: 52ch;
+  background: var(--color-ink-100); color: var(--color-ink-900); font-size: var(--text-small); font-weight: 400; line-height: 1.5; letter-spacing: 0;
+  font-family: var(--font-sans);
+}
+.calc-info-text-dark { background: var(--color-ink-800); color: var(--color-ink-100); }
+
+.calc-fact { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 1rem; }
+.calc-fact dd { font-weight: 600; font-size: 1.0625rem; }
+.calc-fact-note { display: block; margin-top: 0.125rem; font-size: var(--text-small); color: var(--color-ink-400); }
+.calc-link { min-height: 44px; font-size: var(--text-small); font-weight: 600; color: var(--color-ink-50); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--color-ink-600); }
+.calc-link:hover { text-decoration-color: var(--color-gold-500); }
+.calc-breakdown { border-top: 0; }
+.calc-breakdown summary:focus-visible { outline: 2px solid var(--color-gold-500); outline-offset: 4px; }
 
 .calc-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
 
 .calc-switch {
-  appearance: none; position: relative; inline-size: 3.25rem; block-size: 2rem; border-radius: 999px; margin: 0;
-  background: var(--color-ink-200); cursor: pointer; transition: background-color 200ms var(--ease-out-soft);
+  appearance: none; position: relative; inline-size: 3.25rem; block-size: 2rem; border-radius: 999px; margin: -0.375rem;
+  /* A transparent 6px border grows the tap target to 44px without changing what you see. */
+  box-sizing: content-box; border: 0.375rem solid transparent; background-clip: padding-box;
+  background-color: var(--color-ink-200); cursor: pointer; transition: background-color 200ms var(--ease-out-soft);
 }
 .calc-switch::before {
   content: ""; position: absolute; inset-block-start: 3px; inset-inline-start: 3px; inline-size: 1.625rem; aspect-ratio: 1; border-radius: 999px;

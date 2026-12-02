@@ -6,9 +6,7 @@ import { TryGhl } from "@/components/content/TryGhl";
 import { CostCalculator } from "@/components/tools/CostCalculator";
 import { getResource } from "@/content/resources";
 import { a2p, addons, aiPlans, calculate, email, phone, plans, presets, usd, voiceAi } from "@/lib/ghl-pricing";
-import { JsonLd } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
-import { absoluteUrl } from "@/lib/site";
 
 const slug = "gohighlevel-cost-calculator";
 const path = `/resources/${slug}`;
@@ -52,26 +50,13 @@ export default function Page() {
     ["A2P 10DLC", `$${a2p.sole.oneTime} to $${a2p.standard.oneTime} once, $${a2p.lowvolume.monthly} to $${a2p.standard.monthly} a month`, "By brand type"],
     ["LC Email", `$${email.per1000} per 1,000 emails`, "Every plan"],
     ["Email validation", `$${email.validationPer1000} per 1,000 checks`, "Optional"],
-    ["AI Employee plan", `$${aiPlans.starter.price} / $${aiPlans.growth.price} / $${aiPlans.unlimited.price} a month`, "Per sub-account that uses it"],
+    ["AI Employee plan", `$${aiPlans.growth.price} / $${aiPlans.unlimited.price} a month; $${aiPlans.starter.price} AI Starter on the Founder plan only`, "Per sub-account that uses it"],
     ["Voice AI, pay per use", `$${voiceAi.low.toFixed(2)} to $${voiceAi.high.toFixed(2)} a minute`, "Speech-to-speech models, plus phone minutes"],
     ["Add-ons", `$${addons.wordpress.price} to $${addons.premiumSupport.price} a month`, "Per sub-account, site or account"],
   ];
 
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "WebApplication",
-          name: "GoHighLevel cost calculator",
-          url: absoluteUrl(path),
-          applicationCategory: "BusinessApplication",
-          operatingSystem: "Any",
-          isAccessibleForFree: true,
-          offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
-          publisher: { "@id": absoluteUrl("/#organization") },
-        }}
-      />
       <ArticleLayout
         meta={r}
         path={path}
@@ -79,6 +64,7 @@ export default function Page() {
         toc={toc}
         schemaType="Article"
         sidebarDesktopOnly
+        minimalSchema
         lead={
           <p className="mt-8 max-w-[62ch] text-[var(--text-lead)] leading-[1.45] text-ink-900">
             GoHighLevel costs $97, $297 or $497 a month for the plan, and usage comes on top: phone numbers, texts, calls, email, AI and add-ons. Set
@@ -89,7 +75,6 @@ export default function Page() {
         wide={
           <section id="calculator" aria-label="Calculator" className="bg-ink-100 py-[var(--section)]">
             <div className="frame">
-              <h2 className="h-sub sr-only">Calculator</h2>
               <CostCalculator />
             </div>
           </section>
@@ -134,8 +119,8 @@ export default function Page() {
           </table>
         </div>
         <p className="text-small text-ink-600">
-          The one business example assumes one local number, 2,000 text segments, 300 minutes of calls each way, 10,000 emails and a Low Volume A2P
-          campaign. Enter the same numbers in the calculator to see every line.
+          The one business example assumes one local number, 2,000 text segments, 600 call minutes (half incoming, half outgoing), 10,000 emails and
+          a Low Volume A2P campaign. Enter the same numbers in the calculator to see every line.
         </p>
 
         <h2 id="rates">Which prices does the calculator use?</h2>
