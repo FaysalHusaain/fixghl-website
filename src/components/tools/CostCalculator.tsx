@@ -235,24 +235,27 @@ function Level({ legend, hint, note, value, levels, onChange, unit }: { legend: 
     <fieldset className="min-w-0">
       <legend className="calc-legend">{legend}</legend>
       {hint && <p className="mt-1 text-small text-ink-600">{hint}</p>}
-      <div className="mt-4 grid grid-cols-2 gap-2.5 md:grid-cols-5">
-        {levels.map((l) => (
-          <label key={l.key} className="calc-card">
-            <input type="radio" name={name} checked={!isCustom && value === l.amount} onChange={() => { setCustom(false); onChange(l.amount); }} className="sr-only" />
+      <div className="calc-levels mt-4">
+        <div className="calc-level-grid">
+          {levels.map((l) => (
+            <label key={l.key} className="calc-card calc-level">
+              <input type="radio" name={name} checked={!isCustom && value === l.amount} onChange={() => { setCustom(false); onChange(l.amount); }} className="sr-only" />
+              <span className="calc-card-body calc-card-compact">
+                <span className="calc-level-label">{l.title}</span>
+                <span className="calc-card-line calc-level-value">{l.line}</span>
+              </span>
+              {l.typical && <span className="calc-tag calc-tag-corner" aria-hidden>Typical</span>}
+              {l.typical && <span className="sr-only">, typical</span>}
+            </label>
+          ))}
+          <label className="calc-card calc-level calc-level-custom">
+            <input type="radio" name={name} checked={isCustom} onChange={() => setCustom(true)} className="sr-only" />
             <span className="calc-card-body calc-card-compact">
-              <span className="font-semibold">{l.title}</span>
-              <span className="calc-card-line mt-0.5 block text-small tabular-nums">{l.line}</span>
-              {l.typical && <span className="calc-tag mt-2 self-start">Typical</span>}
+              <span className="calc-level-label">Custom</span>
+              <span className="calc-card-line calc-level-value">Type a number</span>
             </span>
           </label>
-        ))}
-        <label className="calc-card">
-          <input type="radio" name={name} checked={isCustom} onChange={() => setCustom(true)} className="sr-only" />
-          <span className="calc-card-body calc-card-compact">
-            <span className="font-semibold">Custom</span>
-            <span className="calc-card-line mt-0.5 block text-small">Type a number</span>
-          </span>
-        </label>
+        </div>
       </div>
       {isCustom && (
         <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -344,19 +347,22 @@ export function CostCalculator() {
   // Phones: show the total bar while the questions are on screen, and hide it once the summary itself is visible.
   useEffect(() => {
     const el = root.current;
-    const summary = document.getElementById("calc-summary");
-    if (!el || !summary) return;
+    const total = document.getElementById("calc-total");
+    if (!el || !total) return;
     let calcOn = false;
-    let summaryOn = false;
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (e.target === el) calcOn = e.isIntersecting;
-        else summaryOn = e.isIntersecting;
-      }
-      setInView(calcOn && !summaryOn);
-    });
+    let totalOn = false;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.target === el) calcOn = e.isIntersecting;
+          else totalOn = e.intersectionRatio >= 0.99;
+        }
+        setInView(calcOn && !totalOn);
+      },
+      { threshold: [0, 0.99, 1] },
+    );
     io.observe(el);
-    io.observe(summary);
+    io.observe(total);
     return () => io.disconnect();
   }, []);
 
@@ -434,7 +440,7 @@ export function CostCalculator() {
   return (
     <div ref={root} className="calc" data-calculator>
       <div className="grid items-start gap-5 lg:grid-cols-12 lg:gap-8">
-        <div className="flex min-w-0 flex-col gap-4 md:gap-5 lg:col-span-7">
+        <div className="flex min-w-0 flex-col gap-4 md:gap-5 lg:col-span-7 lg:pb-[clamp(12rem,32vh,20rem)]">
           <div className="px-1 pb-2">
             <h2 className="font-display text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink-950">Your quick estimate</h2>
             <p className="mt-3 max-w-[52ch] text-ink-700">Four questions. We&apos;ve filled in typical answers, so change only what&apos;s different for you.</p>
@@ -615,7 +621,7 @@ export function CostCalculator() {
         <aside id="calc-summary" className="calc-summary lg:col-span-5" aria-labelledby="calc-total-label">
           <div className="on-dark rounded-[1.75rem] bg-ink-950 p-6 text-ink-50 md:p-8">
             <h2 id="calc-total-label" className="text-[1rem] font-normal text-ink-300">Your estimated monthly cost</h2>
-            <p className="mt-2 font-display font-semibold leading-none tracking-[-0.045em] tabular-nums text-gold-500" aria-hidden>
+            <p id="calc-total" className="mt-2 font-display font-semibold leading-none tracking-[-0.045em] tabular-nums text-gold-500" aria-hidden>
               <span className="text-[clamp(3.25rem,2rem+5vw,5rem)]">${fmt(Math.floor(cents / 100))}</span>
               <span className="align-top text-[1.375rem] tracking-[-0.02em]">.{String(cents % 100).padStart(2, "0")}</span>
             </p>
@@ -636,30 +642,15 @@ export function CostCalculator() {
                 <dt className="text-ink-300">First-year total</dt>
                 <dd className="tabular-nums text-ink-50">{usd(r.yearly)}</dd>
               </div>
-              {agency && subs > 1 && (
-                <div className="calc-fact">
-                  <dt className="text-ink-300">Per client</dt>
-                  <dd className="tabular-nums text-ink-50">{usd(r.perSubAccount)}</dd>
-                </div>
-              )}
               {i.plan !== "starter" && r.rebillable > 0 && (
                 <div className="calc-fact">
                   <dt className="text-ink-300">
                     You can rebill <Info term="rebilling" dark />
-                    <span className="calc-fact-note">
-                      {i.plan === "founder" ? "Phone, email and AI usage, with a markup you set." : "Phone and email usage, at cost, to each client."}
-                    </span>
                   </dt>
                   <dd className="tabular-nums text-ink-50">{usd(r.rebillable)}</dd>
                 </div>
               )}
             </dl>
-
-            <div className="mt-6 rounded-2xl bg-ink-900 p-4 text-[0.9375rem] leading-snug">
-              <p className="font-semibold text-ink-50">{i.plan === reco.plan ? `Recommended plan: ${plans[i.plan].name}` : `You picked ${plans[i.plan].name}`}</p>
-              <p className="mt-1 text-ink-300">{reco.reason}</p>
-              <button type="button" onClick={openPlans} className="calc-link mt-2">Change plan</button>
-            </div>
 
             {r.warnings.length > 0 && (
               <ul className="mt-4 flex flex-col gap-2">
@@ -674,12 +665,30 @@ export function CostCalculator() {
               <Icon name="arrow" className="size-4" />
             </Link>
 
-            <details className="calc-breakdown group mt-6">
+            <details className="calc-breakdown group mt-4">
               <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-xl text-[0.9375rem] font-semibold text-ink-100 [&::-webkit-details-marker]:hidden">
-                See the itemised breakdown
+                See full breakdown
                 <Icon name="plus" className="size-4 shrink-0 transition-transform duration-200 group-open:rotate-45" />
               </summary>
               <div className="flex flex-col pb-2">
+                <div className="mt-2 rounded-2xl bg-ink-900 p-4 text-[0.9375rem] leading-snug">
+                  <p className="font-semibold text-ink-50">{i.plan === reco.plan ? `Recommended plan: ${plans[i.plan].name}` : `You picked ${plans[i.plan].name}`}</p>
+                  <p className="mt-1 text-ink-300">{reco.reason}</p>
+                  <button type="button" onClick={openPlans} className="calc-link mt-1">Change plan</button>
+                </div>
+
+                {i.plan !== "starter" && r.rebillable > 0 && (
+                  <p className="mt-3 text-small text-ink-300">
+                    {i.plan === "founder" ? "You can rebill phone, email and AI usage, with a markup you set." : "You can rebill phone and email usage, at cost, to each client."}
+                  </p>
+                )}
+                {agency && subs > 1 && (
+                  <p className="mt-3 flex justify-between gap-4 text-[0.9375rem] text-ink-100">
+                    <span>Per client</span>
+                    <span className="font-semibold tabular-nums">{usd(r.perSubAccount)}</span>
+                  </p>
+                )}
+
                 {r.groups.map((grp) => (
                   <div key={grp.id} className="calc-group py-3">
                     <p className="flex justify-between gap-4 text-[0.9375rem] font-semibold text-ink-100">
@@ -700,19 +709,21 @@ export function CostCalculator() {
                     )}
                   </div>
                 ))}
+
+                <div className="mt-3 grid grid-cols-2 gap-2.5">
+                  <button type="button" onClick={copyLink} className="btn btn-outline-dark min-h-11 px-3">{copied === "link" ? "Link copied" : "Copy link"}</button>
+                  <button type="button" onClick={copyBreakdown} className="btn btn-outline-dark min-h-11 px-3">{copied === "breakdown" ? "Copied" : "Copy breakdown"}</button>
+                </div>
+                <button type="button" onClick={reset} className="mt-2 min-h-11 w-full text-small text-ink-400 transition-colors hover:text-ink-50">Start again</button>
+                <p className="mt-2 text-small leading-relaxed text-ink-400">
+                  Usage is charged to the wallet <Info term="wallet" dark /> in your account as you go.
+                </p>
               </div>
             </details>
-
-            <div className="mt-4 grid grid-cols-2 gap-2.5">
-              <button type="button" onClick={copyLink} className="btn btn-outline-dark min-h-11 px-3">{copied === "link" ? "Link copied" : "Copy link"}</button>
-              <button type="button" onClick={copyBreakdown} className="btn btn-outline-dark min-h-11 px-3">{copied === "breakdown" ? "Copied" : "Copy breakdown"}</button>
-            </div>
             <span className="sr-only" role="status">{copied === "link" ? "Link copied" : copied === "breakdown" ? "Breakdown copied" : copied === "fail" ? "Copy failed" : ""}</span>
-            <button type="button" onClick={reset} className="mt-2 min-h-11 w-full text-small text-ink-400 transition-colors hover:text-ink-50">Start again</button>
 
             <p className="mt-3 text-small leading-relaxed text-ink-400">
-              Usage is charged to the wallet <Info term="wallet" dark /> in your account as you go. HighLevel&apos;s published US and Canada prices,
-              checked 25 November 2026. Taxes not included.
+              HighLevel&apos;s published US and Canada prices, checked 25 November 2026. Taxes not included.
             </p>
           </div>
         </aside>
