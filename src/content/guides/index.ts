@@ -411,6 +411,30 @@ export const guides: ArticleMeta[] = [
       { href: "/guides/how-much-does-gohighlevel-cost", label: "How much does GoHighLevel cost?" },
     ],
   },
+  {
+    slug: "how-to-create-a-sub-account-in-gohighlevel",
+    title: "How to create a sub-account in GoHighLevel",
+    metaTitle: "How to Create a Sub-Account in GoHighLevel: Step by Step",
+    description:
+      "Create a GoHighLevel sub-account: the exact steps, blank vs snapshot vs industry, sub-account limits per plan, and what to connect before it goes live.",
+    summary: "Creating a GHL sub-account step by step: plan limits, blank vs snapshot vs industry, client vs own account, setup after creation and deleting one.",
+    published: "2026-12-03",
+    updated: "2026-12-03",
+    ctaLine: "Need client sub-accounts built and ready to take leads? We'll set them up with you. The first 30-minute call is free.",
+    faqs: [
+      { q: "How many sub-accounts can I create in GoHighLevel?", a: "The $97 Starter plan includes up to three sub-accounts. The $297 Unlimited plan and the $497 plan include unlimited sub-accounts. Plan details as listed by HighLevel in December 2026." },
+      { q: "Where do I create a sub-account in GoHighLevel?", a: "In the agency view, click Sub-accounts in the left menu, then Create Sub-Account at the top right. To start from a snapshot instead, go to Account Snapshots and click Create New Account (+) beside the snapshot." },
+      { q: "Is a sub-account the same as a location in GoHighLevel?", a: "Yes. HighLevel's help center says all sub-accounts function as locations, so the two words mean the same thing in menus and API docs." },
+      { q: "Can I undo deleting a sub-account in GoHighLevel?", a: "Only for 24 hours. HighLevel shows a Click here to undo link on the Sub-Accounts page during that window. After that, contacts, messages, campaigns, settings, phone numbers and A2P campaigns can't be recovered." },
+    ],
+    related: [
+      { href: "/services/ghl-setup", label: "GHL account setup" },
+      { href: "/guides/gohighlevel-snapshots", label: "GoHighLevel snapshots: what they are and how to use them" },
+      { href: "/guides/how-to-set-up-gohighlevel", label: "How to set up GoHighLevel" },
+      { href: "/guides/how-much-does-gohighlevel-cost", label: "How much does GoHighLevel cost?" },
+      { href: "/glossary/sub-account", label: "What is a sub-account?" },
+    ],
+  },
 ];
 
 export const getGuide = (slug: string) => guides.find((g) => g.slug === slug);
