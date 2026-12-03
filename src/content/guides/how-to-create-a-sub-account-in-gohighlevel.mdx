@@ -86,7 +86,17 @@ Before you delete, disconnect integrations such as Twilio, Mailgun, Facebook and
 
 ## What we see in real accounts
 
-<mark className="todo">[[EXPERIENCE: When you create a new client sub-account, what do you do in the first hour that HighLevel's steps don't mention? For example: a setting you always change, a mistake you have fixed in accounts other people created (wrong time zone, client given Agency access, snapshot loaded twice), or how long a typical sub-account takes you from creation to first live booking.]]</mark>
+A cloned snapshot or workflow rarely works the moment it lands in a new sub-account, so we check the account-specific settings first. At an insurance lead-generation agency, we copied the same WordPress, Getform, Make.com and GoHighLevel integrations for every new client. The custom field IDs kept changing between sub-accounts, even when the field names were identical, and each integration had to be remapped by hand. We ended up building and publishing a Make.com GHL Field Mapper to do that remapping for us.
+
+Our first hour in a new sub-account:
+
+1. Check custom field mappings, pipelines and integration connections.
+2. Check calendar availability, time zones and appointment settings.
+3. Make sure booked contacts are removed from lead follow-up sequences automatically.
+4. Check workflow re-entry settings so nobody gets duplicate messages.
+5. Submit a test lead and follow it from the form to a booked appointment.
+
+We count onboarding as finished once that test lead gets all the way through to a booking.
 
 ## Sources
 

@@ -140,7 +140,7 @@ export const guides: ArticleMeta[] = [
       "Is GoHighLevel worth it, legit or a scam? An honest review of its pros and cons, the real costs, who it suits and who should skip it.",
     summary: "An honest GoHighLevel review: whether it is legit, its strengths and downsides, real costs, and who it suits or does not.",
     published: "2026-10-31",
-    updated: "2026-10-31",
+    updated: "2026-12-03",
     ctaLine: "Not sure GoHighLevel fits your business? Tell us what you run today and we'll give you a straight answer on a free 30-minute call.",
     faqs: [
       { q: "Is GoHighLevel legit?", a: "Yes. GoHighLevel is made by HighLevel LLC, a subsidiary of GoHighLevel Inc., with its head office in Dallas, Texas. Prices are published, plans are month to month, and you can cancel from your dashboard at any time." },
