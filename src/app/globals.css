@@ -262,9 +262,12 @@
 .calc-level-custom { grid-column: 1 / -1; }
 @container (min-width: 26rem) {
   .calc-level-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .calc-level-custom { grid-column: span 2; } /* 3 + 2: Custom takes the last two columns, so both rows are full */
+}
+@container (min-width: 44rem) {
+  .calc-level-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .calc-level-custom { grid-column: auto; }
 }
-@container (min-width: 44rem) { .calc-level-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .calc-level { position: relative; }
 .calc-level-label { display: block; font-weight: 600; white-space: nowrap; }
 .calc-level-value { display: block; margin-top: 0.125rem; font-size: 0.8125rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -340,6 +343,14 @@
 .calc-addon + .calc-addon { box-shadow: 0 -1px 0 var(--color-ink-100); }
 .calc-group + .calc-group { box-shadow: 0 -1px 0 var(--color-ink-800); }
 
+/* Desktop: questions about 58%, results about 42%, both placed in row 1. The results card follows you down the
+   page 96px from the top (68px header + 28px) and scrolls inside itself if it ever outgrows the screen. The
+   questions column gets room at the bottom so the card stays pinned through the last question. */
+@media (min-width: 64rem) {
+  .calc-layout { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .calc-questions { grid-column: 1; grid-row: 1; padding-bottom: clamp(12rem, 32vh, 20rem); }
+  .calc-summary { grid-column: 2; grid-row: 1; align-self: start; }
+}
 /* Desktop: the summary follows you down the page and scrolls inside itself if it ever outgrows the screen. */
 @media (min-width: 64rem) {
   .calc-summary { position: sticky; top: calc(var(--header-h) + 1.75rem); max-height: calc(100dvh - var(--header-h) - 3.25rem); overflow-y: auto; border-radius: 1.75rem; scrollbar-width: none; }

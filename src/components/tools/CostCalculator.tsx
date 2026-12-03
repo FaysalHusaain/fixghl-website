@@ -439,8 +439,8 @@ export function CostCalculator() {
 
   return (
     <div ref={root} className="calc" data-calculator>
-      <div className="grid items-start gap-5 lg:grid-cols-12 lg:gap-8">
-        <div className="flex min-w-0 flex-col gap-4 md:gap-5 lg:col-span-7 lg:pb-[clamp(12rem,32vh,20rem)]">
+      <div className="calc-layout grid items-start gap-5 lg:gap-8">
+        <div className="calc-questions flex min-w-0 flex-col gap-4 md:gap-5">
           <div className="px-1 pb-2">
             <h2 className="font-display text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink-950">Your quick estimate</h2>
             <p className="mt-3 max-w-[52ch] text-ink-700">Four questions. We&apos;ve filled in typical answers, so change only what&apos;s different for you.</p>
@@ -618,7 +618,7 @@ export function CostCalculator() {
         </div>
 
         {/* Result */}
-        <aside id="calc-summary" className="calc-summary lg:col-span-5" aria-labelledby="calc-total-label">
+        <aside id="calc-summary" className="calc-summary" aria-labelledby="calc-total-label">
           <div className="on-dark rounded-[1.75rem] bg-ink-950 p-6 text-ink-50 md:p-8">
             <h2 id="calc-total-label" className="text-[1rem] font-normal text-ink-300">Your estimated monthly cost</h2>
             <p id="calc-total" className="mt-2 font-display font-semibold leading-none tracking-[-0.045em] tabular-nums text-gold-500" aria-hidden>
