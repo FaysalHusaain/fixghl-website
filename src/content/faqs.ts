@@ -1,16 +1,16 @@
 import type { QA } from "./services";
 
 export const homeFaqs: QA[] = [
-  { q: "What does FixGHL do?", a: "FixGHL is a specialist GoHighLevel (GHL) studio. We fix broken workflows, email deliverability and integrations, set up new GHL accounts, migrate businesses from other platforms, and build automations, funnels and SaaS mode setups." },
+  { q: "What does FixGHL do?", a: "FixGHL is a specialist GoHighLevel (GHL) studio. We set up and fix GHL accounts, migrate businesses from other platforms, and build automations, funnels and SaaS mode setups." },
   { q: "Who do you work with?", a: "Coaches, agencies and local businesses that run on GoHighLevel or are moving to it. Our clients are in the US, the UK, the EU and the Middle East." },
   { q: "How much does FixGHL cost?", a: "Fixes start at $99, GHL setup at $697 and migrations at $997. Every job gets a fixed price before we start. [See our full pricing page](/pricing)" },
-  { q: "What happens on the 30-minute call?", a: "You show us the account, or describe it, and what it should be doing. We ask questions, point out the likely cause, and explain how we would approach it. A written quote follows if you want one." },
-  { q: "What if the job turns out bigger than expected?", a: "The quote is fixed for the agreed scope. If we find something outside it, we tell you what it is and quote it separately, and nothing extra starts without your approval." },
+  { q: "What happens on the 30-minute call?", a: "You show us the account and what it should be doing, and we point out the likely cause and how we would fix it. A written quote follows if you want one." },
+  { q: "What if the job turns out bigger than expected?", a: "The quote is fixed for the agreed scope. Anything we find outside it gets its own quote, and nothing extra starts without your approval." },
   { q: "Do you need access to my GHL account?", a: "Yes, to do the work. We ask for the narrowest access that lets us do it, usually a user on the affected sub-account, and you can remove it at handover." },
-  { q: "Do you work with agencies on client sub-accounts?", a: "Yes. Agencies are one of our main client groups. We work inside the client sub-accounts you give us access to and follow your naming and snapshot conventions." },
+  { q: "Do you work with agencies on client sub-accounts?", a: "Yes, agencies are one of our main client groups. We work inside the client sub-accounts you give us and follow your naming and snapshot conventions." },
   { q: "Can you help with something urgent this week?", a: "Choose This week as the urgency when you book or write to us, and we will tell you on the call what we can do and when." },
   { q: "Are you part of HighLevel?", a: "No. FixGHL is an independent studio. We are not affiliated with or endorsed by HighLevel Inc." },
-  { q: "Do you offer ongoing support after a project?", a: "Yes. Setups and migrations include 14 days of free fixes after launch. After that, the GHL Care Plan covers up to 5 requests a month for $297/month, and you can cancel anytime. [See our full pricing page](/pricing)" },
+  { q: "Do you offer ongoing support after a project?", a: "Yes, setups and migrations include 14 days of free fixes after launch. After that, the GHL Care Plan covers up to 5 requests a month for $297/month, and you can cancel anytime. [See our full pricing page](/pricing)" },
   { q: "I am not on GoHighLevel yet. Can you still help?", a: "Yes. We can advise on whether GHL fits, then set up the account or migrate you from your current platform." },
 ];
 
