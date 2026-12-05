@@ -25,28 +25,32 @@ export const metadata: Metadata = pageMetadata({
 });
 
 // Funnel order: hero, the problem in the visitor's words, services, promises, why a specialist, process, reviews, booking, FAQ, stats.
-// Phones: sections keep ~56px padding (--section), 20px heading to content, 16px card padding, 10px card gaps.
+// Phones: sections keep ~56px padding (--section) and 20px heading to content. Card rows scroll sideways (.shelf).
 
 const pains = [
   {
     quote: "Our workflow stopped enrolling anyone.",
     fix: "We find the setting at fault, fix it and test it with a fresh contact.",
     href: "/guides/ghl-workflow-not-triggering",
+    cta: "Read the fix",
   },
   {
     quote: "We bought GHL and never set it up.",
-    fix: "We set up domains, email, calendars, pipeline and follow-up in order, then hand it over.",
+    fix: "We set up domains, email, calendars, pipeline and follow‑up in order, then hand it over.",
     href: "/services/ghl-setup",
+    cta: "See the service",
   },
   {
-    quote: "Our follow-up still happens by hand.",
-    fix: "We build your follow-up as workflows and test every branch.",
+    quote: "Our follow‑up still happens by hand.",
+    fix: "We build your follow‑up as workflows and test every branch.",
     href: "/services/automation",
+    cta: "See the service",
   },
   {
     quote: "We want off ClickFunnels, but our funnels are live.",
     fix: "We rebuild in GHL while ClickFunnels stays live, then switch on a date you pick.",
     href: "/services/migrations",
+    cta: "See the service",
   },
 ];
 
@@ -84,41 +88,32 @@ export default function Home() {
       <GhlHints />
       <Hero />
 
-      {/* Problem recognition: the visitor's words on top, what we do anchored at the foot of each card. */}
-      <section aria-labelledby="pains-title" className="section">
-        <div className="frame">
-          <div className="grid gap-2 md:grid-cols-12 md:items-end md:gap-6">
-            <h2 id="pains-title" className="h-title md:col-span-7" data-reveal>Sound familiar?</h2>
-            <p className="text-base text-ink-600 md:col-span-5 md:justify-self-end md:text-[length:var(--text-lead)]" data-reveal style={{ ["--i" as string]: 1 }}>
-              Most of our calls start with one of these.
-            </p>
-          </div>
-          <ul className="mt-5 grid gap-3 md:mt-12 lg:grid-cols-2 lg:gap-4">
+      {/* Problem recognition: an Apple-store shelf. Two-tone heading, white cards on the grey ground. */}
+      <section aria-labelledby="pains-title" className="overflow-hidden bg-ink-100">
+        <div className="frame section">
+          <h2 id="pains-title" className="font-display max-w-[24ch] text-balance text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[2.75rem]" data-reveal>
+            Sound familiar? <span className="text-ink-500">Most of our calls start with one of these.</span>
+          </h2>
+          <ul aria-label="Common GHL problems" className="shelf mt-5 md:mt-10 lg:grid lg:grid-cols-4 lg:gap-5">
             {pains.map((p, i) => (
-              <li key={p.quote} data-reveal style={{ ["--i" as string]: i % 2 }}>
-                <div className="group relative flex h-full flex-col rounded-[1.5rem] bg-ink-100 p-5 transition-colors duration-200 hover:bg-ink-200/70 has-[a:focus-visible]:bg-ink-200/70 md:rounded-[1.75rem] md:p-8 lg:p-9">
-                  <div className="flex items-start justify-between gap-4">
-                    <h3 className="font-display text-balance text-[1.375rem] font-semibold leading-[1.12] tracking-[-0.03em] md:text-[1.875rem] lg:max-w-[19ch] lg:text-[2.125rem]">
-                      <Link href={p.href} className="outline-none after:absolute after:inset-0 after:rounded-[1.5rem] md:after:rounded-[1.75rem]">
-                        “{p.quote}”
-                      </Link>
-                    </h3>
-                    <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-ink-50 text-ink-950 transition-colors duration-200 group-hover:bg-gold-500 group-has-[a:focus-visible]:bg-gold-500">
-                      <Icon name="arrow" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                    </span>
-                  </div>
-                  <div className="mt-4 flex gap-3 md:mt-auto md:pt-10">
-                    <span aria-hidden="true" className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-ink-950 text-gold-500">
-                      <Icon name="check" className="size-3.5" />
-                    </span>
-                    <p className="max-w-[44ch] text-pretty text-base text-ink-700 md:text-[1.0625rem]">{p.fix}</p>
-                  </div>
+              <li key={p.quote} data-reveal style={{ ["--i" as string]: i }}>
+                <div className="card-lift relative flex h-full flex-col rounded-[1.75rem] bg-white p-6 md:min-h-[18rem] md:p-8">
+                  <h3 className="font-display text-balance text-[1.375rem] font-semibold leading-[1.15] tracking-[-0.025em] md:text-[1.625rem]">
+                    “{p.quote}”
+                  </h3>
+                  <p className="mt-3 text-pretty text-base text-ink-700 md:text-[1.0625rem]">{p.fix}</p>
+                  <Link
+                    href={p.href}
+                    className="mt-auto inline-flex min-h-11 items-center gap-0.5 pt-6 font-medium text-ink-950 outline-none after:absolute after:inset-0 after:rounded-[1.75rem] hover:underline hover:underline-offset-4"
+                  >
+                    {p.cta} <Icon name="chevron" className="size-4" />
+                  </Link>
                 </div>
               </li>
             ))}
           </ul>
-          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between md:mt-10" data-reveal>
-            <p className="max-w-[46ch] text-pretty text-base text-ink-800 md:text-[length:var(--text-lead)]">
+          <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between md:mt-10" data-reveal>
+            <p className="max-w-[46ch] text-pretty text-base text-ink-700 md:text-[1.0625rem]">
               Tell us which one on a free call, and we&apos;ll say what we&apos;d do and what it costs.
             </p>
             <Link href="/book" data-track="book_call_click" data-track-location="home_pains" className="btn btn-ink shrink-0">
@@ -128,17 +123,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Services: two inset groups of four, one tap per row. */}
-      <section aria-labelledby="services-title" className="on-dark bg-ink-950 text-ink-50">
+      {/* Services: dark tiles, Apple product-tile style. Shelf on phones, 4 x 2 grid on desktop. */}
+      <section aria-labelledby="services-title" className="on-dark overflow-hidden bg-ink-950 text-ink-50">
         <div className="frame section">
-          <h2 id="services-title" className="h-title" data-reveal>What do you need done in GHL?</h2>
-          <div className="mt-5 md:mt-12">
+          <h2 id="services-title" className="font-display max-w-[24ch] text-balance text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[2.75rem]" data-reveal>
+            Services. <span className="text-ink-400">What do you need done in GHL?</span>
+          </h2>
+          <div className="mt-5 md:mt-10">
             <ServiceList items={serviceItems} />
           </div>
-          <p className="mt-5 flex flex-wrap items-center gap-x-3 text-base text-ink-300 md:mt-8" data-reveal>
+          <p className="mt-3 flex flex-wrap items-center gap-x-2 text-base text-ink-300 md:mt-8 md:text-[1.0625rem]" data-reveal>
             <span>Moving from ClickFunnels, Wix, Kajabi or HubSpot?</span>
-            <Link href="/services/migrations" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-gold-500 underline-offset-4 hover:underline">
-              See migrations <Icon name="arrow" className="size-4" />
+            <Link href="/services/migrations" className="inline-flex min-h-11 items-center gap-0.5 font-medium text-gold-500 hover:underline hover:underline-offset-4">
+              See migrations <Icon name="chevron" className="size-4" />
             </Link>
           </p>
         </div>
@@ -241,21 +238,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FAQ: heading and the "ask on the call" prompt on the left, the inset group on the right; on phones the prompt follows the list. */}
-      <section aria-labelledby="faq-title" className="bg-ink-100">
-        <div className="frame section grid gap-5 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-8">
-          <h2 id="faq-title" className="h-title lg:col-span-4 lg:row-start-1" data-reveal>Questions before you book</h2>
-          <div className="lg:col-span-8 lg:col-start-5 lg:row-span-2 lg:row-start-1">
-            <Faq items={homeFaqs} compact />
-          </div>
-          <div className="mt-1 flex flex-col gap-4 lg:col-span-4 lg:row-start-2 lg:mt-0 lg:self-start" data-reveal>
-            <p className="max-w-[30ch] text-pretty text-base text-ink-800 md:text-[length:var(--text-lead)]">
-              Didn&apos;t see your question? Ask it on the call, or read the{" "}
-              <Link href="/faq" className="link font-medium text-ink-950">full FAQ page</Link>.
+      {/* FAQ: Apple product-page style. One centred 980px column, large questions, thin dividers, text links to close. */}
+      <section aria-labelledby="faq-title" className="bg-ink-50">
+        <div className="frame section">
+          <div className="mx-auto max-w-[61.25rem]">
+            <h2 id="faq-title" className="font-display text-balance text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[2.75rem]" data-reveal>
+              Questions before you book.
+            </h2>
+            <div className="mt-5 md:mt-10">
+              <Faq items={homeFaqs} compact />
+            </div>
+            <p className="mt-6 flex flex-wrap items-center gap-x-5 text-base text-ink-700 md:mt-8 md:text-[1.0625rem]" data-reveal>
+              <span className="w-full sm:w-auto">Didn&apos;t see your question?</span>
+              <Link href="/book" data-track="book_call_click" data-track-location="home_faq" className="inline-flex min-h-11 items-center gap-0.5 font-medium text-ink-950 hover:underline hover:underline-offset-4">
+                Ask it on the free call <Icon name="chevron" className="size-4" />
+              </Link>
+              <Link href="/faq" className="inline-flex min-h-11 items-center gap-0.5 font-medium text-ink-950 hover:underline hover:underline-offset-4">
+                Read the full FAQ <Icon name="chevron" className="size-4" />
+              </Link>
             </p>
-            <Link href="/book" data-track="book_call_click" data-track-location="home_faq" className="btn btn-ink sm:self-start">
-              Book the free call <Icon name="arrow" className="size-4" />
-            </Link>
           </div>
         </div>
       </section>

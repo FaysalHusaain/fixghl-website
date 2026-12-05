@@ -39,23 +39,23 @@ export function FaqItem({ q, id, defaultOpen = false, compact = false, children 
   }, [id]);
 
   return (
-    <div id={id} className={`scroll-mt-28 ${compact ? "bg-ink-50 px-5 md:px-7" : "border-t border-ink-200 last:border-b"}`}>
-      <h3 className={`font-display ${compact ? "text-[1.0625rem] md:text-[1.25rem]" : "text-[1.25rem] md:text-[1.5rem]"} font-semibold leading-snug tracking-[-0.02em]`}>
+    <div id={id} className="scroll-mt-28 border-t border-ink-200 last:border-b">
+      <h3 className={`font-display ${compact ? "text-[1.1875rem] md:text-[1.375rem]" : "text-[1.25rem] md:text-[1.5rem]"} font-semibold leading-snug tracking-[-0.02em]`}>
         <button
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className={`group flex w-full cursor-pointer justify-between text-left ${compact ? "min-h-11 items-center gap-4 py-4 md:gap-6 md:py-6" : "items-start gap-6 py-6 md:py-7"}`}
+          className={`group flex w-full cursor-pointer justify-between text-left ${compact ? "min-h-11 items-center gap-6 py-5 md:py-6" : "items-start gap-6 py-6 md:py-7"}`}
         >
           <span>{q}</span>
-          <span className={`grid shrink-0 place-items-center rounded-full transition-transform duration-200 group-aria-expanded:rotate-45 ${compact ? "size-8 bg-ink-100 group-hover:bg-ink-200" : "mt-0.5 size-9 bg-ink-100"}`}>
-            <Icon name="plus" className="size-4" />
+          <span className={`grid shrink-0 place-items-center rounded-full transition-transform duration-200 group-aria-expanded:rotate-45 ${compact ? "size-7 text-ink-700" : "mt-0.5 size-9 bg-ink-100"}`}>
+            <Icon name="plus" className={compact ? "size-5" : "size-4"} />
           </span>
         </button>
       </h3>
       {/* Padding lives on the child: styles on the until-found element itself would show while it is hidden. */}
       <div ref={panel} data-faq-panel data-open={open}>
-        <p className={`measure -mt-1 pr-12 text-ink-700 ${compact ? "pb-5 max-md:text-base md:pb-7" : "pb-7"}`}>{children}</p>
+        <p className={`measure -mt-1 pr-12 text-ink-700 ${compact ? "pb-6 max-md:text-base md:text-[1.0625rem]" : "pb-7"}`}>{children}</p>
       </div>
     </div>
   );
