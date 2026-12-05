@@ -84,55 +84,61 @@ export default function Home() {
       <GhlHints />
       <Hero />
 
-      {/* Problem recognition */}
+      {/* Problem recognition: the visitor's words on top, what we do anchored at the foot of each card. */}
       <section aria-labelledby="pains-title" className="section">
-        <div className="frame grid gap-5 md:grid-cols-12 md:gap-12">
-          <div className="md:col-span-4">
-            <div className="md:sticky md:top-28">
-              <h2 id="pains-title" className="h-title" data-reveal>Sound familiar?</h2>
-              <p className="mt-2 text-ink-600 max-sm:text-base md:mt-5 md:max-w-[30ch]" data-reveal style={{ ["--i" as string]: 1 }}>
-                Most of our calls start with one of these.
-              </p>
-            </div>
+        <div className="frame">
+          <div className="grid gap-2 md:grid-cols-12 md:items-end md:gap-6">
+            <h2 id="pains-title" className="h-title md:col-span-7" data-reveal>Sound familiar?</h2>
+            <p className="text-base text-ink-600 md:col-span-5 md:justify-self-end md:text-[length:var(--text-lead)]" data-reveal style={{ ["--i" as string]: 1 }}>
+              Most of our calls start with one of these.
+            </p>
           </div>
-          <ul className="grid gap-2.5 md:col-span-8 md:gap-3 lg:grid-cols-2">
+          <ul className="mt-5 grid gap-3 md:mt-12 lg:grid-cols-2 lg:gap-4">
             {pains.map((p, i) => (
               <li key={p.quote} data-reveal style={{ ["--i" as string]: i % 2 }}>
-                <div className="group relative flex h-full flex-col rounded-[1.25rem] bg-ink-100 p-4 transition-colors hover:bg-ink-200 has-[a:focus-visible]:bg-ink-200 md:rounded-[1.5rem] md:p-7">
-                  <Link
-                    href={p.href}
-                    className="font-display text-[1.25rem] font-semibold leading-[1.2] tracking-[-0.02em] outline-none after:absolute after:inset-0 after:rounded-[inherit] md:text-[1.375rem] md:leading-[1.15] lg:text-[1.625rem]"
-                  >
-                    “{p.quote}”
-                  </Link>
-                  <p className="mt-1.5 text-base text-ink-800 md:mt-3">{p.fix}</p>
-                  <Icon name="arrow" className="mt-auto hidden size-5 text-ink-600 transition-transform group-hover:translate-x-1 md:mt-6 md:block" />
+                <div className="group relative flex h-full flex-col rounded-[1.5rem] bg-ink-100 p-5 transition-colors duration-200 hover:bg-ink-200/70 has-[a:focus-visible]:bg-ink-200/70 md:rounded-[1.75rem] md:p-8 lg:p-9">
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="font-display text-balance text-[1.375rem] font-semibold leading-[1.12] tracking-[-0.03em] md:text-[1.875rem] lg:max-w-[19ch] lg:text-[2.125rem]">
+                      <Link href={p.href} className="outline-none after:absolute after:inset-0 after:rounded-[1.5rem] md:after:rounded-[1.75rem]">
+                        “{p.quote}”
+                      </Link>
+                    </h3>
+                    <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-ink-50 text-ink-950 transition-colors duration-200 group-hover:bg-gold-500 group-has-[a:focus-visible]:bg-gold-500">
+                      <Icon name="arrow" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
+                  <div className="mt-4 flex gap-3 md:mt-auto md:pt-10">
+                    <span aria-hidden="true" className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-ink-950 text-gold-500">
+                      <Icon name="check" className="size-3.5" />
+                    </span>
+                    <p className="max-w-[44ch] text-pretty text-base text-ink-700 md:text-[1.0625rem]">{p.fix}</p>
+                  </div>
                 </div>
               </li>
             ))}
-            <li data-reveal className="on-dark flex flex-col gap-4 rounded-[1.25rem] bg-ink-950 p-4 text-ink-50 md:flex-row lg:col-span-2 md:items-center md:justify-between md:gap-6 md:rounded-[1.5rem] md:p-7">
-              <p className="max-w-[44ch] text-base text-ink-200">
-                Tell us which one on a free call, and we&apos;ll say what we&apos;d do and what it costs.
-              </p>
-              <Link href="/book" data-track="book_call_click" data-track-location="home_pains" className="btn btn-gold shrink-0">
-                Book a free 30-minute call <Icon name="arrow" className="size-4" />
-              </Link>
-            </li>
           </ul>
+          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between md:mt-10" data-reveal>
+            <p className="max-w-[46ch] text-pretty text-base text-ink-800 md:text-[length:var(--text-lead)]">
+              Tell us which one on a free call, and we&apos;ll say what we&apos;d do and what it costs.
+            </p>
+            <Link href="/book" data-track="book_call_click" data-track-location="home_pains" className="btn btn-ink shrink-0">
+              Book a free 30-minute call <Icon name="arrow" className="size-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Services */}
+      {/* Services: two inset groups of four, one tap per row. */}
       <section aria-labelledby="services-title" className="on-dark bg-ink-950 text-ink-50">
         <div className="frame section">
           <h2 id="services-title" className="h-title" data-reveal>What do you need done in GHL?</h2>
           <div className="mt-5 md:mt-12">
             <ServiceList items={serviceItems} />
           </div>
-          <p className="mt-3 md:mt-8" data-reveal>
-            <Link href="/services/migrations" className="inline-block py-1.5 text-base font-medium text-ink-200 underline decoration-ink-600 underline-offset-4 hover:text-gold-500 hover:decoration-gold-500">
-              Moving from ClickFunnels, Wix, Kajabi or HubSpot? See migrations
-              <Icon name="arrow" className="ml-1.5 inline size-4 align-[-0.15em]" />
+          <p className="mt-5 flex flex-wrap items-center gap-x-3 text-base text-ink-300 md:mt-8" data-reveal>
+            <span>Moving from ClickFunnels, Wix, Kajabi or HubSpot?</span>
+            <Link href="/services/migrations" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-gold-500 underline-offset-4 hover:underline">
+              See migrations <Icon name="arrow" className="size-4" />
             </Link>
           </p>
         </div>
@@ -235,23 +241,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FAQ */}
+      {/* FAQ: heading and the "ask on the call" prompt on the left, the inset group on the right; on phones the prompt follows the list. */}
       <section aria-labelledby="faq-title" className="bg-ink-100">
-        <div className="frame section grid gap-5 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-4">
-            <h2 id="faq-title" className="h-title lg:sticky lg:top-28" data-reveal>Questions before you book</h2>
-          </div>
-          <div className="lg:col-span-8">
+        <div className="frame section grid gap-5 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-8">
+          <h2 id="faq-title" className="h-title lg:col-span-4 lg:row-start-1" data-reveal>Questions before you book</h2>
+          <div className="lg:col-span-8 lg:col-start-5 lg:row-span-2 lg:row-start-1">
             <Faq items={homeFaqs} compact />
-            <div className="mt-4 flex flex-col gap-3 rounded-[1.25rem] bg-ink-50 p-4 sm:flex-row sm:gap-4 sm:items-center sm:justify-between md:p-8 lg:mt-10 lg:rounded-[1.5rem]">
-              <p className="max-w-[34ch] text-base text-ink-800 md:text-[length:var(--text-lead)]">
-                <span className="font-semibold text-ink-950">Didn&apos;t see your question?</span> Ask it on the call, or read the{" "}
-                <Link href="/faq" className="link font-medium text-ink-950">full FAQ page</Link>.
-              </p>
-              <Link href="/book" data-track="book_call_click" data-track-location="home_faq" className="btn btn-ink shrink-0">
-                Book the free call <Icon name="arrow" className="size-4" />
-              </Link>
-            </div>
+          </div>
+          <div className="mt-1 flex flex-col gap-4 lg:col-span-4 lg:row-start-2 lg:mt-0 lg:self-start" data-reveal>
+            <p className="max-w-[30ch] text-pretty text-base text-ink-800 md:text-[length:var(--text-lead)]">
+              Didn&apos;t see your question? Ask it on the call, or read the{" "}
+              <Link href="/faq" className="link font-medium text-ink-950">full FAQ page</Link>.
+            </p>
+            <Link href="/book" data-track="book_call_click" data-track-location="home_faq" className="btn btn-ink sm:self-start">
+              Book the free call <Icon name="arrow" className="size-4" />
+            </Link>
           </div>
         </div>
       </section>

@@ -3,26 +3,33 @@ import { Icon } from "@/components/ui/Icon";
 
 export type ServiceItem = { href: string; name: string; symptom: string };
 
-// Compact service list: each card is one tap to that service's page (a stretched link), a title and one line.
-// One column on phones, two from md up. No prices here: they live on /pricing and each service page.
+// Services as inset groups: rows in one rounded panel, separated by a 2px gap of the section ground (no rules).
+// Two groups side by side from md up, stacked on phones. Each row is one link to that service's page.
 export function ServiceList({ items }: { items: ServiceItem[] }) {
+  const half = Math.ceil(items.length / 2);
+  const groups = [items.slice(0, half), items.slice(half)];
   return (
-    <ul className="grid gap-2.5 md:grid-cols-2 md:gap-3">
-      {items.map((it, i) => (
-        <li key={it.href} data-reveal style={{ ["--i" as string]: i % 4 }}>
-          <div className="group relative flex h-full items-center justify-between gap-4 rounded-2xl bg-ink-900 px-4 py-3 transition-colors hover:bg-gold-500 hover:text-ink-950 has-[a:focus-visible]:bg-gold-500 has-[a:focus-visible]:text-ink-950 md:px-7 md:py-6">
-            <div className="min-w-0">
-              <h3 className="font-display text-[1.375rem] font-semibold leading-tight tracking-[-0.025em] md:text-[clamp(1.5rem,1rem+1vw,2rem)]">
-                <Link href={it.href} className="block outline-none after:absolute after:inset-0 after:rounded-2xl">
-                  {it.name}
-                </Link>
-              </h3>
-              <p className="text-base text-ink-300 group-hover:text-ink-800 group-has-[a:focus-visible]:text-ink-800 md:mt-1.5">{it.symptom}</p>
-            </div>
-            <Icon name="arrow" className="size-5 shrink-0 text-ink-400 transition-transform group-hover:translate-x-1 group-hover:text-ink-950 md:size-6" />
-          </div>
-        </li>
+    <div className="grid gap-3 md:grid-cols-2 md:gap-4">
+      {groups.map((group, g) => (
+        <ul key={g} className="flex flex-col gap-0.5 overflow-hidden rounded-[1.5rem] md:rounded-[1.75rem]" data-reveal style={{ ["--i" as string]: g }}>
+          {group.map((it) => (
+            <li key={it.href} className="flex-1">
+              <Link
+                href={it.href}
+                className="group flex h-full items-center gap-4 bg-ink-900 px-5 py-3.5 outline-none transition-colors duration-200 hover:bg-ink-800 focus-visible:bg-ink-800 md:px-7 md:py-6"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="font-display block text-[1.1875rem] font-semibold leading-tight tracking-[-0.02em] text-ink-50 transition-colors group-hover:text-gold-500 group-focus-visible:text-gold-500 md:text-[1.5rem]">
+                    {it.name}
+                  </span>
+                  <span className="mt-1 block text-pretty text-base text-ink-400">{it.symptom}</span>
+                </span>
+                <Icon name="arrow" className="size-5 shrink-0 text-ink-500 transition-all duration-200 group-hover:translate-x-1 group-hover:text-gold-500" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       ))}
-    </ul>
+    </div>
   );
 }
