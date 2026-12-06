@@ -16,3 +16,4 @@ The scheduled guide writer takes the first unchecked topic, writes it, and check
 - What is GoHighLevel, GoHighLevel cost, Is GoHighLevel down, Is GoHighLevel worth it, What GoHighLevel is used for, GoHighLevel snapshots, Workflow not triggering, Emails going to spam, ClickFunnels migration, Compare GHL vs ClickFunnels, How to set up GoHighLevel, Is GoHighLevel a good CRM, GoHighLevel SaaS mode explained, Cost to hire a GoHighLevel expert, GoHighLevel API key, Connect Twilio or LC Phone to GoHighLevel, Connect a custom domain to GoHighLevel, How to set up A2P 10DLC in GoHighLevel
 - How to connect Google Calendar or Calendly to GoHighLevel
 - How to create a sub-account in GoHighLevel
+- Why ad leads go cold in GoHighLevel (/guides/gohighlevel-ad-leads-not-converting): published manually on 2026-12-07, not by the guide writer. Do not write a duplicate on ad leads not converting or follow-up after the click.
