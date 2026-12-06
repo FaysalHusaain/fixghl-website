@@ -55,15 +55,16 @@ const pains = [
 ];
 
 // Done-for-you work first, fixes after.
+// group: the phone tabs (Set up / Build / Fix & move). Desktop shows all eight in this order.
 const serviceItems: ServiceItem[] = [
-  { href: "/services/ghl-setup", name: "GHL setup", symptom: "Domains, email, calendars and pipelines" },
-  { href: "/services/gohighlevel-for-coaches", name: "GHL for coaches", symptom: "Discovery calls, no-shows and memberships" },
-  { href: "/services/automation", name: "Workflows & automation", symptom: "Follow-up that runs without you" },
-  { href: "/services/funnels-websites", name: "Funnels & websites", symptom: "Phone-ready pages that feed your CRM" },
-  { href: "/services/migrations", name: "Migrations", symptom: "Moved while your old platform stays live" },
-  { href: "/services/ghl-fixes", name: "GHL fixes", symptom: "Workflows not firing, emails in spam" },
-  { href: "/services/saas-white-label", name: "SaaS mode & white-label", symptom: "Resell GHL under your own brand" },
-  { href: "/services/integrations", name: "Integrations", symptom: "Stripe, Zapier, Make, n8n, webhooks, APIs" },
+  { href: "/services/ghl-setup", name: "GHL setup", symptom: "Domains, email, calendars and pipelines", group: "Set up" },
+  { href: "/services/gohighlevel-for-coaches", name: "GHL for coaches", symptom: "Discovery calls, no-shows and memberships", group: "Set up" },
+  { href: "/services/automation", name: "Workflows & automation", symptom: "Follow-up that runs without you", group: "Build" },
+  { href: "/services/funnels-websites", name: "Funnels & websites", symptom: "Phone-ready pages that feed your CRM", group: "Build" },
+  { href: "/services/migrations", name: "Migrations", symptom: "Moved while your old platform stays live", group: "Fix & move" },
+  { href: "/services/ghl-fixes", name: "GHL fixes", symptom: "Workflows not firing, emails in spam", group: "Fix & move" },
+  { href: "/services/saas-white-label", name: "SaaS mode & white-label", symptom: "Resell GHL under your own brand", group: "Set up" },
+  { href: "/services/integrations", name: "Integrations", symptom: "Stripe, Zapier, Make, n8n, webhooks, APIs", group: "Build" },
 ];
 
 const reasons = [
@@ -123,7 +124,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Services: dark tiles, Apple product-tile style. 2 x 4 on phones and tablets, 4 x 2 on desktop. */}
+      {/* Services: phones get a segmented control (three tabs, a sliding highlight); from md up, dark tiles in a grid. */}
       <section aria-labelledby="services-title" className="on-dark overflow-hidden bg-ink-950 text-ink-50">
         <div className="frame section">
           <h2 id="services-title" className="font-display max-w-[24ch] text-balance text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[2.75rem]" data-reveal>
