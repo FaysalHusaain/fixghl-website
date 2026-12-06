@@ -25,7 +25,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 // Funnel order: hero, the problem in the visitor's words, services, promises, why a specialist, process, reviews, booking, FAQ, stats.
-// Phones: sections keep ~56px padding (--section) and 20px heading to content. Card rows scroll sideways (.shelf).
+// Phones: sections keep ~56px padding (--section) and 20px heading to content. Cards stack so every item is visible.
 
 const pains = [
   {
@@ -88,23 +88,23 @@ export default function Home() {
       <GhlHints />
       <Hero />
 
-      {/* Problem recognition: an Apple-store shelf. Two-tone heading, white cards on the grey ground. */}
+      {/* Problem recognition: two-tone heading, white cards on the grey ground. Stacked on phones, 2 up on tablets, 4 up on desktop. */}
       <section aria-labelledby="pains-title" className="overflow-hidden bg-ink-100">
         <div className="frame section">
           <h2 id="pains-title" className="font-display max-w-[24ch] text-balance text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[2.75rem]" data-reveal>
             Sound familiar? <span className="text-ink-500">Most of our calls start with one of these.</span>
           </h2>
-          <ul aria-label="Common GHL problems" className="shelf mt-5 md:mt-10 lg:grid lg:grid-cols-4 lg:gap-5">
+          <ul aria-label="Common GHL problems" className="mt-5 grid gap-3 md:mt-10 md:grid-cols-2 md:gap-4 lg:grid-cols-4 lg:gap-5">
             {pains.map((p, i) => (
               <li key={p.quote} data-reveal style={{ ["--i" as string]: i }}>
-                <div className="card-lift relative flex h-full flex-col rounded-[1.75rem] bg-white p-6 md:min-h-[18rem] md:p-8">
-                  <h3 className="font-display text-balance text-[1.375rem] font-semibold leading-[1.15] tracking-[-0.025em] md:text-[1.625rem]">
+                <div className="card-lift relative flex h-full flex-col rounded-[1.375rem] bg-white p-5 md:min-h-[18rem] md:rounded-[1.75rem] md:p-8">
+                  <h3 className="font-display text-balance text-[1.25rem] font-semibold leading-[1.2] tracking-[-0.02em] md:text-[1.625rem] md:leading-[1.15]">
                     “{p.quote}”
                   </h3>
-                  <p className="mt-3 text-pretty text-base text-ink-700 md:text-[1.0625rem]">{p.fix}</p>
+                  <p className="mt-1.5 text-pretty text-base text-ink-600 md:mt-3 md:text-[1.0625rem]">{p.fix}</p>
                   <Link
                     href={p.href}
-                    className="mt-auto inline-flex min-h-11 items-center gap-0.5 pt-6 font-medium text-ink-950 outline-none after:absolute after:inset-0 after:rounded-[1.75rem] hover:underline hover:underline-offset-4"
+                    className="-mb-2 mt-1 inline-flex min-h-11 items-center gap-0.5 self-start font-medium text-ink-950 outline-none after:absolute after:inset-0 after:rounded-[inherit] hover:underline hover:underline-offset-4 md:mb-0 md:mt-auto md:pt-6"
                   >
                     {p.cta} <Icon name="chevron" className="size-4" />
                   </Link>
@@ -112,7 +112,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between md:mt-10" data-reveal>
+          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between md:mt-10" data-reveal>
             <p className="max-w-[46ch] text-pretty text-base text-ink-700 md:text-[1.0625rem]">
               Tell us which one on a free call, and we&apos;ll say what we&apos;d do and what it costs.
             </p>
@@ -123,7 +123,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Services: dark tiles, Apple product-tile style. Shelf on phones, 4 x 2 grid on desktop. */}
+      {/* Services: dark tiles, Apple product-tile style. 2 x 4 on phones and tablets, 4 x 2 on desktop. */}
       <section aria-labelledby="services-title" className="on-dark overflow-hidden bg-ink-950 text-ink-50">
         <div className="frame section">
           <h2 id="services-title" className="font-display max-w-[24ch] text-balance text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[2.75rem]" data-reveal>
@@ -132,7 +132,7 @@ export default function Home() {
           <div className="mt-5 md:mt-10">
             <ServiceList items={serviceItems} />
           </div>
-          <p className="mt-3 flex flex-wrap items-center gap-x-2 text-base text-ink-300 md:mt-8 md:text-[1.0625rem]" data-reveal>
+          <p className="mt-5 flex flex-wrap items-center gap-x-2 text-base text-ink-300 md:mt-8 md:text-[1.0625rem]" data-reveal>
             <span>Moving from ClickFunnels, Wix, Kajabi or HubSpot?</span>
             <Link href="/services/migrations" className="inline-flex min-h-11 items-center gap-0.5 font-medium text-gold-500 hover:underline hover:underline-offset-4">
               See migrations <Icon name="chevron" className="size-4" />
