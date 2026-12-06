@@ -21,6 +21,7 @@ export const guides: ArticleMeta[] = [
       { href: "/services/automation", label: "Workflows and automation" },
       { href: "/glossary/trigger", label: "What is a trigger in GHL?" },
       { href: "/guides/is-gohighlevel-down", label: "Is GoHighLevel down? How to check" },
+      { href: "/guides/gohighlevel-ad-leads-not-converting", label: "Why ad leads go cold in GoHighLevel" },
     ],
   },
   {
@@ -433,6 +434,25 @@ export const guides: ArticleMeta[] = [
       { href: "/guides/how-to-set-up-gohighlevel", label: "How to set up GoHighLevel" },
       { href: "/guides/how-much-does-gohighlevel-cost", label: "How much does GoHighLevel cost?" },
       { href: "/glossary/sub-account", label: "What is a sub-account?" },
+    ],
+  },
+  {
+    slug: "gohighlevel-ad-leads-not-converting",
+    kind: "fix",
+    title: "Why Ad Leads Go Cold in GoHighLevel (and How to Fix the Follow-Up)",
+    metaTitle: "Why Ad Leads Go Cold in GoHighLevel (and How to Fix It)",
+    description:
+      "Ads bringing leads that never buy? Check the GoHighLevel follow-up first: workflow triggers, A2P, spam, missed-call text back and lead owners.",
+    summary: "Why ad leads stall after the click in GoHighLevel: workflow triggers, A2P, spam, missed-call text back, lead owners and a full test before launch.",
+    published: "2026-12-07",
+    updated: "2026-12-07",
+    faqs: [],
+    related: [
+      { href: "/services/ghl-fixes", label: "GHL fixes and troubleshooting" },
+      { href: "/guides/ghl-workflow-not-triggering", label: "GoHighLevel workflow not triggering: how to fix it" },
+      { href: "/guides/ghl-emails-going-to-spam", label: "GHL emails going to spam: domain, DNS and warm-up fixes" },
+      { href: "/resources/a2p-10dlc-checklist", label: "A2P 10DLC approval checklist" },
+      { href: "/services/automation", label: "Workflows and automation" },
     ],
   },
 ];
