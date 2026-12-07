@@ -1,0 +1,114 @@
+<p className="answer">To build a website on GoHighLevel, open a sub-account and go to Sites, then Websites, then New Website. Start from blank, a template or Build with AI, add your pages and navigation, set each page's SEO title and description, connect your domain in the website's Settings tab, and publish every page.</p>
+
+This guide follows HighLevel's own help center articles, checked on 7 December 2026. It covers when to use a website instead of a funnel, the build steps, the domain setup and the checks to run before launch. HighLevel moves menus from time to time, so the sources at the end link to the current articles.
+
+## Can you build a full website on GoHighLevel?
+
+Yes. GoHighLevel has a website builder inside every sub-account, under Sites. HighLevel describes it as a way to build, organize and publish multi-page sites, such as a business homepage, service pages, a contact page and content pages. You get desktop and mobile editing, page SEO settings, your own domain and built-in stats.
+
+The builder works in sections, rows, columns and elements, so you drag in headlines, images, buttons, forms and calendars without writing code. Saving and publishing are separate. You can keep editing a draft while the live site stays as it was. Earlier versions can be restored from Versions if an edit goes wrong.
+
+## Should you use a website or a funnel in GHL?
+
+Use a website when visitors should move around freely between pages, like a business homepage with services, about and contact pages. Use a funnel when you want visitors to follow steps in order, such as an opt-in page, then a booking page, then a thank-you page. Only funnel pages can be split tested.
+
+| | Website | Funnel |
+| --- | --- | --- |
+| How visitors move | Freely, through a navigation menu | Step by step, in a set order |
+| Typical use | Business site, service pages, information | Lead capture, booking, sales, campaigns |
+| Split testing | Not available | Available on funnel pages |
+| Menu path | Sites > Websites | Sites > Funnels |
+
+You can run both in one sub-account, for example a website for the brand and a funnel for each ad campaign or offer. Both use the same builder, and forms on either one add contacts to the same CRM.
+
+## How do you create a website in GoHighLevel step by step?
+
+Go to Sites, then Websites, click New Website and choose From Blank or From Templates. Name it and click Create. Then add a page, build it in the Website Builder with sections, rows and elements, and save. Repeat for each page, add a navigation menu and footer, then preview on desktop and mobile.
+
+1. Decide the site's goal, list the pages you need and collect your logo, brand colors, images and copy.
+2. In the sub-account, go to **Sites > Websites**, click **+ New Website**, choose **From Blank** or **From Templates**, enter a name and click **Create**. With a template, preview the designs and pick one.
+3. Click **Add New Page**, name it (for example "Home") and click **Create New Page**, then **Create From Blank** to open the Website Builder.
+4. Add a section, then a row inside it, then elements such as a **Headline**, **Sub-Headline**, image and button. Edit text and style in the right-hand panel.
+5. Select a button and choose what it does under **Button Actions**. For example, choose **Call** and enter your phone number for a "Call us now" button.
+6. Click the save icon. Saving keeps your work but doesn't change the public site.
+7. Go back to **Site Details**, click **Add New Page** for each page, build it and save.
+8. On the home page, add a full-width section at the top with a **Navigation Menu** element and point each link at the right page. Add a footer from **Elements > Prebuilt Elements > Footer** at the bottom.
+9. Use the preview button, then the mobile phone icon in the builder. If an element can't look right on both, duplicate it and set one copy to show only on desktop and the other only on mobile under **Advanced settings**.
+
+Each time you add a page, open the home page again and add it to the Navigation Menu, or visitors won't find it.
+
+## Can GoHighLevel build a website with AI?
+
+Yes. HighLevel's Funnel & Website AI creates pages from a prompt, guided questions, a public link or an image. In Sites, open Websites and click Build with AI. You can then ask it to rewrite copy, change the theme or add sections such as pricing, testimonials or FAQs without regenerating the whole page.
+
+There are two modes. **Assist** asks for the page name, niche, goal, audience and offer. **Build** takes a free-form prompt. HighLevel says the tool is currently available without extra AI usage charges, subject to usage limits, as listed on 7 December 2026.
+
+HighLevel's own article warns that a link or image import is used as inspiration and is not an exact copy. AI-written copy, claims, contact details, links and SEO text all need checking before you publish.
+
+## How do you connect your domain to a GoHighLevel website?
+
+Leave the builder, open the website's Settings tab and click Connect Domain under Domain. Choose Funnel/Website/Store/Blog/Webinar, enter your root domain or subdomain, and connect it automatically or by adding DNS records yourself. Once it shows as verified, pick it in the Domain dropdown, set the homepage and click Save.
+
+HighLevel's DNS values for sites, as listed on 7 December 2026:
+
+| You are connecting | Record | Host | Points to |
+| --- | --- | --- | --- |
+| Root domain (example.com) | A | @ | 162.159.140.166 |
+| Subdomain (www.example.com) | CNAME | www (the prefix only) | sites.ludicrous.cloud |
+
+- Don't create both an A record and a CNAME for the same hostname.
+- If Cloudflare manages your DNS, set the record to **DNS only**, not Proxied.
+- DNS changes can take up to 24 hours. SSL is added automatically once the domain is linked.
+- Set a default page and a 404 page for the domain from the **Action Required** reminder or **Edit Domain**.
+
+Our [guide to connecting a custom domain to GoHighLevel](/guides/connect-domain-to-gohighlevel) covers each registrar and the common errors in more detail.
+
+## How do you publish a GoHighLevel website?
+
+Open each page in the Website Builder, preview it one last time, click Save, then click Publish. Every page that should be live has to be published on its own. If you later unpublish a page, HighLevel lets you show a standard 404 or redirect visitors to another page or URL.
+
+You can also publish or unpublish a page without opening the builder. Go to **Sites > Websites**, open the site and use the actions menu on the page card.
+
+## How do you set up SEO on a GoHighLevel website?
+
+In the page builder, click the SEO icon to open SEO Meta Data and fill in the page title and description for every page. In the website's Settings tab, add a favicon and any tracking code. Then check that the domain loads over https and the right homepage appears before you ask Google to index it.
+
+- Give every page its own title and description, written with the words your customers search for.
+- Add the favicon, tracking code and chat widget in the website's **Settings** tab.
+- Image optimization is also in **Settings**. Smaller images load faster.
+- Check the mobile layout of every page before you publish.
+
+## What should you check before your GHL website goes live?
+
+Check that the domain is connected and verified, the site loads over https, the correct homepage appears, every page is published, navigation links go to the right pages, and desktop and mobile layouts look right. Then submit every form and booking link yourself and confirm each one creates a contact or notification.
+
+| Problem | What to check |
+| --- | --- |
+| Old content still showing | Save, publish, then open the live URL in a private window |
+| Domain stuck on pending | DNS records match HighLevel's values, no typos or conflicting records, wait for propagation |
+| 404 error | Domain is assigned to this website, the page is published, the path is right, the homepage is set |
+| SSL or privacy warning | DNS records, and Cloudflare set to DNS only |
+| Wrong menu links | Each item in the Navigation Menu element |
+| Form or calendar does nothing | Submit a test, then check the contact record, workflow and notifications |
+
+A form can submit without errors and still trigger nothing. If submissions arrive but nobody gets a follow-up, our guide on [GoHighLevel workflows not triggering](/guides/ghl-workflow-not-triggering) walks through the usual causes.
+
+## What we see in real accounts
+
+<mark className="todo">[[EXPERIENCE: When a client asks us to build their website in GoHighLevel, what is the one thing we set up or fix that a DIY build usually misses? A short example from a real build (what kind of business, what was wrong, what we changed) would be ideal.]]</mark>
+
+## Where to go next
+
+If you are new to the platform, follow our [step-by-step checklist for setting up GoHighLevel](/guides/how-to-set-up-gohighlevel) so the domain, email and phone are ready when the site launches. Moving an existing site? Our [ClickFunnels to GoHighLevel migration guide](/guides/migrate-clickfunnels-to-gohighlevel) shows the order of work. To have the site designed and built for you, see our [funnels and websites service](/services/funnels-websites).
+
+<TryGhl location="guide_how_to_build_a_website_on_gohighlevel" />
+
+## Sources
+
+All checked on 7 December 2026.
+
+- [Websites Overview](https://help.gohighlevel.com/support/solutions/articles/155000001633-websites-overview), HighLevel help center, last modified 19 November 2026: what websites are, websites vs funnels, split testing, Settings tab options, publish and unpublish, Versions.
+- [Getting Started: Launch a Website From Blank](https://help.gohighlevel.com/support/solutions/articles/155000005428-getting-started-launch-a-website-from-blank), help center, last modified 16 September 2026: build steps, navigation and footer, preview, SEO Meta Data and launch checks.
+- [Getting Started: Launch a Website From Template](https://help.gohighlevel.com/support/solutions/articles/155000005069-getting-started-launch-a-website-from-template), help center, last modified 18 August 2026: template route, connecting and assigning the domain, publishing.
+- [Funnels & Websites AI](https://help.gohighlevel.com/support/solutions/articles/155000006713-funnels-websites-ai), help center, last modified 8 October 2026: Build with AI, Assist and Build modes, usage charges and limits.
+- [How to Set Up Root Domain/Subdomain for Funnels/Websites](https://help.gohighlevel.com/support/solutions/articles/48001153720-how-to-set-up-root-domain-subdomain-for-funnels-websites), help center, last modified 16 October 2026: DNS records, Cloudflare, propagation, SSL and default pages.

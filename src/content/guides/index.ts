@@ -382,6 +382,7 @@ export const guides: ArticleMeta[] = [
     related: [
       { href: "/services/ghl-fixes", label: "GHL fixes and troubleshooting" },
       { href: "/services/funnels-websites", label: "GoHighLevel funnels and websites" },
+      { href: "/guides/how-to-build-a-website-on-gohighlevel", label: "How to build a website on GoHighLevel" },
       { href: "/guides/ghl-emails-going-to-spam", label: "GHL emails going to spam: domain, DNS and warm-up fixes" },
       { href: "/guides/how-to-set-up-gohighlevel", label: "How to set up GoHighLevel" },
       { href: "/glossary/sub-account", label: "What is a sub-account?" },
@@ -453,6 +454,30 @@ export const guides: ArticleMeta[] = [
       { href: "/guides/ghl-emails-going-to-spam", label: "GHL emails going to spam: domain, DNS and warm-up fixes" },
       { href: "/resources/a2p-10dlc-checklist", label: "A2P 10DLC approval checklist" },
       { href: "/services/automation", label: "Workflows and automation" },
+    ],
+  },
+  {
+    slug: "how-to-build-a-website-on-gohighlevel",
+    title: "How to build a website on GoHighLevel",
+    metaTitle: "How to Build a Website on GoHighLevel: Step by Step",
+    description:
+      "Build a website on GoHighLevel: create it in Sites, add pages and navigation, use Build with AI, connect your domain, set page SEO and publish.",
+    summary: "Building a GHL website step by step: website vs funnel, pages and navigation, Build with AI, domain DNS records, SEO settings, publishing and launch checks.",
+    published: "2026-12-07",
+    updated: "2026-12-07",
+    ctaLine: "Want your GoHighLevel website designed and built for you? Tell us what you need on a free 30-minute call.",
+    faqs: [
+      { q: "Where is the website builder in GoHighLevel?", a: "Inside a sub-account, go to Sites, then Websites, and click + New Website. You can start from blank, from a template, or with Build with AI." },
+      { q: "What is the difference between a website and a funnel in GoHighLevel?", a: "Visitors move freely around a website through its menu, while a funnel takes them through steps in a set order. HighLevel only offers split testing on funnel pages." },
+      { q: "What DNS records does a GoHighLevel website need?", a: "For a root domain, an A record on @ pointing to 162.159.140.166. For a subdomain such as www, a CNAME pointing to sites.ludicrous.cloud. Values as listed by HighLevel in December 2026." },
+      { q: "Can GoHighLevel build a website with AI?", a: "Yes. Funnel & Website AI creates pages from a prompt, guided questions, a link or an image. HighLevel says it currently has no extra AI usage charge, subject to usage limits, as listed in December 2026." },
+    ],
+    related: [
+      { href: "/services/funnels-websites", label: "Funnels and websites in GHL" },
+      { href: "/guides/connect-domain-to-gohighlevel", label: "How to connect a custom domain to GoHighLevel" },
+      { href: "/guides/how-to-set-up-gohighlevel", label: "How to set up GoHighLevel" },
+      { href: "/guides/migrate-clickfunnels-to-gohighlevel", label: "How to migrate from ClickFunnels to GoHighLevel" },
+      { href: "/compare/gohighlevel-vs-clickfunnels", label: "GoHighLevel vs ClickFunnels" },
     ],
   },
 ];
