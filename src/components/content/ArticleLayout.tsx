@@ -29,6 +29,7 @@ export function ArticleLayout({
   sidebarDesktopOnly = false,
   lead,
   wide,
+  minimalSchema = false,
 }: {
   meta: ArticleMeta;
   crumbs: Crumb[];
@@ -39,6 +40,7 @@ export function ArticleLayout({
   sidebarDesktopOnly?: boolean; // hide the "On this page" sidebar under 1024px
   lead?: ReactNode; // shown under the byline, inside the header (an answer-first paragraph for tool pages)
   wide?: ReactNode; // a full-width band between the header and the article body (tools, such as the cost calculator)
+  minimalSchema?: boolean; // Article only (plus the breadcrumbs): no WebPage review node and no FAQPage
 }) {
   const hasFaqs = meta.faqs.length > 0;
   const offer = OFFER[meta.kind ?? "setup"];
@@ -47,8 +49,8 @@ export function ArticleLayout({
     <>
       <JsonLd
         data={[
-          article({ title: meta.title, description: meta.description, path, published: meta.published, updated: meta.updated, type: schemaType }),
-          reviewedPage({ title: meta.title, description: meta.description, path, updated: meta.updated }),
+          article({ title: meta.title, description: meta.description, path, published: meta.published, updated: meta.updated, type: schemaType, inlineOrg: minimalSchema }),
+          ...(minimalSchema ? [] : [reviewedPage({ title: meta.title, description: meta.description, path, updated: meta.updated })]),
         ]}
       />
       <article>
@@ -116,7 +118,7 @@ export function ArticleLayout({
               <>
                 <h2 id="faq">Frequently asked questions</h2>
                 <div className="not-prose">
-                  <Faq items={meta.faqs} openFirst={false} />
+                  <Faq items={meta.faqs} openFirst={false} schema={!minimalSchema} />
                 </div>
               </>
             )}

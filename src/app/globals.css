@@ -236,36 +236,79 @@
 
 /* GoHighLevel cost calculator (/resources/gohighlevel-cost-calculator). White panels on a light band, one dark summary.
    Selected states are a fill change (ink), never a border; every control keeps a 44px target. */
-.calc-option {
-  display: block; width: 100%; min-height: 44px; text-align: left; padding: 1rem 1.125rem; border-radius: 1.125rem;
+.calc-legend { font-family: var(--font-display); font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: var(--color-ink-950); }
+
+.calc-card { display: flex; cursor: pointer; }
+.calc-card-body {
+  display: flex; flex-direction: column; width: 100%; min-height: 44px; padding: 1rem 1.125rem; border-radius: 1.125rem;
   background: var(--color-ink-100); color: var(--color-ink-950);
   transition: background-color 180ms var(--ease-out-soft), color 180ms var(--ease-out-soft), transform 160ms var(--ease-out-soft);
 }
-.calc-option-line { color: var(--color-ink-600); }
-.calc-option:hover { background: var(--color-ink-200); }
-.calc-option:active { transform: scale(0.985); }
-.calc-option[aria-checked="true"] { background: var(--color-ink-950); color: var(--color-ink-50); }
-.calc-option[aria-checked="true"] .calc-option-line { color: var(--color-ink-300); }
-.calc-option:focus-visible { outline-offset: 3px; }
+.calc-card-compact { padding: 0.875rem 0.75rem; }
+.calc-card-line { color: var(--color-ink-600); }
+.calc-card:hover .calc-card-body { background: var(--color-ink-200); }
+.calc-card:active .calc-card-body { transform: scale(0.985); }
+.calc-card input:checked + .calc-card-body { background: var(--color-ink-950); color: var(--color-ink-50); }
+.calc-card input:checked + .calc-card-body .calc-card-line { color: var(--color-ink-300); }
+.calc-card input:focus-visible + .calc-card-body { outline: 2px solid var(--color-ink-950); outline-offset: 3px; }
+@media (forced-colors: active) { .calc-card input:checked + .calc-card-body { outline: 3px solid Highlight; } }
+@media (prefers-reduced-motion: reduce) { .calc-card:active .calc-card-body { transform: none; } }
 
-.calc-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.calc-chip { display: flex; }
-.calc-chip > span {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 4.5rem; padding: 0 1.125rem; border-radius: 999px;
-  background: var(--color-ink-100); color: var(--color-ink-900); cursor: pointer;
-  font-size: var(--text-small); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap;
-  transition: background-color 180ms var(--ease-out-soft), color 180ms var(--ease-out-soft), transform 160ms var(--ease-out-soft);
+/* Amount choices. The grid follows its own width: 2 per row with Custom full width when narrow, 3 + 2 when each
+   card would be too narrow for its text in one row, and 5 in one row from 704px (5 cards of 133px or more, the
+   width "About 2,000 min" needs, plus 4 gaps). */
+.calc-levels { container-type: inline-size; }
+.calc-level-grid { display: grid; gap: 0.75rem 0.625rem; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0.5rem; }
+.calc-level-custom { grid-column: 1 / -1; }
+@container (min-width: 26rem) {
+  .calc-level-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .calc-level-custom { grid-column: span 2; } /* 3 + 2: Custom takes the last two columns, so both rows are full */
 }
-.calc-chip:hover > span { background: var(--color-ink-200); }
-.calc-chip:active > span { transform: scale(0.96); }
-.calc-chip input:checked + span { background: var(--color-ink-950); color: var(--color-ink-50); }
-.calc-chip input:focus-visible + span { outline: 2px solid var(--color-ink-950); outline-offset: 2px; }
+@container (min-width: 44rem) {
+  .calc-level-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .calc-level-custom { grid-column: auto; }
+}
+.calc-level { position: relative; }
+.calc-level-label { display: block; font-weight: 600; white-space: nowrap; }
+.calc-level-value { display: block; margin-top: 0.125rem; font-size: 0.8125rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Pinned to the card's top edge, so it never changes the card's height or sits on the text. */
+.calc-tag-corner { position: absolute; top: -0.625rem; right: 0.625rem; min-height: 1.25rem; padding: 0 0.5rem; font-size: 0.75rem; pointer-events: none; }
+
+/* Small filled label. Gold is a fill with ink text, never gold text on white. */
+.calc-tag { display: inline-flex; align-items: center; min-height: 1.5rem; padding: 0 0.5rem; border-radius: 999px; background: var(--color-gold-500); color: var(--color-ink-950); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+
+/* "i" buttons: an 18px mark inside a 44px target; the definition opens right after the button. */
+.calc-info {
+  display: inline-grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; margin: -0.875rem -0.625rem -0.875rem -0.5rem; vertical-align: middle;
+  border-radius: 999px; color: var(--color-ink-600); cursor: pointer; transition: color 160ms var(--ease-out-soft);
+}
+.calc-info:hover, .calc-info[aria-expanded="true"] { color: var(--color-ink-950); }
+.calc-info:focus-visible { outline: 2px solid var(--color-ink-950); outline-offset: -6px; }
+.calc-info-dark { color: var(--color-ink-400); }
+.calc-info-dark:hover, .calc-info-dark[aria-expanded="true"] { color: var(--color-ink-50); }
+.calc-info-dark:focus-visible { outline-color: var(--color-gold-500); }
+.calc-info-text {
+  display: block; margin-block: 0.625rem 0.25rem; padding: 0.75rem 1rem; border-radius: 0.875rem; max-width: 52ch;
+  background: var(--color-ink-100); color: var(--color-ink-900); font-size: var(--text-small); font-weight: 400; line-height: 1.5; letter-spacing: 0;
+  font-family: var(--font-sans);
+}
+.calc-info-text-dark { background: var(--color-ink-800); color: var(--color-ink-100); }
+
+.calc-fact { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 1rem; }
+.calc-fact dd { font-weight: 600; font-size: 1.0625rem; }
+.calc-fact-note { display: block; margin-top: 0.125rem; font-size: var(--text-small); color: var(--color-ink-400); }
+.calc-link { min-height: 44px; font-size: var(--text-small); font-weight: 600; color: var(--color-ink-50); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--color-ink-600); }
+.calc-link:hover { text-decoration-color: var(--color-gold-500); }
+.calc-breakdown { border-top: 0; }
+.calc-breakdown summary:focus-visible { outline: 2px solid var(--color-gold-500); outline-offset: 4px; }
 
 .calc-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
 
 .calc-switch {
-  appearance: none; position: relative; inline-size: 3.25rem; block-size: 2rem; border-radius: 999px; margin: 0;
-  background: var(--color-ink-200); cursor: pointer; transition: background-color 200ms var(--ease-out-soft);
+  appearance: none; position: relative; inline-size: 3.25rem; block-size: 2rem; border-radius: 999px; margin: -0.375rem;
+  /* A transparent 6px border grows the tap target to 44px without changing what you see. */
+  box-sizing: content-box; border: 0.375rem solid transparent; background-clip: padding-box;
+  background-color: var(--color-ink-200); cursor: pointer; transition: background-color 200ms var(--ease-out-soft);
 }
 .calc-switch::before {
   content: ""; position: absolute; inset-block-start: 3px; inset-inline-start: 3px; inline-size: 1.625rem; aspect-ratio: 1; border-radius: 999px;
@@ -300,9 +343,17 @@
 .calc-addon + .calc-addon { box-shadow: 0 -1px 0 var(--color-ink-100); }
 .calc-group + .calc-group { box-shadow: 0 -1px 0 var(--color-ink-800); }
 
+/* Desktop: questions about 58%, results about 42%, both placed in row 1. The results card follows you down the
+   page 96px from the top (68px header + 28px) and scrolls inside itself if it ever outgrows the screen. The
+   questions column gets room at the bottom so the card stays pinned through the last question. */
+@media (min-width: 64rem) {
+  .calc-layout { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .calc-questions { grid-column: 1; grid-row: 1; padding-bottom: clamp(12rem, 32vh, 20rem); }
+  .calc-summary { grid-column: 2; grid-row: 1; align-self: start; }
+}
 /* Desktop: the summary follows you down the page and scrolls inside itself if it ever outgrows the screen. */
 @media (min-width: 64rem) {
-  .calc-summary { position: sticky; top: calc(var(--header-h) + 1.5rem); max-height: calc(100dvh - var(--header-h) - 3rem); overflow-y: auto; border-radius: 1.75rem; scrollbar-width: none; }
+  .calc-summary { position: sticky; top: calc(var(--header-h) + 1.75rem); max-height: calc(100dvh - var(--header-h) - 3.25rem); overflow-y: auto; border-radius: 1.75rem; scrollbar-width: none; }
   .calc-summary::-webkit-scrollbar { display: none; }
 }
 
@@ -315,3 +366,13 @@
 .calc-mobile-total[data-show] { translate: 0 0; }
 @media (max-width: 63.99rem) { .calc { padding-bottom: 5.5rem; } }
 @media (min-width: 64rem) { .calc-mobile-total { display: none; } }
+
+/* Apple-style card lift: a soft shadow under the card, a little more and a small scale on hover. */
+.card-lift { box-shadow: 0 4px 14px rgb(8 8 10 / 0.06); transition: box-shadow 300ms var(--ease-out-soft), transform 300ms var(--ease-out-soft); }
+.card-lift:hover, .card-lift:has(a:focus-visible) { box-shadow: 0 10px 28px rgb(8 8 10 / 0.12); transform: scale(1.012); }
+@media (prefers-reduced-motion: reduce) { .card-lift, .card-lift:hover { transition: none; transform: none; } }
+
+/* Service tabs (phones): the open panel fades up a little each time a tab is chosen. */
+@keyframes svc-panel-in { from { opacity: 0; transform: translateY(8px); } }
+.svc-panel-in { animation: svc-panel-in 320ms var(--ease-out-soft) both; }
+@media (prefers-reduced-motion: reduce) { .svc-panel-in { animation: none; } }

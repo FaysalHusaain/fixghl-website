@@ -21,6 +21,7 @@ export const guides: ArticleMeta[] = [
       { href: "/services/automation", label: "Workflows and automation" },
       { href: "/glossary/trigger", label: "What is a trigger in GHL?" },
       { href: "/guides/is-gohighlevel-down", label: "Is GoHighLevel down? How to check" },
+      { href: "/guides/gohighlevel-ad-leads-not-converting", label: "Why ad leads go cold in GoHighLevel" },
     ],
   },
   {
@@ -140,7 +141,7 @@ export const guides: ArticleMeta[] = [
       "Is GoHighLevel worth it, legit or a scam? An honest review of its pros and cons, the real costs, who it suits and who should skip it.",
     summary: "An honest GoHighLevel review: whether it is legit, its strengths and downsides, real costs, and who it suits or does not.",
     published: "2026-10-31",
-    updated: "2026-10-31",
+    updated: "2026-12-03",
     ctaLine: "Not sure GoHighLevel fits your business? Tell us what you run today and we'll give you a straight answer on a free 30-minute call.",
     faqs: [
       { q: "Is GoHighLevel legit?", a: "Yes. GoHighLevel is made by HighLevel LLC, a subsidiary of GoHighLevel Inc., with its head office in Dallas, Texas. Prices are published, plans are month to month, and you can cancel from your dashboard at any time." },
@@ -162,7 +163,7 @@ export const guides: ArticleMeta[] = [
       "What GoHighLevel is used for: 12 real examples for coaches, agencies and local businesses, from call booking and funnels to missed-call text-back.",
     summary: "Twelve real GoHighLevel use cases for coaches, agencies and local businesses, each with the features it relies on.",
     published: "2026-10-31",
-    updated: "2026-10-31",
+    updated: "2026-12-07",
     ctaLine: "Know which of these you want running? We'll scope it with you on a free 30-minute call.",
     faqs: [
       { q: "What is GoHighLevel mainly used for?", a: "Capturing leads, following up with them automatically and turning them into booked calls, sales and reviews. It combines a CRM, funnels, email and SMS, calendars, workflows, reviews and payments in one account." },
@@ -381,6 +382,7 @@ export const guides: ArticleMeta[] = [
     related: [
       { href: "/services/ghl-fixes", label: "GHL fixes and troubleshooting" },
       { href: "/services/funnels-websites", label: "GoHighLevel funnels and websites" },
+      { href: "/guides/how-to-build-a-website-on-gohighlevel", label: "How to build a website on GoHighLevel" },
       { href: "/guides/ghl-emails-going-to-spam", label: "GHL emails going to spam: domain, DNS and warm-up fixes" },
       { href: "/guides/how-to-set-up-gohighlevel", label: "How to set up GoHighLevel" },
       { href: "/glossary/sub-account", label: "What is a sub-account?" },
@@ -409,6 +411,73 @@ export const guides: ArticleMeta[] = [
       { href: "/guides/connect-twilio-lc-phone-gohighlevel", label: "How to connect Twilio or LC Phone to GoHighLevel" },
       { href: "/guides/connect-domain-to-gohighlevel", label: "How to connect a custom domain to GoHighLevel" },
       { href: "/guides/how-much-does-gohighlevel-cost", label: "How much does GoHighLevel cost?" },
+    ],
+  },
+  {
+    slug: "how-to-create-a-sub-account-in-gohighlevel",
+    title: "How to create a sub-account in GoHighLevel",
+    metaTitle: "How to Create a Sub-Account in GoHighLevel: Step by Step",
+    description:
+      "Create a GoHighLevel sub-account: the exact steps, blank vs snapshot vs industry, sub-account limits per plan, and what to connect before it goes live.",
+    summary: "Creating a GHL sub-account step by step: plan limits, blank vs snapshot vs industry, client vs own account, setup after creation and deleting one.",
+    published: "2026-12-03",
+    updated: "2026-12-03",
+    ctaLine: "Need client sub-accounts built and ready to take leads? We'll set them up with you. The first 30-minute call is free.",
+    faqs: [
+      { q: "How many sub-accounts can I create in GoHighLevel?", a: "The $97 Starter plan includes up to three sub-accounts. The $297 Unlimited plan and the $497 plan include unlimited sub-accounts. Plan details as listed by HighLevel in December 2026." },
+      { q: "Where do I create a sub-account in GoHighLevel?", a: "In the agency view, click Sub-accounts in the left menu, then Create Sub-Account at the top right. To start from a snapshot instead, go to Account Snapshots and click Create New Account (+) beside the snapshot." },
+      { q: "Is a sub-account the same as a location in GoHighLevel?", a: "Yes. HighLevel's help center says all sub-accounts function as locations, so the two words mean the same thing in menus and API docs." },
+      { q: "Can I undo deleting a sub-account in GoHighLevel?", a: "Only for 24 hours. HighLevel shows a Click here to undo link on the Sub-Accounts page during that window. After that, contacts, messages, campaigns, settings, phone numbers and A2P campaigns can't be recovered." },
+    ],
+    related: [
+      { href: "/services/ghl-setup", label: "GHL account setup" },
+      { href: "/guides/gohighlevel-snapshots", label: "GoHighLevel snapshots: what they are and how to use them" },
+      { href: "/guides/how-to-set-up-gohighlevel", label: "How to set up GoHighLevel" },
+      { href: "/guides/how-much-does-gohighlevel-cost", label: "How much does GoHighLevel cost?" },
+      { href: "/glossary/sub-account", label: "What is a sub-account?" },
+    ],
+  },
+  {
+    slug: "gohighlevel-ad-leads-not-converting",
+    kind: "fix",
+    title: "Why Ad Leads Go Cold in GoHighLevel (and How to Fix the Follow-Up)",
+    metaTitle: "Why Ad Leads Go Cold in GoHighLevel (and How to Fix It)",
+    description:
+      "Ads bringing leads that never buy? Check the GoHighLevel follow-up first: workflow triggers, A2P, spam, missed-call text back and lead owners.",
+    summary: "Why ad leads stall after the click in GoHighLevel: workflow triggers, A2P, spam, missed-call text back, lead owners and a full test before launch.",
+    published: "2026-12-07",
+    updated: "2026-12-07",
+    faqs: [],
+    related: [
+      { href: "/services/ghl-fixes", label: "GHL fixes and troubleshooting" },
+      { href: "/guides/ghl-workflow-not-triggering", label: "GoHighLevel workflow not triggering: how to fix it" },
+      { href: "/guides/ghl-emails-going-to-spam", label: "GHL emails going to spam: domain, DNS and warm-up fixes" },
+      { href: "/resources/a2p-10dlc-checklist", label: "A2P 10DLC approval checklist" },
+      { href: "/services/automation", label: "Workflows and automation" },
+    ],
+  },
+  {
+    slug: "how-to-build-a-website-on-gohighlevel",
+    title: "How to build a website on GoHighLevel",
+    metaTitle: "How to Build a Website on GoHighLevel: Step by Step",
+    description:
+      "Build a website on GoHighLevel: create it in Sites, add pages and navigation, use Build with AI, connect your domain, set page SEO and publish.",
+    summary: "Building a GHL website step by step: website vs funnel, pages and navigation, Build with AI, domain DNS records, SEO settings, publishing and launch checks.",
+    published: "2026-12-07",
+    updated: "2026-12-07",
+    ctaLine: "Want your GoHighLevel website designed and built for you? Tell us what you need on a free 30-minute call.",
+    faqs: [
+      { q: "Where is the website builder in GoHighLevel?", a: "Inside a sub-account, go to Sites, then Websites, and click + New Website. You can start from blank, from a template, or with Build with AI." },
+      { q: "What is the difference between a website and a funnel in GoHighLevel?", a: "Visitors move freely around a website through its menu, while a funnel takes them through steps in a set order. HighLevel only offers split testing on funnel pages." },
+      { q: "What DNS records does a GoHighLevel website need?", a: "For a root domain, an A record on @ pointing to 162.159.140.166. For a subdomain such as www, a CNAME pointing to sites.ludicrous.cloud. Values as listed by HighLevel in December 2026." },
+      { q: "Can GoHighLevel build a website with AI?", a: "Yes. Funnel & Website AI creates pages from a prompt, guided questions, a link or an image. HighLevel says it currently has no extra AI usage charge, subject to usage limits, as listed in December 2026." },
+    ],
+    related: [
+      { href: "/services/funnels-websites", label: "Funnels and websites in GHL" },
+      { href: "/guides/connect-domain-to-gohighlevel", label: "How to connect a custom domain to GoHighLevel" },
+      { href: "/guides/how-to-set-up-gohighlevel", label: "How to set up GoHighLevel" },
+      { href: "/guides/migrate-clickfunnels-to-gohighlevel", label: "How to migrate from ClickFunnels to GoHighLevel" },
+      { href: "/compare/gohighlevel-vs-clickfunnels", label: "GoHighLevel vs ClickFunnels" },
     ],
   },
 ];

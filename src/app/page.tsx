@@ -14,9 +14,7 @@ import { BookingModule } from "@/components/booking/BookingModule";
 import { GhlHints } from "@/components/booking/GhlHints";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { migrationServices } from "@/content/services";
 import { homeFaqs } from "@/content/faqs";
-import { servicePriceLine } from "@/content/pricing";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -27,53 +25,47 @@ export const metadata: Metadata = pageMetadata({
 });
 
 // Funnel order: hero, the problem in the visitor's words, services, promises, why a specialist, process, reviews, booking, FAQ, stats.
+// Phones: sections keep ~56px padding (--section) and 20px heading to content. Cards stack so every item is visible.
 
 const pains = [
   {
-    quote: "Our workflow worked last week. Now it enrolls nobody.",
-    cause: "It's in draft, a filter no contact meets, or re-entry is off.",
-    fix: "We find the setting at fault, fix it and test with a fresh contact.",
+    quote: "Our workflow stopped enrolling anyone.",
+    fix: "We find the setting at fault, fix it and test it with a fresh contact.",
     href: "/guides/ghl-workflow-not-triggering",
-    cta: "Read the workflow not triggering guide",
+    cta: "Read the fix",
   },
   {
-    quote: "We bought GoHighLevel months ago and still haven't set it up.",
-    cause: "Too many settings and no clear order to do them in.",
-    fix: "We build domains, email, calendars, pipeline and follow-up in order, then hand it over.",
+    quote: "We bought GHL and never set it up.",
+    fix: "We set up domains, email, calendars, pipeline and follow‑up in order, then hand it over.",
     href: "/services/ghl-setup",
-    cta: "See our GHL setup service",
+    cta: "See the service",
   },
   {
-    quote: "Our follow-up still happens by hand, when someone remembers.",
-    cause: "Leads, bookings and no-shows aren't connected to workflows.",
-    fix: "We build the follow-up as workflows and test every branch.",
+    quote: "Our follow‑up still happens by hand.",
+    fix: "We build your follow‑up as workflows and test every branch.",
     href: "/services/automation",
-    cta: "See our automation service",
+    cta: "See the service",
   },
   {
-    quote: "We want to leave ClickFunnels, but our funnels are live and earning.",
-    cause: "Contacts, pages, checkout and sequences each move differently.",
-    fix: "We rebuild and test in GHL while the old platform stays live, then switch on a date you pick.",
+    quote: "We want off ClickFunnels, but our funnels are live.",
+    fix: "We rebuild in GHL while ClickFunnels stays live, then switch on a date you pick.",
     href: "/services/migrations",
-    cta: "See our migration service",
+    cta: "See the service",
   },
 ];
 
 // Done-for-you work first, fixes after.
-const serviceItems: ServiceItem[] = ([
-  { href: "/services/ghl-setup", name: "GHL setup", symptom: "A new account built properly: domains, email, calendars, pipelines" },
-  { href: "/services/automation", name: "Workflows & automation", symptom: "Follow-up, reminders and pipeline moves that run without you" },
-  { href: "/services/funnels-websites", name: "Funnels & websites", symptom: "Pages that work on phones and feed your CRM" },
-  {
-    href: "/services/migrations",
-    name: "Migrations",
-    symptom: "Moving from ClickFunnels, Wix, Kajabi or HubSpot",
-    links: migrationServices.map((m) => ({ href: m.path, label: m.name })),
-  },
-  { href: "/services/ghl-fixes", name: "GHL fixes", symptom: "Workflows not firing, emails in spam, missed bookings, failed syncs" },
-  { href: "/services/saas-white-label", name: "SaaS mode & white-label", symptom: "Resell GHL under your brand with plans and rebilling" },
-  { href: "/services/integrations", name: "Integrations", symptom: "Stripe, Zapier, Make, n8n, ManyChat, webhooks and APIs" },
-] as ServiceItem[]).map((it) => ({ ...it, price: servicePriceLine[it.href.split("/").pop()!] }));
+// group: the phone tabs (Set up / Build / Fix & move). Desktop shows all eight in this order.
+const serviceItems: ServiceItem[] = [
+  { href: "/services/ghl-setup", name: "GHL setup", symptom: "Domains, email, calendars and pipelines", group: "Set up" },
+  { href: "/services/gohighlevel-for-coaches", name: "GHL for coaches", symptom: "Discovery calls, no-shows and memberships", group: "Set up" },
+  { href: "/services/automation", name: "Workflows & automation", symptom: "Follow-up that runs without you", group: "Build" },
+  { href: "/services/funnels-websites", name: "Funnels & websites", symptom: "Phone-ready pages that feed your CRM", group: "Build" },
+  { href: "/services/migrations", name: "Migrations", symptom: "Moved while your old platform stays live", group: "Fix & move" },
+  { href: "/services/ghl-fixes", name: "GHL fixes", symptom: "Workflows not firing, emails in spam", group: "Fix & move" },
+  { href: "/services/saas-white-label", name: "SaaS mode & white-label", symptom: "Resell GHL under your own brand", group: "Set up" },
+  { href: "/services/integrations", name: "Integrations", symptom: "Stripe, Zapier, Make, n8n, webhooks, APIs", group: "Build" },
+];
 
 const reasons = [
   { title: "GoHighLevel is all we do", body: "Every project we have taken on since 2019 has been a GHL project. After more than 100 of them, we have usually seen your problem before." },
@@ -97,86 +89,75 @@ export default function Home() {
       <GhlHints />
       <Hero />
 
-      {/* Problem recognition */}
-      <section aria-labelledby="pains-title" className="section">
-        <div className="frame grid gap-8 md:grid-cols-12 md:gap-12">
-          <div className="md:col-span-4">
-            <div className="md:sticky md:top-28">
-              <h2 id="pains-title" className="h-title" data-reveal>Sound familiar?</h2>
-              <p className="mt-5 max-w-[30ch] text-ink-600" data-reveal style={{ ["--i" as string]: 1 }}>
-                Most of our calls start with one of these.
-              </p>
-            </div>
-          </div>
-          <ul className="flex flex-col gap-2 md:col-span-8">
+      {/* Problem recognition: two-tone heading, white cards on the grey ground. Stacked on phones, 2 up on tablets, 4 up on desktop. */}
+      <section aria-labelledby="pains-title" className="overflow-hidden bg-ink-100">
+        <div className="frame section">
+          <h2 id="pains-title" className="font-display max-w-[24ch] text-balance text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[2.75rem]" data-reveal>
+            Sound familiar? <span className="text-ink-500">Most of our calls start with one of these.</span>
+          </h2>
+          <ul aria-label="Common GHL problems" className="mt-5 grid gap-3 md:mt-10 md:grid-cols-2 md:gap-4 lg:grid-cols-4 lg:gap-5">
             {pains.map((p, i) => (
-              <li key={p.quote} data-reveal style={{ ["--i" as string]: i % 3 }} className="rounded-[1.5rem] bg-ink-100 p-5 md:p-8">
-                <p className="font-display text-[clamp(1.25rem,1.05rem+1.1vw,2rem)] font-semibold leading-[1.15] tracking-[-0.025em]">
-                  “{p.quote}”
-                </p>
-                <dl className="mt-4 grid gap-3 md:mt-5 md:grid-cols-2 md:gap-8">
-                  <div>
-                    <dt className="text-small font-semibold text-ink-600">Why it happens</dt>
-                    <dd className="mt-1 text-ink-800">{p.cause}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-small font-semibold text-ink-600">What we do</dt>
-                    <dd className="mt-1 text-ink-800">{p.fix}</dd>
-                  </div>
-                </dl>
-                <Link href={p.href} className="mt-3 inline-flex min-h-11 items-center gap-2 font-medium text-ink-700 hover:text-ink-950 md:mt-4">
-                  {p.cta} <Icon name="arrow" className="size-4" />
-                </Link>
+              <li key={p.quote} data-reveal style={{ ["--i" as string]: i }}>
+                <div className="card-lift relative flex h-full flex-col rounded-[1.375rem] bg-white p-5 md:min-h-[18rem] md:rounded-[1.75rem] md:p-8">
+                  <h3 className="font-display text-balance text-[1.25rem] font-semibold leading-[1.2] tracking-[-0.02em] md:text-[1.625rem] md:leading-[1.15]">
+                    “{p.quote}”
+                  </h3>
+                  <p className="mt-1.5 text-pretty text-base text-ink-600 md:mt-3 md:text-[1.0625rem]">{p.fix}</p>
+                  <Link
+                    href={p.href}
+                    className="-mb-2 mt-1 inline-flex min-h-11 items-center gap-0.5 self-start font-medium text-ink-950 outline-none after:absolute after:inset-0 after:rounded-[inherit] hover:underline hover:underline-offset-4 md:mb-0 md:mt-auto md:pt-6"
+                  >
+                    {p.cta} <Icon name="chevron" className="size-4" />
+                  </Link>
+                </div>
               </li>
             ))}
-            <li data-reveal className="on-dark flex flex-col gap-6 rounded-[1.5rem] bg-ink-950 p-5 text-ink-50 md:flex-row md:items-center md:justify-between md:p-8">
-              <div>
-                <p className="font-display text-[clamp(1.25rem,1.05rem+1.1vw,2rem)] font-semibold leading-[1.15] tracking-[-0.025em]">
-                  Recognize one of these?
-                </p>
-                <p className="mt-2 max-w-[44ch] text-ink-300">
-                  We&apos;ll tell you what we&apos;d do and what it costs, whether or not you hire us.
-                </p>
-              </div>
-              <Link href="/book" data-track="book_call_click" data-track-location="home_pains" className="btn btn-gold shrink-0">
-                Book a free 30-minute call <Icon name="arrow" className="size-4" />
-              </Link>
-            </li>
           </ul>
+          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between md:mt-10" data-reveal>
+            <p className="max-w-[46ch] text-pretty text-base text-ink-700 md:text-[1.0625rem]">
+              Tell us which one on a free call, and we&apos;ll say what we&apos;d do and what it costs.
+            </p>
+            <Link href="/book" data-track="book_call_click" data-track-location="home_pains" className="btn btn-ink shrink-0">
+              Book a free 30-minute call <Icon name="arrow" className="size-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Services, with the migration platforms under Migrations */}
-      <section aria-labelledby="services-title" className="on-dark bg-ink-950 text-ink-50">
+      {/* Services: phones get a segmented control (three tabs, a sliding highlight); from md up, dark tiles in a grid. */}
+      <section aria-labelledby="services-title" className="on-dark overflow-hidden bg-ink-950 text-ink-50">
         <div className="frame section">
-          <div className="grid gap-6 md:grid-cols-12 md:items-end">
-            <h2 id="services-title" className="h-title md:col-span-7" data-reveal>What do you need done in GHL?</h2>
-            <p className="text-ink-300 md:col-span-5" data-reveal style={{ ["--i" as string]: 1 }}>
-              Each service page covers what is included, how the work runs and what to ask before you hire anyone.
-            </p>
-          </div>
-          <div className="mt-10 md:mt-14">
+          <h2 id="services-title" className="font-display max-w-[24ch] text-balance text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[2.75rem]" data-reveal>
+            Services. <span className="text-ink-400">What do you need done in GHL?</span>
+          </h2>
+          <div className="mt-5 md:mt-10">
             <ServiceList items={serviceItems} />
           </div>
+          <p className="mt-5 flex flex-wrap items-center gap-x-2 text-base text-ink-300 md:mt-8 md:text-[1.0625rem]" data-reveal>
+            <span>Moving from ClickFunnels, Wix, Kajabi or HubSpot?</span>
+            <Link href="/services/migrations" className="inline-flex min-h-11 items-center gap-0.5 font-medium text-gold-500 hover:underline hover:underline-offset-4">
+              See migrations <Icon name="chevron" className="size-4" />
+            </Link>
+          </p>
         </div>
       </section>
 
-      <Promises tone="soft" items={[promises.fixedPrice, promises.fixedOrRefunded, promises.builtToLast, promises.accountStaysYours]} />
+      <Promises tone="soft" compact items={[promises.fixedPrice, promises.fixedOrRefunded, promises.builtToLast, promises.accountStaysYours]} />
 
       {/* Why a specialist */}
       <section aria-labelledby="why-title" className="section">
-        <div className="frame grid gap-14 lg:grid-cols-12 lg:gap-10">
+        <div className="frame grid gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
             <h2 id="why-title" className="h-title" data-reveal>Why hire a GHL specialist?</h2>
-            <p className="t-lead mt-6 max-w-[46ch] text-ink-700" data-reveal style={{ ["--i" as string]: 1 }}>
+            <p className="t-lead mt-4 max-w-[46ch] text-ink-700 max-sm:text-base lg:mt-6" data-reveal style={{ ["--i" as string]: 1 }}>
               A generalist agency treats GoHighLevel as one tool among many. We work only in GHL, so we already know where workflows fail,
               how LC Email authenticates and what a migration loses on the way in.
             </p>
-            <dl className="mt-12 flex flex-col gap-9">
+            <dl className="mt-6 flex flex-col gap-5 lg:mt-12 lg:gap-9">
               {reasons.map((r, i) => (
                 <div key={r.title} data-reveal style={{ ["--i" as string]: i + 2 }}>
                   <dt className="h-sub">{r.title}</dt>
-                  <dd className="mt-2 max-w-[54ch] text-ink-700">{r.body}</dd>
+                  <dd className="mt-1 max-w-[54ch] text-ink-700 max-sm:text-base lg:mt-2">{r.body}</dd>
                 </div>
               ))}
             </dl>
@@ -184,7 +165,7 @@ export default function Home() {
           <div className="lg:col-span-6 lg:pt-4" data-reveal style={{ ["--i" as string]: 2 }}>
             <div className="lg:sticky lg:top-28">
               <HandoverPanel />
-              <p className="mt-4 text-small text-ink-600">An example of the notes we leave after a fix.</p>
+              <p className="mt-3 text-small text-ink-600 lg:mt-4">An example of the notes we leave after a fix.</p>
             </div>
           </div>
         </div>
@@ -258,23 +239,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section aria-labelledby="faq-title" className="bg-ink-100">
-        <div className="frame section grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 id="faq-title" className="h-title lg:sticky lg:top-28" data-reveal>Questions before you book</h2>
-          </div>
-          <div className="lg:col-span-8">
-            <Faq items={homeFaqs} />
-            <p className="mt-8 text-ink-600">
-              More answers on the <Link href="/faq" className="link font-medium text-ink-950">full FAQ page</Link>.
-            </p>
-            <div className="mt-10 flex flex-col gap-4 rounded-[1.5rem] bg-ink-50 p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
-              <p className="h-sub max-w-[26ch]">Didn&apos;t see your question? Ask it on the call.</p>
-              <Link href="/book" data-track="book_call_click" data-track-location="home_faq" className="btn btn-ink shrink-0">
-                Book the free call <Icon name="arrow" className="size-4" />
-              </Link>
+      {/* FAQ: Apple product-page style. One centred 980px column, large questions, thin dividers, text links to close. */}
+      <section aria-labelledby="faq-title" className="bg-ink-50">
+        <div className="frame section">
+          <div className="mx-auto max-w-[61.25rem]">
+            <h2 id="faq-title" className="font-display text-balance text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[2.75rem]" data-reveal>
+              Questions before you book.
+            </h2>
+            <div className="mt-5 md:mt-10">
+              <Faq items={homeFaqs} compact />
             </div>
+            <p className="mt-6 flex flex-wrap items-center gap-x-5 text-base text-ink-700 md:mt-8 md:text-[1.0625rem]" data-reveal>
+              <span className="w-full sm:w-auto">Didn&apos;t see your question?</span>
+              <Link href="/book" data-track="book_call_click" data-track-location="home_faq" className="inline-flex min-h-11 items-center gap-0.5 font-medium text-ink-950 hover:underline hover:underline-offset-4">
+                Ask it on the free call <Icon name="chevron" className="size-4" />
+              </Link>
+              <Link href="/faq" className="inline-flex min-h-11 items-center gap-0.5 font-medium text-ink-950 hover:underline hover:underline-offset-4">
+                Read the full FAQ <Icon name="chevron" className="size-4" />
+              </Link>
+            </p>
           </div>
         </div>
       </section>

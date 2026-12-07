@@ -12,8 +12,6 @@ The scheduled guide writer takes the first unchecked topic, writes it, and check
 - [ ] Where to get GoHighLevel fixed: your options compared (DIY with HighLevel support, Upwork/Fiverr freelancer, HighLevel Certified Admin directory, specialist studio) -> link /pricing and /guides/cost-to-hire-a-gohighlevel-expert. Name no competing agencies. Site rule: never mention Fiverr on the site, so on the page call that option "freelance marketplaces such as Upwork".
 - [ ] ClickFunnels to GoHighLevel migration: step-by-step and what breaks -> a guide already exists at /guides/migrate-clickfunnels-to-gohighlevel: expand and update that page (same slug, new `updated` date), don't publish a second URL. Link /services/migrations/clickfunnels-to-ghl.
 - [ ] Kajabi to GoHighLevel migration: what moves and what doesn't -> use slug `migrate-kajabi-to-gohighlevel`, link /services/migrations/kajabi-to-ghl.
-- [ ] How to create a sub-account in GoHighLevel (~40)
-- [ ] How to build a website on GoHighLevel (~40) -> link /services/funnels-websites
 - [ ] Custom fields vs custom values in GoHighLevel
 - [ ] Trigger links in GoHighLevel: what they are and how to use them (~40)
 - [ ] Is there a free GoHighLevel plan or free trial? (~60) -> /try-ghl
@@ -26,3 +24,6 @@ The scheduled guide writer takes the first unchecked topic, writes it, and check
 ## Done
 - What is GoHighLevel, GoHighLevel cost, Is GoHighLevel down, Is GoHighLevel worth it, What GoHighLevel is used for, GoHighLevel snapshots, Workflow not triggering, Emails going to spam, ClickFunnels migration, Compare GHL vs ClickFunnels, How to set up GoHighLevel, Is GoHighLevel a good CRM, GoHighLevel SaaS mode explained, Cost to hire a GoHighLevel expert, GoHighLevel API key, Connect Twilio or LC Phone to GoHighLevel, Connect a custom domain to GoHighLevel, How to set up A2P 10DLC in GoHighLevel
 - How to connect Google Calendar or Calendly to GoHighLevel
+- How to create a sub-account in GoHighLevel
+- Why ad leads go cold in GoHighLevel (/guides/gohighlevel-ad-leads-not-converting): published manually on 2026-12-07, not by the guide writer. Do not write a duplicate on ad leads not converting or follow-up after the click.
+- How to build a website on GoHighLevel (/guides/how-to-build-a-website-on-gohighlevel)
