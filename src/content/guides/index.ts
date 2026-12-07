@@ -163,7 +163,7 @@ export const guides: ArticleMeta[] = [
       "What GoHighLevel is used for: 12 real examples for coaches, agencies and local businesses, from call booking and funnels to missed-call text-back.",
     summary: "Twelve real GoHighLevel use cases for coaches, agencies and local businesses, each with the features it relies on.",
     published: "2026-10-31",
-    updated: "2026-10-31",
+    updated: "2026-12-07",
     ctaLine: "Know which of these you want running? We'll scope it with you on a free 30-minute call.",
     faqs: [
       { q: "What is GoHighLevel mainly used for?", a: "Capturing leads, following up with them automatically and turning them into booked calls, sales and reviews. It combines a CRM, funnels, email and SMS, calendars, workflows, reviews and payments in one account." },
