@@ -264,6 +264,9 @@ function GhlFrame({
       last = h;
       if (steady >= 2 || Date.now() - started > 5000) {
         window.clearInterval(t);
+        // form_embed.js hides the iframe until its own resizer reports. If that report never comes, the widget would
+        // stay invisible behind a faded-out skeleton, so make sure it is visible before the swap.
+        if (frame && frame.style.visibility === "hidden") frame.style.visibility = "visible";
         setReady(true);
       }
     }, 100);
