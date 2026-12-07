@@ -1,0 +1,152 @@
+<p className="answer">When ads bring in leads that never buy, the ads are often working fine. The problem sits after the click: the lead never enters the follow-up workflow, the first text is blocked, the email lands in spam, or nobody is assigned to call. Before you change the ads, check that each lead reaches GoHighLevel, gets a message that matches the ad, and lands with a named person who follows up.</p>
+
+## What a good lead looks like
+
+A cheap lead is not always a good one. Judge leads by intent, fit and how ready they are to take the next step.
+
+|  | Coach | Local business |
+| --- | --- | --- |
+| Need | Has a specific problem the program solves | Has a real need for the advertised service |
+| Fit | Can afford the program | Lives inside the service area |
+| Readiness | Wants to act and will take a discovery call | Has a near-term timeframe to buy or book |
+| Contact | Gives a working phone and email | Gives valid contact details |
+
+Not every lead is ready to buy today. In one coaching funnel we built, leads moved through steps of rising intent: webinar signup, free community, monthly membership, then higher-priced services. The leads who weren't ready yet were nurtured, not dropped.
+
+## Three form questions that filter leads
+
+Use quick multiple-choice questions. They take seconds to answer and give you data to sort leads by.
+
+| Purpose | Coach | Local business |
+| --- | --- | --- |
+| Need | What's your biggest challenge right now? | What service are you looking for? |
+| Urgency | When are you looking to get started? | When do you need this done? |
+| Fit | Are you willing to invest in solving this? | What's your ZIP code? |
+
+Keep money and personal questions off the first form. You can qualify further by SMS, an AI assistant or the discovery call.
+
+In GoHighLevel, map each answer to a custom field. Then use workflow conditions (if/else branches) to send each group down the right path. We haven't measured how these exact questions change signup volume, so test them against your current form.
+
+## Make the first message match the ad
+
+The first message should carry on the conversation the ad started. A new sales pitch breaks it. Use the same offer, the same words and the same promise in the ad, the landing page, the SMS and the booking calendar.
+
+If the ad offered a free webinar:
+
+> Hi [First Name], thanks for registering for our free real estate training webinar. Here's your access link: [Link]. Is there a particular challenge you're hoping to learn about in the session?
+
+If a clinic advertised a free consultation:
+
+> Hi [First Name], this is [Clinic Name]. Thanks for requesting your free consultation. Would you prefer a morning or afternoon appointment?
+
+These are sample messages written from our project work. They aren't copied from a live account.
+
+For an inbound inquiry, keep the first SMS short, say who you are, and ask one easy question:
+
+> Hi [First Name], this is [Agent Name] with [Agency Name]. I got your request for information about final expense coverage. Is now a good time for a quick call, or would later today work better? Reply STOP to opt out.
+
+Some leads arrive without a first name. Set a fallback for the name merge field (for example "there") so the message never opens with a blank.
+
+## The first five minutes in GoHighLevel
+
+This is the sequence we build for ad leads. The times are targets, not measured results.
+
+| Time after the lead arrives | What the automation does |
+| --- | --- |
+| 0-10 seconds | Create or update the contact, fill the custom fields, record the lead source |
+| 10-30 seconds | Create an opportunity in the pipeline and assign an owner |
+| 30-60 seconds | Send a personal SMS and a confirmation email, where the lead gave consent |
+| 1-2 minutes | Notify the owner in GoHighLevel, Slack or email |
+| 2-5 minutes | Create a follow-up task, or start an AI qualification or call step where that's set up and allowed |
+
+When the lead replies or books, the automation stops the nurture messages and moves the contact to the right pipeline stage.
+
+## Why follow-up fails without anyone noticing
+
+### The form doesn't start the workflow
+
+In one account, Facebook leads showed up in GoHighLevel's form submissions but never entered the [follow-up workflow](/guides/ghl-workflow-not-triggering). The ads and the form worked. The automation after them did not. We check in this order:
+
+1. Does the contact exist in GoHighLevel?
+2. Is the workflow published (not saved as a draft)?
+3. Does the trigger point at the right Facebook page and form?
+4. Do the trigger filters match how the lead actually arrives? Then read the workflow's execution logs.
+5. Submit a fresh test lead and follow it through enrollment.
+
+A related problem shows up in cloned sub-accounts. Custom fields can have the same names but different field IDs, so an integration mapped in one account silently breaks in the copy. Re-check field mappings after every clone.
+
+### Missed-call text back never sends
+
+You can turn on HighLevel's built-in version under Settings > Phone System > Voice > Voicemail & Missed Call Text Back ([HighLevel help](https://help.gohighlevel.com/support/solutions/articles/48001239140-where-and-how-to-configure-the-missed-call-text-back-feature)). Use a custom workflow when you need more control: a missed-call trigger, an SMS that names the business, an alert to the owner, a guard against duplicate texts, and a callback task.
+
+When it fails, check call routing, call status, SMS registration, DND settings and duplicate workflow enrollment. HighLevel only counts a call as missed when it rings past the incoming call timeout, and contacts on DND get no text. In one clinic account, answered calls were being logged as missed, and voicemail audio also had problems. Test answered calls, unanswered calls and voicemail separately before you switch on automatic replies.
+
+### SMS is blocked by A2P 10DLC
+
+Local US numbers need A2P 10DLC registration to send SMS. We've seen follow-up SMS fail on accounts where every workflow was set up correctly but the Twilio A2P registration was still pending. Our checks:
+
+1. Open the failed messages in Conversations and note the error code.
+2. Check the brand and campaign registration status.
+3. Check the website, the opt-in consent wording, the privacy policy and the terms.
+4. Confirm the sending number is attached to the approved campaign.
+5. Send a test SMS once the number shows "A2P Verified".
+
+HighLevel says carrier registration "can complete within minutes or take longer" after approval ([HighLevel help](https://help.gohighlevel.com/support/solutions/articles/155000002380-what-is-a2p-10-dlc-brand-and-campaign-registration-faqs-and-summary)). Get A2P approved before you launch any ad campaign that depends on SMS. Our [A2P 10DLC approval checklist](/resources/a2p-10dlc-checklist) lists what reviewers look for.
+
+### Emails go to spam
+
+The first thing we check is [sending-domain authentication](/guides/ghl-emails-going-to-spam), then sender reputation:
+
+- SPF, DKIM and DMARC records missing or wrong
+- Mail sent from a domain that isn't set up properly
+- Too much volume from a new domain
+- Invalid addresses and high bounce rates
+- Weak content and low engagement
+
+Set up a dedicated sending domain. Send test emails to Gmail and Outlook, then open "Show original" in Gmail to confirm SPF, DKIM and DMARC pass. GoHighLevel marking an email as sent doesn't mean it reached the inbox.
+
+### Nobody owns the lead
+
+Build accountability into the automation:
+
+1. A new lead arrives (Facebook, website or webhook).
+2. Create an opportunity and assign an owner, either one agent or round robin.
+3. Notify the owner and create a task in GoHighLevel, Slack or email.
+4. Check for follow-up activity. If the lead was contacted, the sales process continues. If not, escalate to a manager.
+
+The same idea works across accounts. For one multi-clinic client, we used n8n, Airtable and Slack to alert managers when an active clinic had gone four or more days without a booking.
+
+## Test the whole flow before the ads go live
+
+Use a fresh contact and the real form. GoHighLevel's workflow test button doesn't prove the full journey works.
+
+| Test | What should happen |
+| --- | --- |
+| Submit the real lead form | The contact appears in GoHighLevel with the right details |
+| Check opportunities | Right pipeline, right stage, owner assigned |
+| Check workflow history | The contact enrolls and every action runs |
+| Check your own phone and inbox | The SMS and email actually arrive |
+| Reply to the SMS | The reply shows in Conversations and the reply logic runs |
+| Book an appointment | The booking and confirmation work |
+| Check the other workflows | Nurture messages stop after booking |
+| Submit duplicate or incomplete details | No double messages, no broken name fields |
+| Call the number and hang up | Missed-call text back sends; answered calls don't trigger it |
+
+If an AI assistant handles replies or calls, also test objections, interruptions, fully booked slots, wrong information and the handoff to a person. The flow is ready only once every step passes.
+
+## Before you blame the ads
+
+When a client says "the ads don't work", check these five things in order:
+
+1. Are leads actually reaching GoHighLevel?
+2. Are the follow-up workflows firing?
+3. Are the SMS and emails being delivered?
+4. Are the assigned people contacting their leads?
+5. Are leads reaching the booking stage?
+
+Getting leads doesn't mean they're being handled. Check the integration, workflow enrollment, message delivery and sales handoff one at a time.
+
+## Sources
+
+- [HighLevel: Where and how to configure the Missed Call Text Back feature](https://help.gohighlevel.com/support/solutions/articles/48001239140-where-and-how-to-configure-the-missed-call-text-back-feature) (checked Dec 7, 2026)
+- [HighLevel: What is A2P 10DLC, brand and campaign registration](https://help.gohighlevel.com/support/solutions/articles/155000002380-what-is-a2p-10-dlc-brand-and-campaign-registration-faqs-and-summary) (checked Dec 7, 2026)

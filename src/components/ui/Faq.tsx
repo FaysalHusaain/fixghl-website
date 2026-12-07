@@ -3,14 +3,14 @@ import { Txt } from "./Txt";
 import { FaqItem } from "./FaqItem";
 import { JsonLd, faqPage } from "@/lib/schema";
 
-// FAQ accordion with a heading per question (see FaqItem). Answers render on the server and stay in the HTML for search
+// compact (homepage): Apple product-page sizing, larger questions and a plain plus. FAQ accordion with a heading per question (see FaqItem). Answers render on the server and stay in the HTML for search
 // and AI crawlers.
-export function Faq({ items, schema = true, openFirst = false }: { items: (QA & { id?: string })[]; schema?: boolean; openFirst?: boolean }) {
+export function Faq({ items, schema = true, openFirst = false, compact = false }: { items: (QA & { id?: string })[]; schema?: boolean; openFirst?: boolean; compact?: boolean }) {
   return (
     <>
       <div className="flex flex-col">
         {items.map((f, i) => (
-          <FaqItem key={f.q} q={f.q} id={f.id} defaultOpen={openFirst && i === 0}>
+          <FaqItem key={f.q} q={f.q} id={f.id} defaultOpen={openFirst && i === 0} compact={compact}>
             <Txt>{f.a}</Txt>
           </FaqItem>
         ))}

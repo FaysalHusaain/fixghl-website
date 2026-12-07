@@ -1,6 +1,7 @@
 // FixGHL line icons: 24px grid, 1.5 stroke, round caps and joins, no fills. One family only.
 const paths = {
   arrow: "M5 12h14M13 6l6 6-6 6",
+  chevron: "M9.5 6l6 6-6 6",
   arrowDown: "M12 5v14M6 13l6 6 6-6",
   check: "M5 12.5l4.5 4.5L19 7.5",
   plus: "M12 5v14M5 12h14",
