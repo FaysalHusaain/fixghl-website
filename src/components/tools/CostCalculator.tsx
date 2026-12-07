@@ -619,16 +619,16 @@ export function CostCalculator() {
 
         {/* Result */}
         <aside id="calc-summary" className="calc-summary" aria-labelledby="calc-total-label">
-          <div className="on-dark rounded-[1.75rem] bg-ink-950 p-6 text-ink-50 md:p-8">
+          <div className="calc-result on-dark rounded-[1.75rem] bg-ink-950 p-6 text-ink-50 md:p-8">
             <h2 id="calc-total-label" className="text-[1rem] font-normal text-ink-300">Your estimated monthly cost</h2>
             <p id="calc-total" className="mt-2 font-display font-semibold leading-none tracking-[-0.045em] tabular-nums text-gold-500" aria-hidden>
-              <span className="text-[clamp(3.25rem,2rem+5vw,5rem)]">${fmt(Math.floor(cents / 100))}</span>
+              <span className="calc-total-big text-[clamp(3.25rem,2rem+5vw,5rem)]">${fmt(Math.floor(cents / 100))}</span>
               <span className="align-top text-[1.375rem] tracking-[-0.02em]">.{String(cents % 100).padStart(2, "0")}</span>
             </p>
             <p className="sr-only" aria-live="polite">{announce}</p>
-            <p className="mt-4 text-[1.0625rem] leading-snug text-ink-100">{sentence}.</p>
+            <p className="calc-result-sentence mt-4 text-[1.0625rem] leading-snug text-ink-100">{sentence}.</p>
 
-            <dl className="mt-6 flex flex-col gap-3 text-[0.9375rem]">
+            <dl className="calc-result-facts mt-6 flex flex-col gap-3 text-[0.9375rem]">
               {r.oneTime > 0 && (
                 <div className="calc-fact">
                   <dt className="text-ink-300">
@@ -660,7 +660,7 @@ export function CostCalculator() {
               </ul>
             )}
 
-            <Link href="/book" data-track="book_call_click" data-track-location="calculator_summary" className="btn btn-gold mt-6 w-full">
+            <Link href="/book" data-track="book_call_click" data-track-location="calculator_summary" className="calc-result-cta btn btn-gold mt-6 w-full">
               Get it set up for you
               <Icon name="arrow" className="size-4" />
             </Link>
