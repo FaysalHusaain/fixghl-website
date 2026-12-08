@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { Icon } from "@/components/ui/Icon";
-import type { ServiceItem } from "./ServiceList";
 
-// Phones only: an Apple-style segmented control over the services. A highlight slides to the chosen tab and the panel
+// Phones only (rendered inside md:hidden on the homepage): an Apple-style segmented control over the services. A highlight slides to the chosen tab and the panel
 // fades up with two or three rows, so the section stays short. Arrow keys move between tabs. Every service link is
 // also in the desktop grid, which search engines read whatever tab is open here.
-export function ServiceTabs({ items }: { items: ServiceItem[] }) {
-  const groups = [...new Set(items.map((it) => it.group ?? "Services"))];
+export type ServiceTabItem = { href: string; name: string; symptom: string; group: string };
+
+export function ServiceTabs({ items }: { items: ServiceTabItem[] }) {
+  const groups = [...new Set(items.map((it) => it.group))];
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -70,7 +71,7 @@ export function ServiceTabs({ items }: { items: ServiceItem[] }) {
           >
             <ul key={active === i ? "on" : "off"} className={`flex flex-col gap-0.5 overflow-hidden rounded-[1.25rem] ${active === i ? "svc-panel-in" : ""}`}>
               {items
-                .filter((it) => (it.group ?? "Services") === g)
+                .filter((it) => (it.group) === g)
                 .map((it) => (
                   <li key={it.href}>
                     <Link
