@@ -8,6 +8,8 @@ import { Icon } from "./Icon";
 // hidden="until-found": it stays in the HTML for search and AI crawlers, and find-in-page or a #fragment link opens it.
 // Where until-found is unsupported (Safari), it acts as plain hidden and the item still toggles.
 export function FaqItem({ q, id, defaultOpen = false, compact = false, children }: { q: string; id?: string; defaultOpen?: boolean; compact?: boolean; children: ReactNode }) {
+  // compact: phone-only (max-md) overrides; from 768px up the item looks exactly like the default.
+  const m = (cls: string) => (compact ? cls : "");
   const [open, setOpen] = useState(defaultOpen);
   const panel = useRef<HTMLDivElement>(null);
 
@@ -40,22 +42,22 @@ export function FaqItem({ q, id, defaultOpen = false, compact = false, children 
 
   return (
     <div id={id} className="scroll-mt-28 border-t border-ink-200 last:border-b">
-      <h3 className={`font-display ${compact ? "text-[1.1875rem] md:text-[1.375rem]" : "text-[1.25rem] md:text-[1.5rem]"} font-semibold leading-snug tracking-[-0.02em]`}>
+      <h3 className={`font-display text-[1.25rem] font-semibold leading-snug tracking-[-0.02em] md:text-[1.5rem] ${m("max-md:text-[1.1875rem]")}`}>
         <button
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className={`group flex w-full cursor-pointer justify-between text-left ${compact ? "min-h-11 items-center gap-6 py-5 md:py-6" : "items-start gap-6 py-6 md:py-7"}`}
+          className={`group flex w-full cursor-pointer items-start justify-between gap-6 py-6 text-left md:py-7 ${m("max-md:min-h-11 max-md:items-center max-md:py-5")}`}
         >
           <span>{q}</span>
-          <span className={`grid shrink-0 place-items-center rounded-full transition-transform duration-200 group-aria-expanded:rotate-45 ${compact ? "size-7 text-ink-700" : "mt-0.5 size-9 bg-ink-100"}`}>
-            <Icon name="plus" className={compact ? "size-5" : "size-4"} />
+          <span className={`mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-ink-100 transition-transform duration-200 group-aria-expanded:rotate-45 ${m("max-md:mt-0 max-md:size-7 max-md:bg-transparent max-md:text-ink-700")}`}>
+            <Icon name="plus" className={`size-4 ${m("max-md:size-5")}`} />
           </span>
         </button>
       </h3>
       {/* Padding lives on the child: styles on the until-found element itself would show while it is hidden. */}
       <div ref={panel} data-faq-panel data-open={open}>
-        <p className={`measure -mt-1 pr-12 text-ink-700 ${compact ? "pb-6 max-md:text-base md:text-[1.0625rem]" : "pb-7"}`}>{children}</p>
+        <p className={`measure -mt-1 pb-7 pr-12 text-ink-700 ${m("max-md:pb-6 max-md:text-base")}`}>{children}</p>
       </div>
     </div>
   );
