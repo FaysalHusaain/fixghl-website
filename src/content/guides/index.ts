@@ -76,7 +76,7 @@ export const guides: ArticleMeta[] = [
       "GoHighLevel (HighLevel, GHL) in plain English: what it does, who it suits, which tools it replaces, what it costs and how to start the free trial.",
     summary: "What GoHighLevel is, who it suits, which tools it replaces, how agencies and sub-accounts work, and how to start.",
     published: "2026-10-29",
-    updated: "2026-10-29",
+    updated: "2026-12-10",
     ctaLine: "Not sure GoHighLevel fits your business? Tell us what you run today and we'll tell you straight on a free 30-minute call.",
     faqs: [
       { q: "Is GoHighLevel the same as HighLevel?", a: "Yes. GoHighLevel, HighLevel and GHL are names for the same platform. The company is HighLevel LLC, a subsidiary of GoHighLevel Inc., based in Dallas, Texas." },
@@ -478,6 +478,31 @@ export const guides: ArticleMeta[] = [
       { href: "/guides/how-to-set-up-gohighlevel", label: "How to set up GoHighLevel" },
       { href: "/guides/migrate-clickfunnels-to-gohighlevel", label: "How to migrate from ClickFunnels to GoHighLevel" },
       { href: "/compare/gohighlevel-vs-clickfunnels", label: "GoHighLevel vs ClickFunnels" },
+    ],
+  },
+  {
+    slug: "gohighlevel-a2p-10dlc-fees",
+    title: "GoHighLevel A2P 10DLC fees in 2026: every registration, vetting and carrier cost",
+    metaTitle: "GoHighLevel A2P 10DLC Fees in 2026: Every Cost Listed",
+    description:
+      "Every GoHighLevel A2P 10DLC fee: one-time registration, monthly campaign fees, vetting, carrier fees per text, the 5% markup and a worked monthly total.",
+    summary: "All A2P 10DLC costs in GHL: one-time registration, monthly campaign fees, extra campaigns, carrier fees, segment pricing, the 5% markup and a monthly total.",
+    published: "2026-12-10",
+    updated: "2026-12-10",
+    ctaLine: "Want A2P approved first time and your texting costs under control? We'll set it up with you. The first 30-minute call is free.",
+    faqs: [
+      { q: "How much does A2P 10DLC cost in GoHighLevel?", a: "A one-time fee of $22.50 for Sole Proprietor and Low Volume Standard brands, or $64.00 for High Volume Standard, then a monthly campaign fee from $1.50 to $10.00. Each text adds $0.00747 per SMS segment plus a carrier fee. Fees as listed by HighLevel in November and December 2026." },
+      { q: "Is the A2P campaign fee monthly or one-time?", a: "Both exist. The registration fee is paid once, when you submit your first campaign. The campaign fee is charged every month for as long as the campaign stays active." },
+      { q: "Do I pay again if my A2P campaign is rejected?", a: "No. HighLevel says resubmitting a rejected campaign carries no extra vetting fee, and resubmissions have been free since 1 February 2026. A new, separate campaign under the same brand costs a $15.00 vetting fee." },
+      { q: "Why is my A2P monthly fee $10.50 instead of $10?", a: "HighLevel applies a fixed 5% markup at the sub-account level to A2P fees and carrier fees. Its billing guide lists the Standard campaign fee as $10.50 and the Sole Proprietor fee as up to $2.10." },
+      { q: "What are carrier fees on GoHighLevel texts?", a: "A per-segment fee charged by the recipient's carrier on top of the SMS price. For an outbound US SMS it ranges from $0.0035 at AT&T to $0.005 at Verizon and US Cellular, as listed in December 2026." },
+    ],
+    related: [
+      { href: "/services/ghl-setup", label: "GHL account setup" },
+      { href: "/guides/how-to-set-up-a2p-10dlc-gohighlevel", label: "How to set up A2P 10DLC in GoHighLevel" },
+      { href: "/resources/a2p-10dlc-checklist", label: "A2P 10DLC checklist and templates" },
+      { href: "/guides/connect-twilio-lc-phone-gohighlevel", label: "How to connect Twilio or LC Phone to GoHighLevel" },
+      { href: "/guides/how-much-does-gohighlevel-cost", label: "How much does GoHighLevel cost?" },
     ],
   },
 ];
