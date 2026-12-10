@@ -76,7 +76,7 @@ export const guides: ArticleMeta[] = [
       "GoHighLevel (HighLevel, GHL) in plain English: what it does, who it suits, which tools it replaces, what it costs and how to start the free trial.",
     summary: "What GoHighLevel is, who it suits, which tools it replaces, how agencies and sub-accounts work, and how to start.",
     published: "2026-10-29",
-    updated: "2026-10-29",
+    updated: "2026-12-10",
     ctaLine: "Not sure GoHighLevel fits your business? Tell us what you run today and we'll tell you straight on a free 30-minute call.",
     faqs: [
       { q: "Is GoHighLevel the same as HighLevel?", a: "Yes. GoHighLevel, HighLevel and GHL are names for the same platform. The company is HighLevel LLC, a subsidiary of GoHighLevel Inc., based in Dallas, Texas." },
