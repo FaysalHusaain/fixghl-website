@@ -19,7 +19,7 @@ export const comparisons: ArticleMeta[] = [
       { href: "/guides/migrate-clickfunnels-to-gohighlevel", label: "How to migrate from ClickFunnels to GHL" },
       { href: "/services/migrations/clickfunnels-to-ghl", label: "ClickFunnels to GHL migration service" },
       { href: "/services/funnels-websites", label: "Funnels and websites in GHL" },
-      { href: "/glossary/saas-mode", label: "What is SaaS mode?" },
+      { href: "/guides/gohighlevel-saas-mode", label: "GoHighLevel SaaS mode explained" },
     ],
   },
 ];

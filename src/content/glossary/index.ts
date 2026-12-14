@@ -42,10 +42,10 @@ export const terms: TermMeta[] = [
   {
     slug: "saas-mode",
     term: "SaaS mode",
-    metaTitle: "What Is GoHighLevel SaaS Mode? | FixGHL",
-    description: "GoHighLevel SaaS mode lets an agency sell sub-accounts as its own software, with plans, Stripe billing and usage rebilling. What it does and who it suits.",
+    metaTitle: "SaaS Mode Definition: GHL Glossary | FixGHL",
+    description: "A short definition of SaaS mode in GHL: an agency sells sub-accounts as its own software. For plans, setup and rebilling, see our full guide.",
     definition: "SaaS mode is a GoHighLevel agency feature that lets an agency sell sub-accounts as its own branded software, with plans, Stripe subscriptions and usage rebilling handled inside GHL. It is part of the Agency Pro plan as of October 2026.",
-    updated: u,
+    updated: "2026-12-14",
     related: [{ href: "/guides/gohighlevel-saas-mode", label: "GoHighLevel SaaS mode explained", note: "Guide" }, { href: "/guides/how-much-does-gohighlevel-cost", label: "How much does GoHighLevel cost per month?", note: "Guide" }, { href: "/services/saas-white-label", label: "SaaS mode and white-label setup", note: "Service" }, { href: "/glossary/snapshot", label: "Snapshot", note: "Term" }, { href: "/glossary/agency-vs-location", label: "Agency vs location", note: "Term" }],
   },
   {

@@ -213,10 +213,10 @@ export const services: Service[] = [
     path: "/services/migrations",
     name: "Migrations",
     symptom: "Moving to GHL from another platform",
-    h1: "Migrations to GoHighLevel",
-    metaTitle: "Migrate to GoHighLevel: ClickFunnels, Wix, Kajabi, HubSpot",
+    h1: "GoHighLevel Migration Service",
+    metaTitle: "GoHighLevel Migration Service | From $997 | FixGHL",
     metaDescription:
-      "Move to GoHighLevel from ClickFunnels, Wix, Kajabi or HubSpot without losing contacts, pages or automations. Planned, tested and documented by FixGHL.",
+      "Move to GoHighLevel from ClickFunnels, Wix, Kajabi or HubSpot. From $997, live in 2–3 weeks: funnels, pages, contacts and automations rebuilt in GHL.",
     answer:
       "A migration to GoHighLevel moves your contacts, pages, funnels, automations and integrations from another platform into GHL. We plan what moves and what gets rebuilt, migrate in a set order, test before the switch, and keep the old system available until the new one is proven. We handle ClickFunnels, Wix, Kajabi and HubSpot.",
     fragment: "pipeline",
@@ -609,7 +609,7 @@ export const services: Service[] = [
       { q: "Can GoHighLevel connect to Stripe?", a: "Yes. GHL has a native Stripe integration for payments, and we can add webhooks for events it does not cover." },
       { q: "Does GoHighLevel work with ManyChat?", a: "Yes, through webhooks or an automation platform. We map ManyChat subscribers to GHL contacts and tags." },
     ],
-    relatedGuides: ["ghl-workflow-not-triggering"],
+    relatedGuides: ["gohighlevel-api-key", "ghl-workflow-not-triggering"],
     related: ["automation", "ghl-fixes", "saas-white-label"],
   },
 ];

@@ -17,6 +17,21 @@ What that means in practice:
 
 HighLevel's developer docs describe Private Integration tokens as the option for internal tools, and OAuth 2.0 as the option for public apps, webhooks and Marketplace listings.
 
+## GoHighLevel API basics
+
+HighLevel's API is a REST API for its CRM. It covers contacts, conversations, calendars, workflows, payments, webhooks and more. API access comes with every HighLevel plan, though some endpoints need a higher-tier plan.
+
+| Topic | What HighLevel's docs say |
+| --- | --- |
+| Current version | API v2. API v1 reached end of support on December 31, 2025 |
+| Base URL | `https://services.leadconnectorhq.com` |
+| Authentication | OAuth 2.0 for a Marketplace app, or a Private Integration token for your own tools. Both go in the Authorization header as a bearer token |
+| Version header | Requests send a Version header. HighLevel's token example uses `2021-07-28` |
+| Webhooks | Real-time notifications for more than 50 events |
+| Rate limits | 100 requests per 10 seconds and 200,000 per day by default, covered below |
+
+HighLevel's [developer documentation](https://marketplace.gohighlevel.com/docs/) has two parts. Marketplace Docs explain how to build, test and publish Marketplace apps. The HighLevel API Reference lists the endpoints, plus authentication, scopes, rate limits, versioning and webhooks.
+
 ## How do you create a Private Integration token?
 
 Open Settings, then Private Integrations, and click Create New Integration. Give it a name and description, select only the scopes the tool needs, and generate it. Copy the token immediately and store it somewhere safe, because HighLevel may display it only once and you cannot view it again later.
@@ -108,14 +123,17 @@ The mistake we see most often is a wrong ID. Someone enters the agency's ID wher
 
 Creating the token takes a few minutes. Connecting it to the right endpoints, mapping fields and handling errors and rate limits is the slower part. Our [integrations service](/services/integrations) builds and fixes GoHighLevel connections to Make, Zapier, n8n, Stripe and custom APIs.
 
+<OfferBox title="Rather have the integration built for you?" service="integrations" href="/services/integrations" linkLabel="See the integrations service" location="article_gohighlevel-api-key_integrations" />
+
 ## Sources
 
-All checked on 16 November 2026.
+All checked on 16 November 2026, apart from the API basics section, which was checked on 14 December 2026.
 
-- [HighLevel API Documentation](https://help.gohighlevel.com/support/solutions/articles/48001060529-highlevel-api-documentation), HighLevel help center, last modified 13 November 2026: v1 end of support, plans, restricted endpoints and rate limits.
+- [HighLevel API Documentation](https://help.gohighlevel.com/support/solutions/articles/48001060529-highlevel-api-documentation), HighLevel help center, last modified 27 November 2026: v1 end of support, what the API covers, plans, restricted endpoints, rate limits and how the developer docs are organized.
 - [HighLevel API Migration Guide: How to Move to Private Integrations](https://help.gohighlevel.com/support/solutions/articles/155000008488-highlevel-api-migration-guide-how-to-move-to-private-integrations), help center, last modified 21 August 2026: creating a token, one-time display, rotation and the bearer header.
 - [Private Integrations: Everything you need to know](https://help.gohighlevel.com/support/solutions/articles/155000003054-private-integrations-everything-you-need-to-know), help center, last modified 12 November 2026: menu path, the 20-token limit per level and plan availability.
 - [V1 API End-of-Life: Migrating to V2](https://www.gohighlevel.com/post/deprecating-the-highlevel-api-v1-and-migrating-to-v2), HighLevel blog, 26 June 2026: new v1 keys disabled, no fixes or support for v1.
+- [HighLevel API Documentation, developer portal](https://marketplace.gohighlevel.com/docs/), HighLevel developer docs: REST API, base URL, the two integration and authentication types, and webhook events.
 - [Private Integrations token](https://marketplace.gohighlevel.com/docs/Authorization/PrivateIntegrationsToken/), HighLevel developer docs: Labs toggle, admin access, rotation steps and example headers.
 - [Rate limits](https://marketplace.gohighlevel.com/docs/other/rate-limits), HighLevel developer docs: how burst and daily limits are counted for tokens.
 - [How do I find my Client's Location ID?](https://help.gohighlevel.com/support/solutions/articles/48001204848-how-do-i-find-my-client-s-location-id-), help center, last modified 12 August 2026.

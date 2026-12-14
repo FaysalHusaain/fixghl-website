@@ -108,20 +108,20 @@ export const guides: ArticleMeta[] = [
     related: [
       { href: "/guides/what-is-gohighlevel", label: "What is GoHighLevel?" },
       { href: "/services/saas-white-label", label: "SaaS mode and white-label setup" },
-      { href: "/glossary/saas-mode", label: "What is SaaS mode?" },
+      { href: "/guides/gohighlevel-saas-mode", label: "GoHighLevel SaaS mode explained" },
       { href: "/guides/cost-to-hire-a-gohighlevel-expert", label: "How much does it cost to hire a GoHighLevel expert?" },
     ],
   },
   {
     slug: "is-gohighlevel-down",
     kind: "fix",
-    title: "Is GoHighLevel down? How to check and what to do",
-    metaTitle: "Is GoHighLevel Down? How to Check GHL Status and Fix It",
+    title: "Is GoHighLevel down? GHL status check and what to do",
+    metaTitle: "Is GoHighLevel Down? GHL Status Check and What to Do",
     description:
-      "Check if GoHighLevel is down on the official status page, tell an outage from an account problem, fix loading and login issues, and reach GHL support.",
+      "Is GoHighLevel down? Check the official GHL status page first, then tell an outage from an account problem and fix loading and login issues.",
     summary: "How to check HighLevel's status page, tell an outage from an account problem, fix loading and login issues and contact support.",
     published: "2026-10-29",
-    updated: "2026-12-01",
+    updated: "2026-12-14",
     faqs: [
       { q: "Is GoHighLevel down right now?", a: "Check HighLevel's official status page at status.gohighlevel.com. It shows whether all services are online, the uptime of each part of the platform and any incidents reported today." },
       { q: "Why is GoHighLevel not loading for me when it works for others?", a: "The cause is usually local: stored site data or cookies, a browser extension, a VPN or web protection software, or your user's access. Try an incognito window and a different network first." },
@@ -295,12 +295,12 @@ export const guides: ArticleMeta[] = [
   {
     slug: "gohighlevel-api-key",
     title: "Where to find your GoHighLevel API key (and what replaced it)",
-    metaTitle: "GoHighLevel API Key: Where to Find It and What Replaced It",
+    metaTitle: "GoHighLevel API Key: Where It Went, Plus API v2 Basics",
     description:
-      "Where the GoHighLevel API key went, how to create a Private Integration token in Settings, find your Location ID, and the plan and rate limits that apply.",
+      "Where the GoHighLevel API key went, how to create a Private Integration token, find your Location ID, and the API v2 basics: base URL, auth and limits.",
     summary: "Where the old GHL API key was, how to create a Private Integration token, where to find the Location ID, and the plan and rate limits for the API.",
     published: "2026-11-16",
-    updated: "2026-11-16",
+    updated: "2026-12-14",
     ctaLine: "Need GoHighLevel connected to another tool? We'll build the integration with you. The first 30-minute call is free.",
     faqs: [
       { q: "Can I still get a GoHighLevel API key?", a: "No new v1 API keys can be generated. HighLevel ended support for API v1 on December 31, 2025. Create a Private Integration token in Settings > Private Integrations instead." },
