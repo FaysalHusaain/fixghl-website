@@ -446,7 +446,7 @@ export const guides: ArticleMeta[] = [
       "Ads bringing leads that never buy? Check the GoHighLevel follow-up first: workflow triggers, A2P, spam, missed-call text back and lead owners.",
     summary: "Why ad leads stall after the click in GoHighLevel: workflow triggers, A2P, spam, missed-call text back, lead owners and a full test before launch.",
     published: "2026-12-07",
-    updated: "2026-12-07",
+    updated: "2026-12-15",
     faqs: [],
     related: [
       { href: "/services/ghl-fixes", label: "GHL fixes and troubleshooting" },
