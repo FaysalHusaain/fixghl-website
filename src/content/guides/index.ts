@@ -446,7 +446,7 @@ export const guides: ArticleMeta[] = [
       "Ads bringing leads that never buy? Check the GoHighLevel follow-up first: workflow triggers, A2P, spam, missed-call text back and lead owners.",
     summary: "Why ad leads stall after the click in GoHighLevel: workflow triggers, A2P, spam, missed-call text back, lead owners and a full test before launch.",
     published: "2026-12-07",
-    updated: "2026-12-07",
+    updated: "2026-12-15",
     faqs: [],
     related: [
       { href: "/services/ghl-fixes", label: "GHL fixes and troubleshooting" },
@@ -503,6 +503,31 @@ export const guides: ArticleMeta[] = [
       { href: "/resources/a2p-10dlc-checklist", label: "A2P 10DLC checklist and templates" },
       { href: "/guides/connect-twilio-lc-phone-gohighlevel", label: "How to connect Twilio or LC Phone to GoHighLevel" },
       { href: "/guides/how-much-does-gohighlevel-cost", label: "How much does GoHighLevel cost?" },
+    ],
+  },
+  {
+    slug: "gohighlevel-a2p-10dlc-error-codes",
+    kind: "fix",
+    title: "GoHighLevel A2P 10DLC error codes explained (and how to fix each)",
+    metaTitle: "GoHighLevel A2P Error Codes Explained and How to Fix Each",
+    description:
+      "What each GoHighLevel A2P 10DLC error code means and how to fix it: brand, opt-in, website and use case rejections, plus 30034, 30007 and other SMS errors.",
+    summary: "Every common A2P 10DLC rejection and SMS error code in GHL, what it means, where to find it and the fix, from HighLevel and Twilio sources.",
+    published: "2026-12-14",
+    updated: "2026-12-14",
+    ctaLine: "Stuck on an A2P rejection or a code you can't clear? We'll fix the site and campaign with you. The first 30-minute call is free.",
+    faqs: [
+      { q: "Where do I see why my A2P campaign was rejected in GoHighLevel?", a: "Go to Settings > Phone System > Trust Center > Brands & Campaigns, open the Campaigns tab, find the rejected campaign and click View required fixes. Each reason shows its error code, category, meaning and the correction needed." },
+      { q: "What does error 30034 mean in GoHighLevel?", a: "The text was sent from a US local number that isn't linked to an approved A2P campaign. Link the number to the campaign under Settings > Phone System > Phone Numbers and wait for the A2P Verified tag. On a Sole Proprietor brand, keep only one local number." },
+      { q: "What does error 30007 mean in GoHighLevel?", a: "A carrier or the messaging provider filtered the text as spam or as breaking its policy. Text only people who opted in, name your business, include STOP wording and avoid public link shorteners. If compliant texts still fail, send HighLevel Support at least three examples from the past 7 days." },
+      { q: "Can I resubmit any rejected A2P campaign?", a: "Most rejections can be fixed and resubmitted. HighLevel says campaigns rejected for SHAFT content (30953 to 30958), disallowed content (30940 to 30952) or high-risk content (30959 to 30964) are not eligible for standard resubmission; you can appeal through Support instead." },
+    ],
+    related: [
+      { href: "/services/ghl-fixes", label: "GHL fixes and troubleshooting" },
+      { href: "/resources/a2p-10dlc-checklist", label: "A2P 10DLC checklist and templates" },
+      { href: "/guides/how-to-set-up-a2p-10dlc-gohighlevel", label: "How to set up A2P 10DLC in GoHighLevel" },
+      { href: "/guides/gohighlevel-a2p-10dlc-fees", label: "GoHighLevel A2P 10DLC fees in 2026" },
+      { href: "/guides/connect-twilio-lc-phone-gohighlevel", label: "How to connect Twilio or LC Phone to GoHighLevel" },
     ],
   },
 ];

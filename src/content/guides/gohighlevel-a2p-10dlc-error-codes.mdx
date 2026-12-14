@@ -1,0 +1,178 @@
+<p className="answer">A2P 10DLC error codes in GoHighLevel come in two kinds. Campaign rejection codes (mostly 30881 to 30988) tell you which part of your registration failed review: brand details, opt-in, website, use case or banned content. Message error codes, such as 30034 and 30007, appear after approval when a text doesn't deliver.</p>
+
+Every code and fix below comes from HighLevel's help center and Twilio's error pages, checked on 14 December 2026. The newest rejection codes Twilio added in December 2026 (30967 to 30988 and 30569) are already explained, with copy-ready wording, in our [A2P 10DLC checklist](/resources/a2p-10dlc-checklist), so we don't repeat them here.
+
+## Where do you find the A2P error code in GoHighLevel?
+
+Rejection codes live in the Trust Center. Go to Settings &gt; Phone System &gt; Trust Center &gt; Brands &amp; Campaigns, open the Campaigns tab, find the rejected campaign and click "View required fixes". Each reason shows its error code, category, meaning and the correction HighLevel expects. Message error codes show on the failed text itself, in Conversations.
+
+| You see | Where to look | Which kind of code |
+| --- | --- | --- |
+| Campaign status "Rejected" | Trust Center &gt; Campaigns &gt; View required fixes | Rejection code (30881 to 30988) |
+| Brand registration failed | Trust Center &gt; Brands | Brand or identity code |
+| A text shows as failed | Conversations, on the failed message | Message error code (21xxx or 30xxx) |
+| Number won't send after approval | Settings &gt; Phone System &gt; Phone Numbers | Usually 30034 |
+
+A campaign can come back with several reasons at once. Fix all of them before you resubmit, or it will be rejected again for the ones you missed.
+
+## What do the brand and business identity codes mean?
+
+These codes mean the details you registered don't match each other or the business records. The usual causes are a Sole Proprietor brand used by a company with an EIN, a contact who isn't an authorized representative, a free email address, or one EIN spread across too many brands. Most are fixed in the brand details.
+
+| Code | What it means | Fix |
+| --- | --- | --- |
+| 30881 | Brand support email is invalid or a free address | Use a working email on your business domain |
+| 30894 | Campaign isn't tied to the correct brand | Check the brand linked to the campaign |
+| 30898 | The same EIN is used for several brands | Register only the brands that EIN needs |
+| 30903 | Brand doesn't qualify as Sole Proprietor | Register as a Standard brand |
+| 30914 | Sole Proprietor content doesn't match the registered name | Use that name in the description, samples and website |
+| 30915 | Sole Proprietor registration uses a company name | Re-register as a Standard brand with the EIN |
+| 30918 | DBA name doesn't match the legal name on file | Add the DBA to the brand |
+| 30926 | One campaign mentions more than one brand | Register a separate campaign for each brand |
+| 30927 | Opt-in evidence shows a different company | Show the registered company name on the opt-in |
+| 30971 | Personal email domain used | Use a business email |
+| 30972 | Contact isn't an authorized representative | Change the contact to someone who is |
+
+If brand registration fails three times on mismatched business details, HighLevel shows a "Maximum 3 tries exhausted" error. At that point it asks you to send your IRS CP 575 or 147C letter through its form so it can submit the documents for you.
+
+## Which opt-in and consent errors get campaigns rejected?
+
+Consent errors mean reviewers couldn't see a clear, optional way for people to agree to texts. The most common are a checkbox that is missing or ticked by default, consent bundled into accepting the terms, and consent text without frequency, "Message and data rates may apply" or STOP instructions. Fix the form on the live site first, then describe it.
+
+| Code | What it means | Fix |
+| --- | --- | --- |
+| 30909 | Reviewers can't verify your call to action or message flow | Describe every way people opt in; send screenshots if the form is behind a login |
+| 30913 | Promotional consent isn't separate from transactional consent | Add a separate marketing opt-in, or state you only send transactional texts |
+| 30917 | Several opt-in methods listed, not all described | Describe each one |
+| 30923 | SMS consent is bundled into required terms | Make it a separate, optional choice |
+| 30924 | Consent text is missing required disclosures | Add message type, frequency, "Message and data rates may apply" and STOP wording by the checkbox |
+| 30925 | SMS checkbox is missing or pre-ticked | Add an unticked checkbox for texts only |
+| 30931 | The form forces people to accept texts | Let them submit without opting in |
+| 30932 | Privacy policy says opt-in data is shared for marketing | State that mobile information isn't shared for marketing |
+| 30896 | Opt-in flow incomplete, consent missing or data shared | List every opt-in method with links or images, link the privacy policy and terms |
+| 30887 | Opt-out process unclear | The STOP reply must confirm, say no more texts will follow and name the brand |
+| 30890 | HELP reply has no brand name, phone or email | Add at least one of them |
+
+The [A2P 10DLC checklist](/resources/a2p-10dlc-checklist) has consent text, privacy and terms wording you can copy.
+
+## Which website errors cause an A2P rejection?
+
+Website errors mean the reviewer opened your registered URL and couldn't confirm the business or its texting program. The site has to load on a normal URL, show the business name, what you do and how to reach you, and link a privacy policy.
+
+| Code | What it means | Fix |
+| --- | --- | --- |
+| 30888 | No age gate where one is needed | Add an age gate to the site or opt-in |
+| 30891 | Registered URL doesn't work | Put the site live, or explain in the description that it's pre-launch |
+| 30907 | Website doesn't match the brand or campaign | Make the site, brand and campaign describe the same business |
+| 30908 | Privacy policy missing from the site or message flow | Link it directly in the message flow and on the site |
+| 30919 | Site lacks business details or SMS disclosure | Add company name, services, contact details, privacy policy and a mention of texting |
+| 30920 | Site is only a sign-up form | Add who you are, what you do and contact details |
+| 30921 | Site needs a login | Publish a public page about the business and its texts |
+| 30922 | Site isn't working or uses a non-standard URL | Use a working standard URL, or send screenshots if pre-launch |
+
+Our guide to [building a website on GoHighLevel](/guides/how-to-build-a-website-on-gohighlevel) covers the pages a reviewer expects to find.
+
+## What do the use case and sample message codes mean?
+
+These codes mean the campaign description, use case or sample messages don't line up with each other or with what you'll actually send. Typical causes are vague descriptions, identical samples, URL shorteners, missing opt-out wording and the wrong use case picked. Some of these fields are locked after submission, so the fix can mean a new campaign.
+
+| Code | What it means | Fix |
+| --- | --- | --- |
+| 30886 | Description doesn't explain the purpose or match the use case | Rewrite it to say who you text, why and how often |
+| 30889 | Embedded phone number setting doesn't match the samples | Make the setting and samples agree |
+| 30892 | Samples use link shorteners or non-HTTPS links | Use full HTTPS links on your own domain |
+| 30893 | Samples missing, unclear or don't match the campaign type | Use [bracketed] placeholders, your business name and opt-out wording |
+| 30895 | Lending campaign without the direct lending attribute | Select it, or correct the description if you don't lend |
+| 30910 | Fields aren't in English | Add English versions of the samples |
+| 30911 | Text repeated across fields or identical samples | Make each field and sample different |
+| 30912 | Looks like personal texting, not business texting | Explain the software that sends the texts |
+| 30916 | Lead generation confused with lead nurture | Pick the use case that matches what you send |
+| 30928 | Influencer or public figure messaging | Frame the texts as a business use case |
+| 30929 | Emergency alerts aren't allowed on A2P 10DLC | Contact HighLevel Support for alternatives |
+| 30930 | Brand has reached the 100-campaign limit | Deregister campaigns you no longer use |
+
+## Which A2P rejections can't be resubmitted?
+
+Three groups of codes block standard resubmission: SHAFT content (30953 to 30958), disallowed content (30940 to 30952) and high-risk content (30959 to 30964). HighLevel says not to resubmit the same campaign. If you believe the rejection is wrong, you can appeal through HighLevel Support instead.
+
+| Codes | Group | Covers |
+| --- | --- | --- |
+| 30953 to 30958 | SHAFT | Sex, hate or violence, alcohol (including alcohol with no 21+ age gate), firearms or explosives, tobacco or vape |
+| 30940 to 30952 | Disallowed | Cannabis or CBD, illegal or prescription drugs, loan marketing, third-party debt collection, gambling, sweepstakes, stock alerts, crypto, high-risk investments, debt relief, credit repair, third-party lead generation or MLM |
+| 30959 to 30964 | High risk | Fraud or misleading content, phishing, poor domain reputation, deceptive marketing, public link shorteners, plain HTTP links |
+
+To appeal, contact HighLevel Support with the subject line "10DLC Campaign Appeal for" followed by your business name or number.
+
+## What does error 30034 mean after A2P approval?
+
+Error 30034 means the text was sent from a US local number that isn't linked to an approved A2P campaign, so carriers block it. In GoHighLevel the number usually hasn't been linked yet, registration is still in progress, or a Sole Proprietor sub-account has more than one local number when only one is allowed.
+
+1. Go to Settings &gt; Phone System &gt; Phone Numbers and check the number's tag.
+2. "A2P In Progress" means wait. "A2P Verified" means it can send.
+3. If it isn't linked, open the three-dot menu and click "Select A2P campaign to Link".
+4. On a Sole Proprietor brand, keep only the one number you registered.
+5. If the tag says "A2P Rejected" or texts still fail, contact HighLevel Support with the number and campaign.
+
+Our [A2P setup guide](/guides/how-to-set-up-a2p-10dlc-gohighlevel) walks through linking numbers step by step.
+
+## What does error 30007 mean in GoHighLevel?
+
+Error 30007 means a carrier or the messaging provider filtered the text as spam or as breaking its policy. It can hit approved campaigns too. Common triggers are texting people who didn't opt in, missing sender name or STOP wording, public link shorteners, and spam-like writing. HighLevel warns a 30007 can also put the contact on Do Not Disturb.
+
+To fix it:
+
+1. Text only contacts who clearly opted in, and name your business in the message.
+2. Include STOP wording at least every 30 days for regular contacts, as HighLevel advises.
+3. Replace bit.ly-style links with full links on your own domain.
+4. Cut heavy emoji use, all caps and repeated punctuation.
+5. Don't spread texts across extra numbers to get around filtering.
+6. If compliant texts still fail, send HighLevel Support at least three conversation links from the past 7 days that show 30007.
+
+## What do other SMS error codes mean after approval?
+
+Most other codes are about the recipient or the sending number. A contact who replied STOP shows 21610. A landline shows 21614 or 30006. A suspended campaign shows 30033. Toll-free numbers that aren't verified show 30032. HighLevel's SMS error article lists the full set.
+
+| Code | What it means | What to do |
+| --- | --- | --- |
+| 21610 | Recipient opted out or is on DND | Stop texting; they must reply START to opt back in |
+| 21614 | Not a valid mobile number | Check the number; it may be a landline |
+| 30003 | Number unreachable or out of service | Check it and retry later |
+| 30004 | Destination blocked or unavailable | Check DND and opt-out status |
+| 30005 | Number inactive or doesn't exist | Correct or remove it |
+| 30006 | Landline or unreachable carrier | Use a mobile number |
+| 30008 | Unknown delivery error | Try a shorter, plainer text; send examples to Support if it repeats |
+| 30023 | Daily message cap reached | Pause sending; contact Support if the cap is unexpected |
+| 30032 | Toll-free number not verified | Finish Toll-Free Verification before sending |
+| 30033 | A2P campaign suspended | Contact HighLevel Support for the reason and next steps |
+
+Daily caps depend on brand type. Our [A2P fees guide](/guides/gohighlevel-a2p-10dlc-fees) lists the limit for each one.
+
+## How do you fix and resubmit a rejected A2P campaign?
+
+Read every reason under "View required fixes", fix each one on the live website and in the campaign fields, then review the whole campaign before you resubmit. Resubmitting costs nothing extra in GoHighLevel, as our [A2P fees guide](/guides/gohighlevel-a2p-10dlc-fees) explains. If a fix needs a locked field changed, such as the use case, create a new campaign instead.
+
+1. Open the rejected campaign and note every error code listed.
+2. Fix the website, form, privacy policy and terms first, since reviewers check the live pages.
+3. Update the description, message flow and samples so they match the site.
+4. Check the brand details against your IRS letter, character for character.
+5. Resubmit once. While a campaign is pending, HighLevel says not to resubmit it or create another.
+6. If the code is in the SHAFT, disallowed or high-risk ranges, appeal instead of resubmitting.
+
+## What we see in real accounts
+
+We've seen texts fail on accounts where every GoHighLevel workflow was set up correctly, because A2P registration was still pending. When a text fails with 30034, we check whether the sending number is linked to an approved campaign. For 30007, we look at carrier filtering, the message content and whether the opt-in meets the rules.
+
+## Need your A2P rejection sorted?
+
+A rejected campaign holds up every text to US contacts until it's approved. If the codes above don't make the fix clear, our [GHL fixes service](/services/ghl-fixes) reviews the rejection, corrects the site and campaign with you, and resubmits.
+
+## Sources
+
+All checked on 14 December 2026.
+
+- [A2P Campaign Rejections, Required Fixes &amp; Vetting Errors](https://help.gohighlevel.com/support/solutions/articles/155000007572-a2p-campaign-rejections-required-fixes-vetting-errors), HighLevel help center, last modified 17 November 2026: where to find rejection codes, brand, opt-in, website and use case codes, non-resubmittable ranges, the three-tries limit and appeals.
+- [Understanding Common SMS Delivery Errors](https://help.gohighlevel.com/support/solutions/articles/48001208912-common-unsuccessful-sms-errors), HighLevel help center, last modified 19 November 2026: message error codes and what to do for each.
+- [How to Prevent SMS Filtering by Carriers: Error 30007](https://help.gohighlevel.com/support/solutions/articles/48001237726), HighLevel help center, last modified 23 July 2026: causes of 30007 and prevention steps.
+- [Error 30034: Linking a Phone Number to an Approved A2P Campaign](https://help.gohighlevel.com/support/solutions/articles/155000008316), HighLevel help center: linking steps and A2P tags.
+- [Twilio error 30034: Message from an Unregistered Number](https://www.twilio.com/docs/api/errors/30034), Twilio docs: causes and fixes, including the Sole Proprietor one-number rule.
+- [Twilio error 30007: Message filtered](https://www.twilio.com/docs/api/errors/30007), Twilio docs: what filtering means and when to contact support.
