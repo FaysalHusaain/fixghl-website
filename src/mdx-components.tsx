@@ -1,6 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
 import { TryGhl } from "@/components/content/TryGhl";
+import { OfferBox } from "@/components/content/OfferBox";
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
@@ -16,6 +17,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       </div>
     ),
     TryGhl,
+    OfferBox,
     ...components,
   };
 }
