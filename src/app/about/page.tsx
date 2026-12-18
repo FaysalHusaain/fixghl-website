@@ -58,7 +58,7 @@ export default function Page() {
           <div className="prose lg:col-span-7">
             <h2 id="about-what">What is FixGHL?</h2>
             <p>
-              FixGHL is an independent studio that has worked in GoHighLevel since 2019 and delivered more than 100 GHL projects. We fix
+              FixGHL is an independent studio that has delivered more than 100 GHL projects. FixGHL started in 2019 as Faysal Husaain&apos;s GoHighLevel practice and took the FixGHL name in 2026. We fix
               accounts that have stopped working, set up new ones, migrate businesses from ClickFunnels, Wix, Kajabi and HubSpot, and build
               automations, funnels, SaaS mode setups and integrations.
             </p>
