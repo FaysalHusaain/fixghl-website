@@ -115,7 +115,7 @@ export const guides: ArticleMeta[] = [
   {
     slug: "is-gohighlevel-down",
     kind: "fix",
-    title: "Is GoHighLevel down? GHL status check and what to do",
+    title: "Is GoHighLevel down? How to check GHL status and what to do",
     metaTitle: "Is GoHighLevel Down? GHL Status Check and What to Do",
     description:
       "Is GoHighLevel down? Check the official GHL status page first, then tell an outage from an account problem and fix loading and login issues.",
