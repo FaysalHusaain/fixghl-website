@@ -1,0 +1,119 @@
+<p className="answer">Missed call text back in GoHighLevel sends an automatic text to anyone whose call to your business number goes unanswered. Turn it on under Settings &gt; Phone System &gt; Voice &gt; Voicemail &amp; Missed Call Text Back. The text goes out once the call rings past the incoming call timeout, which HighLevel suggests setting to 10 to 20 seconds.</p>
+
+Every setting, timing rule and price below comes from HighLevel's help center and Twilio's docs, checked on 17 December 2026. For texts to US numbers, the sending number needs an approved A2P 10DLC campaign first, so start there if you haven't registered yet.
+
+## How do you turn on missed call text back in GoHighLevel?
+
+You switch it on per sub-account in the phone settings, write one message and save. The built-in version needs no workflow. While you're in that panel, set the incoming call timeout too, because it decides when a call counts as missed and so when the text goes out.
+
+1. In the sub-account, click Settings in the bottom-left corner.
+2. Click Phone System, then the Voice tab.
+3. Open Voicemail &amp; Missed Call Text Back and select Missed Call Text Back in the side panel.
+4. Tick "Enable Missed Call Text Back", then click Customize.
+5. Write your message in the Enter message field.
+6. Pick a number, send yourself a test message, then click Save.
+
+Merge fields such as the contact's first name only fill in when GoHighLevel already knows the caller. A brand-new caller is a phone number with no name, so write the message so it reads fine without one.
+
+## When does the missed call text actually send?
+
+The text sends when an inbound call rings past the incoming call timeout without being answered. You set that timeout with a slider in the same panel, and HighLevel recommends 10 to 20 seconds. Set it too long and the caller waits for the text. Set it too short and calls you would have picked up get cut off.
+
+| What happens on the call | Does a text send? |
+| --- | --- |
+| Call rings past the timeout, nobody answers | Yes |
+| Call is answered | No, answered calls never trigger it |
+| Same person calls back twice in a few minutes | Yes, once for each missed call |
+| Call comes in after business hours and isn't answered | Yes, it runs at any hour |
+| Caller is on Do Not Disturb for SMS | No, DND and contact preferences are respected |
+| Feature is switched off in Phone System settings | No |
+
+The built-in feature has no cool-down. HighLevel suggests using the workflow version and adding a Wait step of about 20 minutes, or tagging first and second calls, if repeat texts are a problem for you.
+
+## Which number does the missed call text come from?
+
+The text comes from the number the customer called, as long as that number can send SMS. If it can't, for example a call-only or unverified toll-free number, HighLevel picks the next eligible number on its own. It has worked this way since a 4 September 2026 update, so the reply can come from a different number than the one dialed.
+
+HighLevel tries these in order and uses the first one that can send:
+
+1. The number the customer called.
+2. A number you have already texted this contact from successfully.
+3. The sub-account's default outbound number.
+4. Any other eligible messaging number in the sub-account.
+
+If none of them can send, nothing goes out and the failed attempt is logged in the contact's conversation with the reason. There is no setting for this order. It applies whenever the feature is on.
+
+## Do you need A2P 10DLC for missed call text back?
+
+Yes, for local US numbers. A missed call text is an ordinary SMS, so carriers expect the sending number to be linked to an approved A2P 10DLC campaign. Toll-free numbers need toll-free verification instead. HighLevel's fix for a "no eligible number" failure is to get at least one number verified in one of these two ways.
+
+Mention missed call replies in your campaign description and add one as a sample message, so reviewers see the texts you will actually send. Our [A2P 10DLC checklist](/resources/a2p-10dlc-checklist) has copy-ready wording, and our [A2P setup guide](/guides/how-to-set-up-a2p-10dlc-gohighlevel) covers registering and linking the number step by step.
+
+## How much does each missed call text cost?
+
+Each missed call text is billed like any other SMS from your wallet: $0.00747 per segment in the US and Canada, plus a carrier fee of $0.0035 to $0.005 per outbound segment, as listed by HighLevel in December 2026. These texts also count toward your phone messaging limits. Keeping the message to one segment keeps the cost at the lowest rate.
+
+| Message | Characters per segment | Example cost to a US number |
+| --- | --- | --- |
+| Plain text, up to 160 characters | 160 | 1 segment: $0.00747 + carrier fee |
+| Plain text, 161 to 306 characters | 153 each | 2 segments: $0.01494 + carrier fees |
+| Any emoji, up to 70 characters | 70 | 1 segment: $0.00747 + carrier fee |
+| Any emoji, 71 to 134 characters | 67 each | 2 segments: $0.01494 + carrier fees |
+
+One emoji switches the whole text to UCS-2 encoding, which cuts the limit from 160 characters to 70. Our [GoHighLevel pricing guide](/guides/how-much-does-gohighlevel-cost) covers wallet and usage costs in more detail.
+
+## Should you use the built-in toggle or a workflow?
+
+Use the built-in toggle if one fixed reply is enough. Use a workflow if you want a cool-down for repeat callers, an alert to staff or a callback task. Run only one of them. If the toggle is on and a workflow also texts missed callers, both send, and the caller gets two texts.
+
+| | Built-in toggle | Workflow |
+| --- | --- | --- |
+| Setup | One checkbox and a message | Trigger, filters and actions |
+| Repeat callers | Texts every missed call | Add a Wait step or tags to limit repeats |
+| Staff alert or callback task | No | Yes |
+| Picks a sending number for you | Yes, in the order above | Set in the workflow's SMS action |
+
+To build the workflow version, add the Call details trigger (listed in HighLevel's docs as "Workflow Trigger - Call Status"), set direction to incoming and call status to not answered, and add busy if you want those too. HighLevel notes this trigger fires on every status change, so one call can enroll more than once. Add conditions or a wait to stop duplicate texts. If the workflow doesn't fire at all, our guide to [workflows not triggering](/guides/ghl-workflow-not-triggering) walks through the checks.
+
+## What should a missed call text say?
+
+Name the business, say you missed the call, and give one next step, such as replying or booking. Keep it under 160 characters with no emoji so it stays one segment. Leave out the first-name merge field, since new callers won't have a name on file yet.
+
+A message that fits those rules:
+
+> Hi, this is [Business Name]. Sorry we missed your call. Reply here with what you need and we'll get back to you, or book a time: [your booking link]
+
+Count the characters once your business name and link are in. Use a full link on your own domain. HighLevel's advice for avoiding carrier filtering (error 30007) includes skipping public shorteners such as Bitly and TinyURL.
+
+## How do you test missed call text back?
+
+Call your business number from a mobile phone that isn't saved as a contact, let it ring past the timeout, and hang up. The text should arrive on your phone and show in Conversations. Then test an answered call and a second missed call, so you know what repeat callers and answered callers get.
+
+1. Call from a phone that isn't on DND and hasn't opted out.
+2. Let it ring past the timeout, then hang up. Check the text arrives and which number sent it.
+3. Call again and answer it. No text should send.
+4. Miss a second call within a few minutes and see whether a second text goes out.
+5. If nothing arrives, open the contact's conversation for the logged reason.
+
+If the text still doesn't send, the cause is usually call routing, A2P status, DND or a duplicate workflow. Our guide on [why ad leads go cold in GoHighLevel](/guides/gohighlevel-ad-leads-not-converting) covers those checks for missed-call texts.
+
+## What we see in real accounts
+
+On one project we built a custom workflow instead of using the toggle, because we needed more control. It sent one SMS per number every 24 hours, and an AI callback went out only when the customer replied CALL.
+
+In a medical clinic's account, we found that answered calls were being marked as missed. We also worked on the clinic's call routing, where staff get about 10 seconds to answer before an AI agent takes over.
+
+## Want missed calls turned into booked calls?
+
+A text back works best as the first step of a follow-up: an alert to your team, a callback task and a booking link. Our [workflows and automation service](/services/automation) builds that inside your GoHighLevel account and tests it on real calls before handover.
+
+## Sources
+
+All checked on 17 December 2026.
+
+- [Where and How to Configure the Missed Call Text Back Feature](https://help.gohighlevel.com/support/solutions/articles/48001239140-where-and-how-to-configure-the-missed-call-text-back-feature), HighLevel help center, last modified 7 September 2026: setup steps, incoming call timeout, sending number order, repeat calls, DND and messaging limits.
+- [More reliable Missed Call Text Back with smarter number selection](https://ideas.gohighlevel.com/changelog/more-reliable-missed-call-text-back-with-smarter-number-selection), HighLevel changelog, 4 September 2026: why the reply can come from a different number.
+- [Workflow Trigger - Call Status](https://help.gohighlevel.com/support/solutions/articles/155000002552-workflow-trigger-call-status), HighLevel help center, last modified 24 July 2026: Call details trigger, call status and direction filters, duplicate firing.
+- [Phone System Pricing &amp; Billing Guide](https://help.gohighlevel.com/support/solutions/articles/48001223556-phone-system-pricing-billing-guide), HighLevel help center, last modified 12 October 2026: SMS price per segment and carrier fees.
+- [How to Prevent SMS Filtering by Carriers: Error 30007](https://help.gohighlevel.com/support/solutions/articles/48001237726), HighLevel help center, last modified 23 July 2026: how to avoid carrier filtering, including public link shorteners.
+- [What is the SMS character limit?](https://www.twilio.com/docs/glossary/what-sms-character-limit), Twilio docs: characters per segment for GSM-7 and UCS-2, and how emoji change the encoding.

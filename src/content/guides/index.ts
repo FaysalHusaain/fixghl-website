@@ -530,6 +530,31 @@ export const guides: ArticleMeta[] = [
       { href: "/guides/connect-twilio-lc-phone-gohighlevel", label: "How to connect Twilio or LC Phone to GoHighLevel" },
     ],
   },
+  {
+    slug: "gohighlevel-missed-call-text-back",
+    title: "GoHighLevel missed call text back: setup and send timing",
+    metaTitle: "GoHighLevel Missed Call Text Back: Setup and Send Timing",
+    description:
+      "Set up missed call text back in GoHighLevel: where the setting is, when the text sends, which number it comes from, A2P needs, cost per text and testing.",
+    summary: "How to turn on missed call text back in GHL, when the text sends, which number sends it, A2P rules, cost per text and the workflow option.",
+    published: "2026-12-17",
+    updated: "2026-12-17",
+    ctaLine: "Want every missed call followed up with a text, an alert and a booking link? We'll build it with you. The first 30-minute call is free.",
+    faqs: [
+      { q: "How do I turn on missed call text back in GoHighLevel?", a: "In the sub-account go to Settings > Phone System > Voice > Voicemail & Missed Call Text Back, select Missed Call Text Back, tick Enable Missed Call Text Back, click Customize, write your message, send a test and click Save." },
+      { q: "How long before the missed call text sends?", a: "The text sends once the call rings past the incoming call timeout without an answer. You set the timeout with a slider in the same panel, and HighLevel recommends 10 to 20 seconds." },
+      { q: "Does missed call text back work after hours?", a: "Yes. It sends for any unanswered inbound call at any hour, as long as the feature is on and the caller isn't on Do Not Disturb. Answered calls never trigger a text." },
+      { q: "Why did the missed call text come from a different number?", a: "If the number the customer called can't send SMS, HighLevel uses the next eligible number: one that has texted the contact before, then the default outbound number, then any other eligible number in the sub-account." },
+      { q: "Does missed call text back cost extra in GoHighLevel?", a: "It has no separate fee. Each text is billed as a normal SMS from your wallet, $0.00747 per segment in the US and Canada plus a carrier fee of $0.0035 to $0.005, as listed by HighLevel in December 2026." },
+    ],
+    related: [
+      { href: "/services/automation", label: "Workflows and automation" },
+      { href: "/guides/gohighlevel-ad-leads-not-converting", label: "Why ad leads go cold in GoHighLevel" },
+      { href: "/guides/how-to-set-up-a2p-10dlc-gohighlevel", label: "How to set up A2P 10DLC in GoHighLevel" },
+      { href: "/resources/a2p-10dlc-checklist", label: "A2P 10DLC checklist and templates" },
+      { href: "/guides/ghl-workflow-not-triggering", label: "GoHighLevel workflow not triggering" },
+    ],
+  },
 ];
 
 export const getGuide = (slug: string) => guides.find((g) => g.slug === slug);
