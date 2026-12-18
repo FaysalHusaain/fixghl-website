@@ -99,7 +99,9 @@ If the text still doesn't send, the cause is usually call routing, A2P status, D
 
 ## What we see in real accounts
 
-<mark className="todo">[[EXPERIENCE: When you set up missed call text back for a client, did you use the built-in toggle or a workflow, and what is one thing you had to change after it went live (for example duplicate texts, the wrong sending number, or the ring time)?]]</mark>
+On one project we built a custom workflow instead of using the toggle, because we needed more control. It sent one SMS per number every 24 hours, and an AI callback went out only when the customer replied CALL.
+
+In a medical clinic's account, we found that answered calls were being marked as missed. We also worked on the clinic's call routing, where staff get about 10 seconds to answer before an AI agent takes over.
 
 ## Want missed calls turned into booked calls?
 
