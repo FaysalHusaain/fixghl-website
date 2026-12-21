@@ -149,7 +149,11 @@ The cause we find most often is the simplest one: the workflow was never publish
 
 To find which one it is, we start with the execution logs. They show step by step what happened and where it broke, which makes them our most useful tool for auditing a workflow.
 
-<mark className="todo">[[EXPERIENCE: Of the newer causes in this guide (duplicate contacts, Zapier or third-party forms sending incomplete data, premium webhook triggers not switched on, loop lockouts, Stop on Response or a Time Window pausing steps), which have you seen in a real client account, what kind of business was it, and what did you change to fix it?]]</mark>
+With outside integrations, the problem we've dealt with is incomplete lead data and incorrect field mapping. For an insurance lead generation agency, leads went from WordPress through Getform and Make.com into GHL. Every new sub-account had different custom field IDs, so we built a custom field mapper tool to automate the mapping.
+
+On an AI calling campaign, some leads came in without customer names. We set up a separate agent configuration and workflow with a different conversation opening that didn't depend on the customer's name.
+
+We've also cleaned up duplicate contacts by matching phone numbers and consolidating appointment history without losing existing data. We did that work in Excel, outside GHL.
 
 ## When should you get help?
 
