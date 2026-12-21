@@ -4,17 +4,19 @@ export const guides: ArticleMeta[] = [
   {
     slug: "ghl-workflow-not-triggering",
     kind: "fix",
-    title: "GoHighLevel workflow not triggering: how to fix it",
-    metaTitle: "GoHighLevel Workflow Not Triggering? How to Fix It",
+    title: "GoHighLevel workflow not triggering: every cause and how to fix it",
+    metaTitle: "GoHighLevel Workflow Not Triggering? Every Cause, Fixed",
     description:
-      "Why a GoHighLevel workflow stops triggering and how to fix it: draft status, trigger filters, re-entry, wrong trigger type and how to read execution logs.",
-    summary: "A step-by-step check for GHL workflows that enroll nobody, enroll the wrong contacts or stop part way.",
+      "Every reason a GoHighLevel workflow won't trigger: draft status, filters, re-entry, wrong trigger, duplicate contacts, premium webhooks and loop lockouts.",
+    summary: "Every cause we check when a GHL workflow enrolls nobody, enrolls the wrong contact or stops part way, with HighLevel's own settings and limits.",
     published: "2026-10-26",
-    updated: "2026-11-19",
+    updated: "2026-12-21",
     faqs: [
       { q: "Why is my GoHighLevel workflow not triggering?", a: "The most common causes are a workflow left in draft, a trigger filter the contact does not meet, re-entry switched off for a contact who already went through, or a trigger type that does not match the event, such as Contact Created for a contact that already existed." },
       { q: "Do draft workflows run in GoHighLevel?", a: "No. A workflow in draft does not process live trigger events. Publish it, then test with a fresh contact." },
-      { q: "How do I see why a contact did not enter a workflow?", a: "Open the workflow's execution logs and enrollment history and search for the contact. If they are not listed, the trigger never fired for them, so check the trigger and its filters." },
+      { q: "How do I see why a contact did not enter a workflow?", a: "Open the workflow's Enrollment History and Execution Logs and search for the contact. If they are not listed, the trigger never fired for them, so check the trigger and its filters. HighLevel keeps 60 days of log data." },
+      { q: "Why does my GHL workflow work in testing but not with real leads?", a: "Test contacts are usually built to match the filters. Real leads often come from a different form or integration, miss one filter, or land on a duplicate contact record. Compare one failed real lead with your test contact field by field." },
+      { q: "What is a loop lockout in GoHighLevel?", a: "HighLevel locks a workflow, trigger or campaign that reaches 50 starts or executions for the same contact within 30 minutes. Fix the loop, then contact HighLevel support to unlock it." },
     ],
     related: [
       { href: "/services/ghl-fixes", label: "GHL fixes and troubleshooting" },
@@ -22,6 +24,8 @@ export const guides: ArticleMeta[] = [
       { href: "/glossary/trigger", label: "What is a trigger in GHL?" },
       { href: "/guides/is-gohighlevel-down", label: "Is GoHighLevel down? How to check" },
       { href: "/guides/gohighlevel-ad-leads-not-converting", label: "Why ad leads go cold in GoHighLevel" },
+      { href: "/guides/gohighlevel-api-key", label: "How to find your GoHighLevel API key" },
+      { href: "/guides/gohighlevel-missed-call-text-back", label: "GoHighLevel missed call text back" },
     ],
   },
   {
