@@ -1,30 +1,34 @@
 <p className="answer">A GoHighLevel workflow usually fails to trigger for one of four reasons: it is still in draft, the contact does not meet a trigger filter, re-entry is switched off for a contact who has already been through it, or the trigger type does not match the event. Check those four first, in that order, using a fresh test contact.</p>
 
-This guide walks through each check, shows where to look in the workflow builder, and covers what to do when a workflow starts but stops part way. It is written for GHL users who can open the workflow builder; you do not need any code.
+If those four are fine, the cause is usually a duplicate contact, an outside tool that never sent the event, a premium trigger that isn't switched on, or a loop lockout. This guide covers every cause we check, where to look in the workflow builder, and what to do when a workflow starts but stops part way. You need access to the workflow builder. You don't need any code.
 
 ## Why is my GoHighLevel workflow not triggering?
 
-Most trigger failures come from settings, not bugs. A workflow only enrolls a contact when it is published, the event matches the trigger type, every trigger filter is true for that contact at that moment, and the re-entry rules allow it. If any one of those is false, nothing happens and GHL shows no error.
+Most trigger failures come from settings. Bugs are rare. A workflow only enrolls a contact when it is published, the event matches the trigger type, every trigger filter is true for that contact at that moment, and the re-entry rules allow it. If any one of those is false, nothing happens and GHL shows no error.
 
 | Check | Where to look | What usually fixes it |
 | --- | --- | --- |
 | Is it published? | Toggle at the top of the workflow builder | Publish, then test with a new contact |
 | Does the contact meet every filter? | The trigger's filters | Remove or correct the filter the contact fails |
-| Has the contact been through it before? | Workflow settings, re-entry | Allow re-entry, or test with a fresh contact |
+| Has the contact been through it before? | Workflow Settings tab, Allow Re-entry | Allow re-entry, or test with a fresh contact |
 | Is it the right trigger type? | The trigger itself | Switch to the trigger that matches the real event |
-| Did it run and then stop? | Execution logs and enrollment history | Fix the action that errored or the condition that ended it |
+| Did the event land on a duplicate contact? | Contacts search by email and phone | Merge duplicates, check Contact Duplication Preferences |
+| Did an outside tool send the event? | Zapier, Make or the form tool's own logs | Fix the integration or the field mapping |
+| Is it a premium trigger? | Inbound Webhook and other premium triggers | Enable Workflow Premium Features at agency level |
+| Was the workflow locked? | Workflow status, HighLevel support | Remove the loop, then ask support to unlock it |
+| Did it run and then stop? | Execution Logs and Enrollment History | Fix the action that errored or the condition that ended it |
 
 HighLevel's own [getting started with workflows](https://help.gohighlevel.com/support/solutions/articles/155000002288-getting-started-with-workflows) article covers the builder itself.
 
 ## Is the workflow published?
 
-A workflow in draft does not act on live trigger events. New workflows start in draft, and it is easy to save changes without switching the toggle to Published. Open the workflow, check the status at the top of the builder, publish it, and save.
+A workflow in draft does not act on live trigger events. HighLevel's docs say workflows run "as long as the workflow is published and the trigger conditions are met." New workflows start in draft, and it is easy to save changes without switching the toggle to Published. Open the workflow, check the status at the top of the builder, publish it, and save.
 
 After publishing, trigger the event again with a test contact. Events that happened while the workflow was in draft are not replayed.
 
 ## Does the contact meet every trigger filter?
 
-Trigger filters must all be true at the moment the event fires. Filters on the same trigger are combined with AND, so one filter that a contact fails stops the whole enrollment. A common case is a filter on a tag that a later step adds, which does not exist yet when the trigger is checked.
+Every filter on a trigger must be true at the moment the event fires. HighLevel tells you to "confirm the contact meets all trigger conditions and filters required to enter the workflow," so one filter the contact fails stops the whole enrollment. A common case is a filter on a tag that a later step adds, which does not exist yet when the trigger is checked.
 
 To check:
 
@@ -33,39 +37,111 @@ To check:
 3. Look for filters that point at things that changed: a form that was renamed or deleted, a calendar that was replaced, a pipeline stage that was renamed.
 4. Remove the filter the contact fails, or correct it, and test again.
 
-A trigger filtered on a specific form keeps pointing at that form. If the form is deleted and recreated, the trigger needs to be pointed at the new one.
+A trigger filtered on a specific form keeps pointing at that form. If the form is deleted and recreated, the trigger needs to be pointed at the new one. The [Form Submitted trigger](https://help.gohighlevel.com/support/solutions/articles/155000002550-workflow-trigger-form-submitted) works with forms built inside the CRM and fires on every submission, repeat submissions included.
 
 ## Has the contact already been through the workflow?
 
-If re-entry is off, a contact who has already entered the workflow will not enter again, even when the trigger fires. That is correct for a welcome sequence and wrong for something like a booking reminder that should run every time.
+If Allow Re-entry is off, a contact who has already been through the workflow will not enter again, even when the trigger fires. HighLevel's [workflow settings article](https://help.gohighlevel.com/support/solutions/articles/48001239875-workflow-settings-overview) says that with it on, "a contact can re-enter the workflow after they have fully completed it or have been manually removed." With it off, each contact gets one entry.
 
-- Check the workflow settings for the re-entry option and switch it on if the workflow should run more than once per contact.
+- Open the workflow's Settings tab and switch on Allow Re-entry if the workflow should run more than once per contact. HighLevel's [changelog](https://ideas.gohighlevel.com/changelog/allow-re-entry-default-setting-changes) says the default is on for newly created workflows, so older workflows are the ones most likely to have it off.
+- Appointment and invoice triggers always allow re-entry, whatever the setting says.
+- If the workflow works with opportunities, check Allow multiple Opportunities too. With it on, a contact can enter once per opportunity.
 - When testing, use a contact that has never entered the workflow. Reusing the same test contact is one of the most common reasons a fix appears not to work.
 
 ## Is it the right trigger for the event?
 
-Each trigger listens for one kind of event. A workflow set to Contact Created will not fire for a contact who already existed and was updated by a form; that needs a form or contact-changed trigger instead. Booking workflows have the same issue: an appointment trigger and a form trigger fire at different moments.
+Each trigger listens for one kind of event. A workflow set to Contact Created will not fire for a contact who already existed and was updated by a form. That needs a form trigger or the [Contact Changed trigger](https://help.gohighlevel.com/support/solutions/articles/155000002477), which fires when tags, contact type, custom fields, assigned user or DND status change. Booking workflows have the same issue: an appointment trigger and a form trigger fire at different moments.
 
 Write down the real event in plain words ("someone submits the consult form") and pick the trigger that names that event, then add filters to narrow it.
 
+| The real event | Trigger that matches | Common wrong choice |
+| --- | --- | --- |
+| Someone submits a GHL form | Form Submitted, filtered by form | Contact Created (misses existing contacts) |
+| A tag is added to an existing contact | Contact Tag or Contact Changed | Contact Created |
+| Someone books a calendar slot | Customer Booked Appointment or Appointment Status | Form Submitted |
+| A deal moves stage | Pipeline Stage Changed or Opportunity Changed | Contact Changed |
+| An outside tool sends data | Inbound Webhook (premium) | Form Submitted (only fires for GHL forms) |
+
+## Why does the event land on the wrong contact?
+
+If the person already exists twice in the sub-account, the event can update one record while you watch the other. HighLevel's [Allow Duplicate Contact setting](https://help.gohighlevel.com/support/solutions/articles/48001181714-allow-duplicate-contacts) lives under Settings, Business Profile, Contact Duplication Preferences. With it on, forms and Zapier create a new record even when the email or phone already exists.
+
+1. Search Contacts for the person's email and phone separately.
+2. If two records come up, open the newer one and check whether it entered the workflow.
+3. Merge the duplicates, then decide whether Allow Duplicate Contact should be on for this sub-account.
+4. Check which field the account matches on. Email is the default primary field, with phone as an optional second.
+
+## Did the outside tool send the event at all?
+
+When the trigger depends on Zapier, Make, a third-party form or a website plugin, check that tool's own run history before changing the workflow. If the outside tool shows no run, or sent the data without an email or phone, GHL had nothing to act on. HighLevel's form trigger page notes that external tools need an integration or webhook.
+
+Fix the field mapping in the outside tool, resend one test, and confirm the contact appears in GHL with the right fields before you look at the workflow again.
+
+## Is it a premium trigger that isn't switched on?
+
+The Inbound Webhook trigger, Custom Webhook, Google Sheets and Slack actions, and marketplace app steps are premium features billed per execution. HighLevel's [premium features article](https://help.gohighlevel.com/support/solutions/articles/155000005678-how-to-enable-and-rebill-workflow-premium-features) says an agency switches them on under Agency View, Settings, Company, "Workflow - Premium Features", and sets rebilling separately for each sub-account.
+
+As listed on 21 December 2026:
+
+| Plan | Monthly price | Executions included | Overage |
+| --- | --- | --- | --- |
+| Free | $0 | 100 lifetime | $0.01 each |
+| Pay per execution | $0 | None | $0.01 each |
+| Starter | $10 | 10,000 | $0.008 |
+| Growth | $25 | 30,000 | $0.006 |
+| Scale | $50 | 65,000 | $0.004 |
+
+HighLevel says Workflow Pro plans do not stop workflows when the included executions run out; extra runs are billed at the overage rate.
+
+## Was the workflow locked by a loop lockout?
+
+HighLevel locks a workflow, trigger or campaign that reaches 50 starts or executions for the same contact within 30 minutes. Its [loop lockouts article](https://help.gohighlevel.com/support/solutions/articles/48001193281-loop-lockouts) explains that this protects the platform from workflows that trigger each other in a circle. Once locked, the workflow stops enrolling until HighLevel support reviews and unlocks it.
+
+Look for two workflows that feed each other, such as one that adds a tag that triggers a second workflow, which then updates a field that triggers the first. Break the loop with a filter or a different trigger before you contact support, so it doesn't lock again.
+
 ## How do I see why a contact did not enter?
 
-Open the workflow's enrollment history and execution logs and search for the contact. If the contact is not listed, the trigger never fired for them: go back to the trigger, its filters and re-entry. If the contact is listed, the workflow started, and the logs show which action ran last and whether it failed.
+Open the workflow's Enrollment History and Execution Logs and search for the contact. If the contact is not listed, the trigger never fired for them: go back to the trigger, its filters and re-entry. If the contact is listed, the workflow started, and the logs show which action ran last and whether it failed.
 
-HighLevel highlights actions with errors in the builder; their help article on [highlighting and resolving errors in a workflow](https://help.gohighlevel.com/support/solutions/articles/155000004872-highlighting-resolving-errors-in-a-workflow) shows what each state means.
+HighLevel's [execution logs article](https://help.gohighlevel.com/support/solutions/articles/155000003992) says both tabs keep 60 days of data, and custom date ranges are capped at 30 days. Enrollment History shows statuses such as Workflow Completed and Removed by Workflow Action. Use Highlight Contact Path to mark error nodes and skipped nodes on the canvas. Their help article on [highlighting and resolving errors in a workflow](https://help.gohighlevel.com/support/solutions/articles/155000004872-highlighting-resolving-errors-in-a-workflow) shows what each state means.
 
 ## What if the workflow starts but stops part way?
 
 When the logs show a contact entering and then stopping, the cause is usually one of these:
 
-- **An If/Else branch sent them down a path with no actions.** Check the condition against the contact's data.
-- **A wait step is still waiting.** Wait-until-event steps hold the contact until the event happens or the timeout passes.
-- **A send failed.** SMS needs a valid phone number and a sending number; email needs an address and a sending domain. Contacts who are on Do Not Disturb or have unsubscribed are skipped.
-- **A goal event ended it.** If the workflow has a goal and the contact met it, they leave the workflow by design.
+- An If/Else branch sent them down a path with no actions. Check the condition against the contact's data.
+- A wait step is still waiting. Wait-until-event steps hold the contact until the event happens or the timeout passes.
+- A send failed. SMS needs a valid phone number and a sending number; email needs an address and a sending domain. Contacts who are on Do Not Disturb or have unsubscribed are skipped.
+- A goal event ended it. If the workflow has a goal and the contact met it, they leave the workflow by design.
+- Stop on Response is checked in Settings. The workflow ends for any contact who replies to one of its messages.
+- A Time Window is set. Communication actions outside the window are paused and "will resume at the next available time slot", which looks like a stall at night or on weekends.
+
+## Why does it work in testing but not with real leads?
+
+A test usually passes because you built the test contact to match the filters. Real leads arrive from a different form, an ad integration or a duplicate record, and miss one filter or the right trigger. Compare a real lead that failed with your test contact, field by field.
+
+1. Pick one real lead who should have entered and didn't.
+2. Check how they arrived: which form, calendar, integration or import.
+3. Compare their tags, custom fields, email, phone and DND status against each trigger filter.
+4. Search for a duplicate record of the same person.
+5. Check Enrollment History for that exact record.
+
+## What if the workflow used to work and suddenly stopped?
+
+Something it depends on changed. Check recent edits first: a form, calendar or pipeline stage that was renamed, rebuilt or deleted; a tag or custom field that was renamed; Allow Re-entry switched off; a snapshot refresh (logs can show "Removed by - Snapshot Refresh"); or an integration that lost its connection. If nothing changed on your side, check [whether GoHighLevel is down](/guides/is-gohighlevel-down).
 
 ## How do I test a workflow safely?
 
-Create a new test contact with your own email and phone number, make sure it meets every filter, and trigger the real event: submit the actual form or book the actual calendar. Then follow the contact through the execution logs step by step. Delete or tag test contacts afterwards so they do not end up in reports.
+Create a new test contact with your own email and phone number, make sure it meets every filter, and trigger the real event: submit the actual form or book the actual calendar. Then follow the contact through the Execution Logs step by step. Delete or tag test contacts afterward so they do not end up in reports.
+
+Checklist before you call it fixed:
+
+- Workflow is published and saved.
+- Test contact has never entered this workflow, or Allow Re-entry is on.
+- Test contact meets every trigger filter.
+- The real event was used, not a manual add.
+- Enrollment History shows the contact and Execution Logs show every step completed.
+- One real lead has gone through since the fix.
 
 ## What we see in real accounts
 
@@ -73,6 +149,31 @@ The cause we find most often is the simplest one: the workflow was never publish
 
 To find which one it is, we start with the execution logs. They show step by step what happened and where it broke, which makes them our most useful tool for auditing a workflow.
 
+With outside integrations, the problem we've dealt with is incomplete lead data and incorrect field mapping. For an insurance lead generation agency, leads went from WordPress through Getform and Make.com into GHL. Every new sub-account had different custom field IDs, so we built a custom field mapper tool to automate the mapping.
+
+On an AI calling campaign, some leads came in without customer names. We set up a separate agent configuration and workflow with a different conversation opening that didn't depend on the customer's name.
+
+We've also cleaned up duplicate contacts by matching phone numbers and consolidating appointment history without losing existing data. We did that work in Excel, outside GHL.
+
 ## When should you get help?
 
-If you have checked all four causes and the logs still do not explain it, the problem is often outside the workflow: a form that posts to a different sub-account, a duplicate contact that received the event instead, or an integration sending incomplete data. Those take longer to trace. Our [GHL fixes service](/services/ghl-fixes) does exactly this, and the first 30-minute call is free.
+If you have checked every cause above and the logs still don't explain it, the problem is often outside the workflow: a form that posts to a different sub-account, an integration sending incomplete data, or two workflows fighting over the same contact. Those take longer to trace. Related reading: [why ad leads go cold in GoHighLevel](/guides/gohighlevel-ad-leads-not-converting), [how to find your GoHighLevel API key](/guides/gohighlevel-api-key) for webhook and integration setups, and [missed call text back setup](/guides/gohighlevel-missed-call-text-back) if the workflow runs on calls.
+
+## Rather have it fixed for you?
+
+Our [GHL fixes service](/services/ghl-fixes) traces broken workflows across forms, integrations and sub-accounts, and the first 30-minute call is free. If you need new automations built from scratch, see [workflows and automation](/services/automation).
+
+## Sources
+
+All checked on 21 December 2026.
+
+- [Getting Started with Workflows](https://help.gohighlevel.com/support/solutions/articles/155000002288-getting-started-with-workflows), HighLevel help center, last modified 27 August 2026: published status, multiple triggers, trigger filters.
+- [Workflow Settings - Overview](https://help.gohighlevel.com/support/solutions/articles/48001239875-workflow-settings-overview), HighLevel help center, last modified 14 October 2026: Allow Re-entry, Allow multiple Opportunities, Stop on Response, Time Window.
+- [Allow re-entry default setting changes](https://ideas.gohighlevel.com/changelog/allow-re-entry-default-setting-changes), HighLevel changelog: re-entry on by default for new workflows.
+- [Workflows: Improved Execution Logs and Enrollment History](https://help.gohighlevel.com/support/solutions/articles/155000003992), HighLevel help center, last modified 27 November 2026: 60-day retention, statuses, Highlight Contact Path.
+- [Workflow Trigger - Form Submitted](https://help.gohighlevel.com/support/solutions/articles/155000002550-workflow-trigger-form-submitted), HighLevel help center, last modified 25 August 2025: form filter, repeat submissions, external forms.
+- [Workflow Trigger - Contact Changed](https://help.gohighlevel.com/support/solutions/articles/155000002477), HighLevel help center, last modified 4 February 2026: fields the trigger tracks.
+- [Allow Duplicate Contacts](https://help.gohighlevel.com/support/solutions/articles/48001181714-allow-duplicate-contacts), HighLevel help center, last modified 7 April 2026: duplicate settings and matching fields.
+- [How to enable and rebill workflow premium features](https://help.gohighlevel.com/support/solutions/articles/155000005678-how-to-enable-and-rebill-workflow-premium-features), HighLevel help center, last modified 28 September 2026: premium triggers and actions, plan prices.
+- [A List of Workflow Triggers](https://help.gohighlevel.com/support/solutions/articles/155000002292-a-list-of-workflow-triggers), HighLevel help center: trigger names by category.
+- [Loop Lockouts](https://help.gohighlevel.com/support/solutions/articles/48001193281-loop-lockouts), HighLevel help center: 50 executions in 30 minutes threshold.
