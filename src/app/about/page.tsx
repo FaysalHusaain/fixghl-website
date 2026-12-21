@@ -60,7 +60,8 @@ export default function Page() {
             <p>
               FixGHL is an independent studio that has delivered more than 100 GHL projects. FixGHL started in 2019 as Faysal Husaain&apos;s GoHighLevel practice and took the FixGHL name in 2026. We fix
               accounts that have stopped working, set up new ones, migrate businesses from ClickFunnels, Wix, Kajabi and HubSpot, and build
-              automations, funnels, SaaS mode setups and integrations.
+              automations, funnels, SaaS mode setups and integrations. FixGHL is a Silver-tier{" "}
+              <a href="https://zapier.com/partnerdirectory/partner/fixghl" rel="noopener">Zapier Solution Partner</a>.
             </p>
             <h2>Who do we work with?</h2>
             <p>
