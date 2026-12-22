@@ -25,6 +25,7 @@ export const site = {
     "https://www.reddit.com/user/FixGHL",
     "https://www.g2.com/products/fixghl/reviews",
     "https://zapier.com/partnerdirectory/partner/fixghl",
+    "https://dev.to/fixghl",
   ] as string[], // Profiles that represent FixGHL elsewhere
   // The founder is named on /about and in guide and comparison bylines only; the rest of the site speaks as "we".
   founder: {
