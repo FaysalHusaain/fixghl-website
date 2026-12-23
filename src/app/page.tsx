@@ -258,7 +258,7 @@ export default function Home() {
           <div className="lg:col-span-6">
             <h2 id="why-title" className="h-title" data-reveal>Why hire a GHL specialist?</h2>
             <p className="t-lead mt-6 max-w-[46ch] text-ink-700 max-md:mt-4 max-md:text-base" data-reveal style={{ ["--i" as string]: 1 }}>
-              A generalist agency treats GoHighLevel as one tool among many. We work only in GHL, so we already know where workflows fail,
+              A generalist agency treats <Link href="/guides/what-is-gohighlevel" className="link">GoHighLevel</Link> as one tool among many. We work only in GHL, so we already know where workflows fail,
               how LC Email authenticates and what a migration loses on the way in.
             </p>
             <dl className="mt-12 flex flex-col gap-9 max-md:mt-6 max-md:gap-5">
