@@ -55,7 +55,7 @@ export const terms: TermMeta[] = [
     description: "LC Email (LeadConnector Email) is GoHighLevel's built-in email sending service. How it works with dedicated sending domains, SPF and DKIM.",
     definition: "LC Email is LeadConnector Email, the built-in email sending service in GoHighLevel. Accounts can send from a shared domain or set up a dedicated sending domain with their own SPF and DKIM records for better deliverability.",
     updated: u,
-    related: [{ href: "/guides/ghl-emails-going-to-spam", label: "GHL emails going to spam: domain, DNS and warm-up fixes", note: "Guide" }, { href: "/services/ghl-fixes", label: "GHL fixes and troubleshooting", note: "Service" }, { href: "/glossary/sub-account", label: "Sub-account", note: "Term" }],
+    related: [{ href: "/guides/ghl-emails-going-to-spam", label: "GoHighLevel emails going to spam: causes and fixes", note: "Guide" }, { href: "/services/ghl-fixes", label: "GHL fixes and troubleshooting", note: "Service" }, { href: "/glossary/sub-account", label: "Sub-account", note: "Term" }],
   },
   {
     slug: "opportunity-pipeline",
