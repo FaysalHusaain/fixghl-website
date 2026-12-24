@@ -1,32 +1,37 @@
-<p className="answer">GoHighLevel emails land in spam when the sending domain is shared or not authenticated, when SPF, DKIM or DMARC records are missing or broken, when the list holds old or unengaged contacts, or when a new domain sends too much too soon. Fix authentication first, then list quality, then sending volume.</p>
+<p className="answer">GoHighLevel emails land in spam when they go out from a shared or unauthenticated domain, when SPF, DKIM or DMARC records are missing or broken, when the list holds old, bought or unengaged contacts, or when a new domain sends too much too soon. Fix authentication first, then list quality, then sending volume.</p>
 
-This guide covers each fix in the order that matters most, with the DNS records involved and a way to confirm the fix worked. It applies to GHL's built-in LC Email service.
+This guide covers each fix in the order that matters most, with the DNS records involved, the rules Gmail and Outlook now enforce, HighLevel's own warm-up numbers and a way to confirm the fix worked. It applies to GHL's built-in LC Email service. Every HighLevel fact below was checked against its help center on 24 December 2026.
 
 ## Why are my GoHighLevel emails going to spam?
 
-Inbox providers such as Gmail and Outlook decide where an email goes mainly on the sender's reputation and authentication, and much less on the words in the email. Mail sent from a shared domain, or from your own domain without matching SPF and DKIM records, carries little trust. A list with bounces and people who never open makes it worse.
+Inbox providers such as Gmail and Outlook decide where an email goes mainly on the sender's reputation and authentication, and much less on the words in the email. Mail sent from a shared domain, or from your own domain without passing SPF and DKIM, carries little trust. A list with bounces and people who never open makes it worse.
 
 | Cause | How to spot it | Fix |
 | --- | --- | --- |
 | Sending from a shared domain | No dedicated sending domain in Email Services | Add a dedicated sending domain |
+| From address on gmail.com, yahoo.com or outlook.com | The From field in your campaign or workflow | Send from a domain you own |
 | Missing or broken SPF or DKIM | Gmail "Show original" shows FAIL | Add the records GHL gives you, exactly |
 | No DMARC record | No TXT record at `_dmarc` | Publish a DMARC record, starting at `p=none` |
-| Old or bought contacts | High bounces, low opens | Clean the list and stop mailing non-openers |
+| From domain doesn't match the sending domain | DMARC fails while SPF and DKIM pass | Send from the authenticated domain or one of its subdomains |
+| Old, bought or role-based contacts | High bounces, low opens, info@ and sales@ addresses | Validate and clean the list, stop mailing non-openers |
 | New domain sending at full volume | Spam placement after a domain change | Warm up gradually |
+| Too many spam complaints | Spam rate in Google Postmaster Tools | Suppress complainers, mail only people who opted in |
 
 ## Are you sending from a dedicated sending domain?
 
-LC Email can send from a shared domain with no setup, but your reputation is then mixed with every other sender on it. A dedicated sending domain sends from your own domain, with your own reputation. HighLevel's help center has step-by-step guides for adding one at registrars such as [GoDaddy](https://help.gohighlevel.com/support/solutions/articles/48001237513-dedicated-sending-domain-setup-on-godaddy-lc-email-) and [SiteGround](https://help.gohighlevel.com/support/solutions/articles/155000000568-dedicated-sending-domain-setup-on-siteground-lc-email-).
+LC Email can send from a shared domain with no setup, but your reputation is then mixed with every other sender on it. On shared domains HighLevel also rewrites your From address into a format like `test+gohighlevel.com@mg.msgsndr.com`. A dedicated sending domain sends from your exact From address, with your own reputation.
 
-Use a subdomain, such as `mail.yourdomain.com`, if your main domain already sends email through Google Workspace or Microsoft 365. That keeps GHL's records separate from your inbox provider's.
+Add one under **Settings > Email Services > Dedicated Domain and IP > Add Domain**. HighLevel recommends a unique subdomain that is used for nothing else, such as `mg.yourbrand.com`. That keeps GHL's records apart from Google Workspace or Microsoft 365 on your main domain. The help center has registrar guides for [GoDaddy](https://help.gohighlevel.com/support/solutions/articles/48001237513-dedicated-sending-domain-setup-on-godaddy-lc-email-) and [SiteGround](https://help.gohighlevel.com/support/solutions/articles/155000000568-dedicated-sending-domain-setup-on-siteground-lc-email-).
+
+Two rules from HighLevel's sending guide are easy to miss. Don't share one sending domain across several sub-accounts. And the From address must be on the same organizational domain as the sending domain, so `hello@yourbrand.com` works with `mg.yourbrand.com`, but `hello@otherbrand.com` does not.
 
 ## How do I set up SPF, DKIM and DMARC for GHL?
 
-SPF lists who may send for your domain, DKIM signs each email so it can be verified, and DMARC tells inbox providers what to do when those checks fail. GHL gives you the SPF and DKIM values when you add the sending domain. DMARC you publish yourself.
+SPF lists who may send for your domain, DKIM signs each email so it can be verified, and DMARC tells inbox providers what to do when those checks fail. GHL shows you the SPF, DKIM, MX and CNAME values when you add the sending domain, and can configure them for you automatically. DMARC you publish yourself.
 
 1. In GHL, add the sending domain under Email Services and copy the records it shows you. The DKIM value is unique to your domain, so never copy one from an example.
-2. Add each record at your DNS provider exactly as shown.
-3. Keep **one SPF record per host**. If an SPF record already exists for that name, merge the `include:` into it instead of adding a second record, which causes a permanent error.
+2. Add each record at your DNS provider exactly as shown. HighLevel doesn't support more than one DKIM record for the same domain.
+3. Keep **one SPF record per host**. If an SPF record already exists for that name, merge the `include:` into it instead of adding a second record, which causes a permanent error. SPF also allows at most 10 DNS lookups, so an old record with many includes can fail even when GHL's part is right.
 4. Add a DMARC record for your domain. A safe start is:
 
 ```txt
@@ -35,25 +40,85 @@ Type:  TXT
 Value: v=DMARC1; p=none; rua=mailto:dmarc@yourdomain.com
 ```
 
-5. Wait for DNS to update, which can take up to a day, then verify the domain in GHL.
-6. Once every legitimate sender passes, tighten DMARC to `p=quarantine`.
+5. Wait for DNS to update, which can take up to 24 hours, then click **Verify** in GHL.
+6. Update the From address in your campaigns and workflows so it uses the authenticated domain.
+7. After 2 to 4 weeks, once every legitimate sender passes, tighten DMARC to `p=quarantine`.
+
+If GHL says "Domain already pointing to email server!", the subdomain already has MX or SPF records, sometimes old HighLevel ones. Remove them and try again. A wildcard DNS record causes a similar "pre-existing record" error.
+
+## What do Gmail and Outlook require from bulk senders?
+
+If you send around 5,000 or more emails a day to personal Gmail accounts, Google treats you as a bulk sender, permanently. Bulk senders need SPF and DKIM, a DMARC record of at least `p=none`, a From domain aligned with SPF or DKIM, one-click unsubscribe on marketing mail and a low spam rate.
+
+Gmail started rejecting non-compliant mail more firmly in November 2025.
+
+| Requirement | Gmail (5,000+ a day) | Outlook.com, Hotmail, Live (5,000+ a day) |
+| --- | --- | --- |
+| SPF and DKIM | Both required | Both must pass |
+| DMARC | At least `p=none`, aligned with SPF or DKIM | At least `p=none`, aligned with SPF or DKIM |
+| One-click unsubscribe | Required on marketing mail (RFC 8058 header) | Working unsubscribe link recommended |
+| Spam rate | Keep below 0.1%, never reach 0.3% | No published number |
+| What happens if you fail | Temporary or permanent rejections | Rejected with error 550 5.7.515 since 5 May 2025 |
+
+The 5,000 counts every message from the same primary domain, so several sub-accounts on one shared sending domain add up. HighLevel says a one-click unsubscribe link is added to the header of every email you send except 1:1 emails. You still need a visible unsubscribe link in the body, which you add with the Footer element.
 
 ## Is your list hurting deliverability?
 
-Yes, if it contains contacts who never asked for your email, addresses that bounce, or people who have not opened anything in months. Each of those signals tells inbox providers your mail is unwanted. Google's [email sender guidelines](https://support.google.com/a/answer/81126) ask bulk senders to keep reported spam rates below 0.3% and to offer one-click unsubscribe.
+Yes, if it contains contacts who never asked for your email, addresses that bounce, role addresses like info@ or sales@, or people who haven't opened anything in months. Each of those tells inbox providers your mail is unwanted. HighLevel's guidance is to suppress contacts inactive for 90 days or more and to remove hard bounces straight away.
 
 - Never import bought or scraped lists.
+- Turn on Email Validation in Business Profile. It checks addresses before the first send and again every 90 days, at $2.50 per 1,000 validations (HighLevel's sending guide, checked December 2026).
 - Remove hard bounces and contacts who have unsubscribed.
-- Send re-engagement emails to long-inactive contacts, then stop mailing those who do not respond.
-- Keep a visible unsubscribe link in every marketing email.
+- Filter out role addresses such as info@, admin@ and sales@.
+- Send re-engagement emails to long-inactive contacts, then stop mailing those who don't respond.
+- Use double opt-in or reCAPTCHA on forms so fake sign-ups never reach the list.
 
 ## How should I warm up a new sending domain?
 
-Start small and grow steadily. In the first weeks, send only to your most engaged contacts, people who opened or clicked recently, and increase volume gradually while bounces and complaints stay low. Sending your full list on the first day from a new domain is one of the fastest ways to land in spam.
+Start small and grow steadily over about four weeks, which is how long HighLevel says a full warm-up generally takes. Send first to your most engaged contacts, the people who opened or clicked recently, and raise volume only while bounces and complaints stay low.
+
+Sending your full list on day one from a new domain is one of the fastest ways to land in spam.
+
+| Warm-up stage | Hourly limit | Daily limit |
+| --- | --- | --- |
+| Stage 1 | Up to 100 emails | Up to 1,000 emails |
+| Stage 2 | Up to 300 emails | Up to 2,500 emails |
+| Later stages | Raise gradually over about 4 weeks in total | Raise only while open rates hold |
+
+Use drip mode in Bulk Actions or Workflows to spread sends by the hour or day instead of firing one blast. Don't send cold email from the domain while it warms up. HighLevel's reputation guide says to increase volume only while the open rate stays above 20%, and notes that pushing volume back up too fast is a common way recovery resets.
+
+## What numbers show a healthy GHL sending domain?
+
+HighLevel's low domain reputation guide gives the targets below for delivery, opens, bounces, unsubscribes and complaints. Most of them are in **Marketing > Email > Statistics**, and the spam rate is in Google Postmaster Tools. A drop in delivery rate while bounce rate stays flat usually means mail is going to spam.
+
+| Metric | Healthy | Where to check |
+| --- | --- | --- |
+| Delivery rate | Above 95% | Email Statistics |
+| Open rate | Above 20% | Email Statistics |
+| Bounce rate | Below 2% (filtering starts above 5%) | Email Statistics |
+| Unsubscribe rate | Below 2% | Email Statistics |
+| Spam complaint rate | Below 0.1%, never 0.3% | Google Postmaster Tools |
+| Domain age | Over 3 months | Your registrar |
+
+## What do GHL's email authentication errors mean?
+
+When a recipient's server rejects mail, the bounce reason in GHL usually names the record that failed. Most of them point to a DNS fix. The last one in the list below is about alignment: SPF and DKIM can pass while DMARC still fails because the From address is on a different domain.
+
+| Bounce message in GHL | What it means | Fix |
+| --- | --- | --- |
+| "The sender's domain failed DMARC authentication..." | No DMARC record, or SPF and DKIM don't align with the From domain | Publish DMARC, send from the authenticated domain |
+| "The sender domain lacks proper SPF authentication..." | SPF missing, duplicated or over 10 lookups | Merge into one SPF record and trim includes |
+| "The sender's domain failed DKIM authentication..." | DKIM record missing or copied wrong | Re-copy the DKIM value from GHL |
+| "The From header domain does not align with authenticated SPF or DKIM domains" | From address is on another domain | Change the From address to the sending domain |
+| "The sending domain has a poor reputation..." | Reputation problem, not DNS | Clean the list, slow down, rebuild reputation |
+
+You can see bounce reasons grouped by type under **Settings > Email Services > Bounce Classification**.
 
 ## Does the email content matter?
 
-Less than authentication and reputation, but it still counts. Keep links to a few trusted domains, avoid link shorteners, include plain text alongside images, and make sure the from name and reply-to address are real and consistent.
+Less than authentication and reputation, but it still counts. Keep emails short, link to a few trusted domains, avoid public link shorteners such as bit.ly, avoid image-only layouts and all caps, and keep the from name and reply-to address real and consistent.
+
+HighLevel suggests subject lines under about 50 characters. Run a test through [mail-tester.com](https://www.mail-tester.com/) before a large send to see a spam score.
 
 ## What we see in real accounts
 
@@ -65,8 +130,31 @@ Contact quality is often poor, even when the sender believes the leads are good.
 
 The easiest check, and one most people don't know about, is to search Google for a domain health checker and run your domain through it. It shows the health of the domain and which records are missing.
 
+The closest case we have to a burned domain is a plastic surgery practice, and it's still in progress. We didn't re-warm the main domain or move to a subdomain. We put the newsletter on a completely separate domain, so the office's day-to-day email wasn't at risk. About two weeks into the warm-up, inbox placement is around 34%, up from about 26% on day one. It's improving, but it isn't there yet.
+
+The bigger lesson in that account was the list. On an earlier campaign, 555 of 810 emails bounced, and most of those were people who had already opted out. Now we clean the list before sending and drip it out slowly.
+
 ## How do I check that it is fixed?
 
-Send a test email to a Gmail address, open it, choose **Show original**, and confirm that SPF, DKIM and DMARC all show PASS. For ongoing monitoring of Gmail reputation, set up [Google Postmaster Tools](https://postmaster.google.com/) for your sending domain.
+Send a test email to a Gmail address, open it, choose **Show original**, and confirm that SPF, DKIM and DMARC all show PASS. For ongoing monitoring of Gmail reputation and spam rate, set up [Google Postmaster Tools](https://postmaster.google.com/) for your sending domain. It needs its own TXT record, and its data can take up to two days to appear.
 
-If the records pass and mail still lands in spam, the problem is usually list quality or sending history, which takes longer to repair. Our [GHL fixes service](/services/ghl-fixes) handles deliverability end to end, and new accounts get this set up correctly through our [setup service](/services/ghl-setup).
+If the records pass and mail still lands in spam, the problem is usually list quality or sending history, which takes longer to repair. HighLevel puts typical reputation recovery at 4 to 8 weeks of consistent, good sending. If a warmed domain still lands in spam, HighLevel's own advice is to set up a new subdomain instead of trying to repair the old one.
+
+Related reading: [how to set up GoHighLevel](/guides/how-to-set-up-gohighlevel) so email is right from the first send, [connect a custom domain to GoHighLevel](/guides/connect-domain-to-gohighlevel) for the DNS basics, [how to create a sub-account](/guides/how-to-create-a-sub-account-in-gohighlevel) with its own sending domain, and [why ad leads go cold in GoHighLevel](/guides/gohighlevel-ad-leads-not-converting) if follow-up emails never reach new leads.
+
+## Rather have it fixed for you?
+
+Our [GHL fixes service](/services/ghl-fixes) handles deliverability end to end: sending domain, DNS records, list cleanup and a warm-up plan. New accounts get this set up correctly through our [setup service](/services/ghl-setup). The first 30-minute call is free.
+
+## Sources
+
+All checked on 24 December 2026.
+
+- [Dedicated Email Sending Domains Overview & Setup](https://help.gohighlevel.com/support/solutions/articles/48001226115-dedicated-sending-domain-lc-email), HighLevel help center, last modified 17 April 2026: menu path, subdomain advice, shared-domain address rewrite, single DKIM record, 24-hour propagation.
+- [Email Sending Guide: Email Best Practices & Email Warm Up](https://help.gohighlevel.com/support/solutions/articles/155000001021-email-sending-guide-email-best-practices-email-warm-up), HighLevel help center, last modified 30 June 2026: warm-up stages and limits, Email Validation price, From domain rule, one domain per sub-account.
+- [Why Are My Emails Going To Spam?](https://help.gohighlevel.com/support/solutions/articles/48001063372-why-are-my-emails-going-to-spam-), HighLevel help center, last modified 11 May 2026: causes, 90-day suppression, subject length, 4 to 8 week recovery.
+- [Low Domain Reputation](https://help.gohighlevel.com/support/solutions/articles/155000006795-low-domain-reputation-rebuild-trust-and-improve-deliverability), HighLevel help center: health targets, Email Statistics, Bounce Classification, 20% open rate rule.
+- [Email Authentication Errors](https://help.gohighlevel.com/support/solutions/articles/155000006793), HighLevel help center: bounce messages, 10-lookup SPF limit, DMARC start at `p=none`.
+- [Meeting Google and Yahoo's Email Sender Requirements](https://help.gohighlevel.com/en/support/solutions/articles/155000001634), HighLevel help center, last modified 30 June 2026: automatic one-click unsubscribe header.
+- [Email sender guidelines FAQ](https://support.google.com/mail/answer/14229414?hl=en), Google: bulk sender definition, DMARC and alignment, one-click unsubscribe, 0.1% and 0.3% spam rates, November 2025 enforcement.
+- [Outlook's new requirements for high-volume senders](https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem/4399730), Microsoft: SPF, DKIM and DMARC for 5,000+ a day, rejection from 5 May 2025.

@@ -4,7 +4,6 @@
 
 The scheduled guide writer takes the first unchecked topic, writes it, and checks it off in the same pull request. Add new topics to the end. Volumes are Semrush US monthly searches (Oct 30, 2026), summed across spellings.
 
-- [ ] GoHighLevel email deliverability: why emails land in spam and how to fix it -> a guide already exists at /guides/ghl-emails-going-to-spam: expand and update that page (same slug, new `updated` date), don't publish a second URL.
 - [ ] Where to get GoHighLevel fixed: your options compared (DIY with HighLevel support, Upwork/Fiverr freelancer, HighLevel Certified Admin directory, specialist studio) -> link /pricing and /guides/cost-to-hire-a-gohighlevel-expert. Name no competing agencies. Site rule: never mention Fiverr on the site, so on the page call that option "freelance marketplaces such as Upwork".
 - [ ] ClickFunnels to GoHighLevel migration: step-by-step and what breaks -> a guide already exists at /guides/migrate-clickfunnels-to-gohighlevel: expand and update that page (same slug, new `updated` date), don't publish a second URL. Link /services/migrations/clickfunnels-to-ghl.
 - [ ] Kajabi to GoHighLevel migration: what moves and what doesn't -> use slug `migrate-kajabi-to-gohighlevel`, link /services/migrations/kajabi-to-ghl.
@@ -27,3 +26,4 @@ The scheduled guide writer takes the first unchecked topic, writes it, and check
 - GoHighLevel A2P 10DLC error codes explained (/guides/gohighlevel-a2p-10dlc-error-codes)
 - GoHighLevel missed call text back: setup and send timing (/guides/gohighlevel-missed-call-text-back)
 - GoHighLevel workflow triggers not firing: expanded and updated /guides/ghl-workflow-not-triggering (2026-12-21)
+- GoHighLevel emails going to spam: expanded and updated /guides/ghl-emails-going-to-spam (2026-12-24)
