@@ -19,7 +19,7 @@ export const terms: TermMeta[] = [
     description: "A GoHighLevel snapshot copies a sub-account's build (workflows, funnels, calendars, custom values) so it can be loaded into other sub-accounts.",
     definition: "A snapshot is a saved copy of a sub-account's build that can be loaded into other sub-accounts. It carries assets such as workflows, funnels, calendars, forms, custom fields and custom values, but not contacts, conversations or appointments.",
     updated: u,
-    related: [{ href: "/guides/gohighlevel-snapshots", label: "GoHighLevel snapshots: what they are and how to import one", note: "Guide" }, { href: "/services/saas-white-label", label: "SaaS mode and white-label setup", note: "Service" }, { href: "/glossary/custom-values", label: "Custom values", note: "Term" }, { href: "/glossary/saas-mode", label: "SaaS mode", note: "Term" }],
+    related: [{ href: "/guides/gohighlevel-snapshots", label: "GoHighLevel snapshots: what they are and how to import one", note: "Guide" }, { href: "/services/saas-white-label", label: "SaaS mode and white-label setup", note: "Service" }, { href: "/glossary/custom-values", label: "Custom values", note: "Term" }, { href: "/guides/gohighlevel-saas-mode", label: "GoHighLevel SaaS mode explained", note: "Guide" }],
   },
   {
     slug: "workflow",
@@ -38,15 +38,6 @@ export const terms: TermMeta[] = [
     definition: "A trigger is the event that enrolls a contact into a GoHighLevel workflow, for example a form submitted, an appointment booked, a tag added or an opportunity changing stage. Trigger filters narrow which events count.",
     updated: u,
     related: [{ href: "/guides/ghl-workflow-not-triggering", label: "GoHighLevel workflow not triggering: how to fix it", note: "Guide" }, { href: "/services/ghl-fixes", label: "GHL fixes and troubleshooting", note: "Service" }, { href: "/glossary/workflow", label: "Workflow", note: "Term" }],
-  },
-  {
-    slug: "saas-mode",
-    term: "SaaS mode",
-    metaTitle: "SaaS Mode Definition: GHL Glossary | FixGHL",
-    description: "A short definition of SaaS mode in GHL: an agency sells sub-accounts as its own software. For plans, setup and rebilling, see our full guide.",
-    definition: "SaaS mode is a GoHighLevel agency feature that lets an agency sell sub-accounts as its own branded software, with plans, Stripe subscriptions and usage rebilling handled inside GHL. It is part of the Agency Pro plan as of October 2026.",
-    updated: "2026-12-14",
-    related: [{ href: "/guides/gohighlevel-saas-mode", label: "GoHighLevel SaaS mode explained", note: "Guide" }, { href: "/guides/how-much-does-gohighlevel-cost", label: "How much does GoHighLevel cost per month?", note: "Guide" }, { href: "/services/saas-white-label", label: "SaaS mode and white-label setup", note: "Service" }, { href: "/glossary/snapshot", label: "Snapshot", note: "Term" }, { href: "/glossary/agency-vs-location", label: "Agency vs location", note: "Term" }],
   },
   {
     slug: "lc-email",
@@ -91,7 +82,7 @@ export const terms: TermMeta[] = [
     description: "In GoHighLevel, the agency account manages billing, snapshots and sub-accounts; a location is an older name for a sub-account. The difference explained.",
     definition: "The agency account is the top level of GoHighLevel, where billing, snapshots, SaaS settings and sub-accounts are managed. A location is the older name for a sub-account and still appears in the API and some settings.",
     updated: u,
-    related: [{ href: "/guides/what-is-gohighlevel", label: "What is GoHighLevel? A plain-English guide", note: "Guide" }, { href: "/services/integrations", label: "GHL integrations", note: "Service" }, { href: "/glossary/sub-account", label: "Sub-account", note: "Term" }, { href: "/glossary/saas-mode", label: "SaaS mode", note: "Term" }],
+    related: [{ href: "/guides/what-is-gohighlevel", label: "What is GoHighLevel? A plain-English guide", note: "Guide" }, { href: "/services/integrations", label: "GHL integrations", note: "Service" }, { href: "/glossary/sub-account", label: "Sub-account", note: "Term" }, { href: "/guides/gohighlevel-saas-mode", label: "GoHighLevel SaaS mode explained", note: "Guide" }],
   },
 ];
 

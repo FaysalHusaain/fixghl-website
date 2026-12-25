@@ -551,7 +551,7 @@ export const services: Service[] = [
       "SaaS mode lets a GoHighLevel agency sell sub-accounts under its own brand, with plans, pricing and Stripe billing handled automatically. We configure SaaS plans and rebilling, build the snapshot each plan loads, white-label the app domain and set up the onboarding a new client goes through.",
     fragment: "saas",
     problems: [
-      "You are on the Agency Pro plan but SaaS mode is still switched off.",
+      "You are on the Founder (formerly Agency Pro) plan but SaaS mode is still switched off.",
       "Plans, trials and rebilling settings are confusing to set up.",
       "New clients get an empty sub-account instead of a ready-built one.",
       "Your clients see the HighLevel brand where you want yours.",
@@ -565,7 +565,7 @@ export const services: Service[] = [
     process: commonProcess("Configure and test"),
     timeline: "",
     questions: [
-      { q: "Which GHL plan do I need for SaaS mode?", a: "SaaS mode is part of the Agency Pro plan, as listed in October 2026. Check HighLevel's pricing page for current plans before you upgrade." },
+      { q: "Which GHL plan do I need for SaaS mode?", a: "SaaS mode is part of the Founder plan, as listed in October 2026. Check HighLevel's pricing page for current plans before you upgrade." },
       { q: "Will you build the snapshot too?", a: "Yes, if you want one. A SaaS plan works best when every new sub-account starts with a working build." },
     ],
     faqs: [
