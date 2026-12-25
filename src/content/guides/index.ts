@@ -271,7 +271,6 @@ export const guides: ArticleMeta[] = [
     ],
     related: [
       { href: "/services/saas-white-label", label: "SaaS mode and white-label setup" },
-      { href: "/glossary/saas-mode", label: "What is SaaS mode?" },
       { href: "/guides/how-much-does-gohighlevel-cost", label: "How much does GoHighLevel cost per month?" },
       { href: "/guides/gohighlevel-snapshots", label: "GoHighLevel snapshots: what they are and how to import one" },
     ],

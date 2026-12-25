@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
       { source: "/try-ghl", destination: "https://www.gohighlevel.com/highlevel-bootcamp?fp_ref=faisal13&fp_sid=fixghl", permanent: false },
       // Short Instagram bio link; the UTM tags let GA4 count Instagram visits.
       { source: "/ig", destination: "/book?utm_source=instagram&utm_medium=social&utm_campaign=bio", permanent: false },
+      // The SaaS mode glossary entry was merged into the full guide.
+      { source: "/glossary/saas-mode", destination: "/guides/gohighlevel-saas-mode", permanent: true },
     ];
   },
   async headers() {
