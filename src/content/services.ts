@@ -65,7 +65,7 @@ export const services: Service[] = [
       "Nobody on the team knows which workflows are still in use.",
     ],
     included: [
-      { title: "Diagnosis in your account", body: "We trace the problem from the trigger to the last action, using execution logs, contact history and test contacts, until we can show you the cause." },
+      { title: "Diagnosis in your account", body: "We [check whether GoHighLevel is down](/guides/is-gohighlevel-down) first, then trace the problem from the trigger to the last action, using execution logs, contact history and test contacts, until we can show you the cause." },
       { title: "The fix, done at the source", body: "We correct the trigger, filter, field mapping, DNS record or integration that caused it, rather than adding another workflow on top." },
       { title: "A regression check", body: "We test the paths around the fix so the change does not break a neighboring automation." },
       { title: "Written notes", body: "A short record of what was wrong, what we changed and how to spot it next time." },
@@ -603,7 +603,7 @@ export const services: Service[] = [
     timeline: "",
     questions: [
       { q: "Should I use Zapier, Make or n8n?", a: "It depends on volume, budget and who maintains it. We recommend one on the call and explain the trade-off." },
-      { q: "Can you build against the GHL API directly?", a: "Yes, when a native integration or webhook is not enough." },
+      { q: "Can you build against the GHL API directly?", a: "Yes, when a native integration or webhook is not enough, and our guide to the [GoHighLevel API key](/guides/gohighlevel-api-key) explains what replaced it." },
     ],
     faqs: [
       { q: "Can GoHighLevel connect to Stripe?", a: "Yes. GHL has a native Stripe integration for payments, and we can add webhooks for events it does not cover." },
