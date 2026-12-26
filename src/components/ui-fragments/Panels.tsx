@@ -53,15 +53,11 @@ export function EmailAuthPanel() {
   );
 }
 
-export function PipelinePanel() {
-  const stages = [
-    { name: "New inquiry", cards: ["Form · Free consult", "Facebook lead ad"] },
-    { name: "Booked", cards: ["Calendar · Discovery call"] },
-    { name: "Proposal sent", cards: ["Imported from HubSpot"] },
-    { name: "Won", cards: ["Stripe · Paid"] },
-  ];
+// One pipeline board, shared by the sales pipeline (most services) and the solar installation pipeline.
+type Stage = { name: string; cards: string[] };
+function PipelineBoard({ title, status, caption, stages }: { title: string; status: string; caption: string; stages: Stage[] }) {
   return (
-    <Shell title="Opportunities · Sales pipeline" status="Imported" caption="Illustration of a GHL pipeline with stages from new inquiry to won.">
+    <Shell title={title} status={status} caption={caption}>
       <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
         {stages.map((s) => (
           <div key={s.name} className="rounded-xl bg-ink-800/50 p-2.5">
@@ -78,6 +74,38 @@ export function PipelinePanel() {
         ))}
       </div>
     </Shell>
+  );
+}
+
+export function PipelinePanel() {
+  return (
+    <PipelineBoard
+      title="Opportunities · Sales pipeline"
+      status="Imported"
+      caption="Illustration of a GHL pipeline with stages from new inquiry to won."
+      stages={[
+        { name: "New inquiry", cards: ["Form · Free consult", "Facebook lead ad"] },
+        { name: "Booked", cards: ["Calendar · Discovery call"] },
+        { name: "Proposal sent", cards: ["Imported from HubSpot"] },
+        { name: "Won", cards: ["Stripe · Paid"] },
+      ]}
+    />
+  );
+}
+
+export function SolarPipelinePanel() {
+  return (
+    <PipelineBoard
+      title="Opportunities · Installation pipeline"
+      status="Active"
+      caption="Illustration of a GHL installation pipeline for a solar company, from site survey to installed."
+      stages={[
+        { name: "Site survey", cards: ["Calendar · Survey booked", "Roof and panel notes"] },
+        { name: "Permitting", cards: ["Permit submitted"] },
+        { name: "Install scheduled", cards: ["Equipment confirmed"] },
+        { name: "Installed", cards: ["Moved to Service"] },
+      ]}
+    />
   );
 }
 
@@ -225,6 +253,7 @@ export function FragmentFor({ kind }: { kind: Fragment }) {
     case "workflow": return <WorkflowCanvas compact />;
     case "email": return <EmailAuthPanel />;
     case "pipeline": return <PipelinePanel />;
+    case "solar": return <SolarPipelinePanel />;
     case "calendar": return <CalendarPanel />;
     case "saas": return <SaasPanel />;
     case "integrations": return <IntegrationsPanel />;

@@ -66,6 +66,7 @@ const pains = [
 const serviceItems: ServiceItem[] = ([
   { href: "/services/ghl-setup", name: "GHL setup", symptom: "A new account built properly: domains, email, calendars, pipelines" },
   { href: "/services/gohighlevel-for-coaches", name: "GHL for coaches", symptom: "Application funnels, discovery calls, no-show follow-up and memberships" },
+  { href: "/services/gohighlevel-for-solar", name: "GHL for solar", symptom: "Sales, install and service pipelines, with survey and permit details in one place" },
   { href: "/services/automation", name: "Workflows & automation", symptom: "Follow-up, reminders and pipeline moves that run without you" },
   { href: "/services/funnels-websites", name: "Funnels & websites", symptom: "Pages that work on phones and feed your CRM" },
   {
@@ -111,6 +112,7 @@ const painsMobile = [
 const serviceTabItems: ServiceTabItem[] = [
   { href: "/services/ghl-setup", name: "GHL setup", symptom: "Domains, email, calendars and pipelines", group: "Set up" },
   { href: "/services/gohighlevel-for-coaches", name: "GHL for coaches", symptom: "Discovery calls, no-shows and memberships", group: "Set up" },
+  { href: "/services/gohighlevel-for-solar", name: "GHL for solar", symptom: "Sales, installs and service jobs", group: "Set up" },
   { href: "/services/automation", name: "Workflows & automation", symptom: "Follow-up that runs without you", group: "Build" },
   { href: "/services/funnels-websites", name: "Funnels & websites", symptom: "Phone-ready pages that feed your CRM", group: "Build" },
   { href: "/services/migrations", name: "Migrations", symptom: "Moved while your old platform stays live", group: "Fix & move" },

@@ -81,6 +81,7 @@ export const servicePriceLine: Record<string, string> = {
   integrations: FIX,
   "ghl-setup": SETUP,
   "gohighlevel-for-coaches": SETUP,
+  "gohighlevel-for-solar": SETUP,
   migrations: MIGRATION,
   "clickfunnels-to-ghl": MIGRATION,
   "wix-to-ghl": MIGRATION,
