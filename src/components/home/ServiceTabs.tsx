@@ -59,15 +59,15 @@ export function ServiceTabs({ items }: { items: ServiceTabItem[] }) {
         ))}
       </div>
 
-      {/* All panels share one grid cell, so the section keeps the height of the tallest and nothing below jumps. */}
-      <div className="mt-3 grid">
+      {/* Each panel takes its own height and only the open one is shown, so a short tab leaves no empty space under it. */}
+      <div className="mt-3">
         {groups.map((g, i) => (
           <div
             key={g}
             role="tabpanel"
             id={`svc-panel-${i}`}
             aria-labelledby={`svc-tab-${i}`}
-            className={`[grid-area:1/1] ${active === i ? "" : "invisible"}`}
+            hidden={active !== i}
           >
             <ul key={active === i ? "on" : "off"} className={`flex flex-col gap-0.5 overflow-hidden rounded-[1.25rem] ${active === i ? "svc-panel-in" : ""}`}>
               {items
