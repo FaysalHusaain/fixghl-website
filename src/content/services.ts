@@ -2,7 +2,7 @@
 // Keep every claim verifiable. Timelines are set per project in the written quote.
 
 export type QA = { q: string; a: string };
-export type Fragment = "workflow" | "email" | "pipeline" | "calendar" | "saas" | "integrations" | "setup" | "funnel";
+export type Fragment = "workflow" | "email" | "pipeline" | "calendar" | "saas" | "integrations" | "setup" | "funnel" | "solar";
 
 export type Service = {
   slug: string;
@@ -221,7 +221,7 @@ export const services: Service[] = [
       "GoHighLevel for solar companies is our GHL Setup built around how an installer works: one pipeline for sales, one for installs and one for service jobs. Survey, permit and equipment details sit on the customer's record. We build it in your account and hand it over with a recorded walkthrough.",
     guarantee: "50% to start, 50% once it's live and you've approved it. 14 days of free changes after launch, then a 90-day build guarantee.",
     minPrice: 697,
-    fragment: "pipeline",
+    fragment: "solar",
     problems: [
       "Sales, installs and permits all live in one spreadsheet.",
       "Leads from SolarReviews or Facebook wait for someone to call them.",
