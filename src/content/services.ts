@@ -2,7 +2,7 @@
 // Keep every claim verifiable. Timelines are set per project in the written quote.
 
 export type QA = { q: string; a: string };
-export type Fragment = "workflow" | "email" | "pipeline" | "calendar" | "saas" | "integrations" | "setup" | "funnel" | "solar";
+export type Fragment = "workflow" | "email" | "pipeline" | "calendar" | "saas" | "integrations" | "setup" | "funnel" | "solar" | "newPatient";
 
 export type Service = {
   slug: string;
@@ -273,6 +273,73 @@ export const services: Service[] = [
       "A solar installer came to us running the whole company from one Google Sheet, with about 70 leads in the call log and 28 active installs, all updated by hand. We built three pipelines and 47 custom fields, handled their A2P registration, and made a multi-step landing page for their ads. Sales, installs and service jobs now each have their own stages, and survey and permit details sit on the customer's record.",
     relatedGuides: ["gohighlevel-ad-leads-not-converting", "how-to-set-up-a2p-10dlc-gohighlevel", "how-to-set-up-gohighlevel"],
     related: ["ghl-setup", "automation", "funnels-websites"],
+  },
+  {
+    slug: "gohighlevel-for-chiropractors",
+    path: "/services/gohighlevel-for-chiropractors",
+    name: "GHL for chiropractors",
+    symptom: "Running a chiropractic clinic on GHL",
+    h1: "GoHighLevel setup for chiropractors",
+    metaTitle: "GoHighLevel for Chiropractors: Setup From $697 | FixGHL",
+    metaDescription:
+      "GoHighLevel built for chiropractic clinics: text follow-up for Facebook leads, new patient booking, reminders and A2P help. From $697.",
+    answer:
+      "GoHighLevel for chiropractors is our GHL Setup built around getting new patients booked. When someone asks about your new patient offer, they get a text, a few questions and a way to book. Their answers sit on the contact record. We build it in your account and hand it over with a recorded walkthrough.",
+    guarantee: "50% to start, 50% once it's live and you've approved it. 14 days of free changes after launch, then a 90-day build guarantee.",
+    minPrice: 697,
+    fragment: "newPatient",
+    problems: [
+      "Facebook leads for your new patient offer wait until the front desk is free.",
+      "Someone sends one text, gets no reply and never follows up.",
+      "People get booked before anyone asks about their insurance.",
+      "New patients book a consultation and then don't show up.",
+    ],
+    included: [
+      { title: "Follow-up for Facebook leads", body: "A text goes out when someone submits your Facebook lead form, followed by more texts if they don't answer. The follow-up stops when they reply or book." },
+      { title: "Questions before booking", body: "The messages ask what's bothering them and how they plan to pay, so your team knows who they're talking to before the visit is booked." },
+      { title: "New patient calendar", body: "A calendar for consultations, with confirmations and reminders by text and email." },
+      { title: "No-show follow-up", body: "When a visit is marked as a no-show, the person gets a message with a link to pick a new time." },
+      { title: "Booking emails", body: "A short email sequence for people who asked about the offer but haven't booked yet." },
+      { title: "A2P 10DLC registration help", body: "We help you register to text US numbers, including the consent wording on your forms and the SMS section of your privacy policy." },
+    ],
+    process: commonProcess("Build"),
+    youSend: [
+      "A user on your GoHighLevel sub-account",
+      "Your new patient offer and its price",
+      "The questions your front desk asks before booking",
+      "Your calendar availability and visit length",
+      "Access to connect your Facebook Page and lead forms",
+      "Access to your domain's DNS",
+    ],
+    youGet: [
+      "Text follow-up for new leads, tested with test submissions",
+      "Fields for the answers your team needs before a visit",
+      "A new patient calendar with reminders and no-show follow-up",
+      "Booking emails for leads who haven't picked a time",
+      "A recorded walkthrough of your account",
+      "14 days of free changes after launch, then a 90-day build guarantee",
+    ],
+    timeline: "",
+    questions: [
+      { q: "Will my front desk be able to use it?", a: "Yes. They get a recorded walkthrough and written notes, and the first 14 days after launch include free changes." },
+      { q: "Can we keep our practice software?", a: "Yes. GHL handles leads, follow-up and booking for new patients. Your patient records stay where they are." },
+      { q: "Who owns the account?", a: "You do. We build inside your GoHighLevel account and you keep full control after handover." },
+    ],
+    faqs: [
+      { q: "How much does a GoHighLevel setup for a chiropractor cost?", a: "It starts at $697, the same as our GHL Setup, for a fixed price agreed before we start. Several locations or a move from another CRM cost more, and you get the full price in writing after the call. [See our full pricing page](/pricing)" },
+      { q: "How long does it take?", a: "Most setups go live in 7 to 14 days. Your written quote confirms the timeline once we have seen what you need." },
+      { q: "Is GoHighLevel HIPAA compliant?", a: "Not by default. HighLevel sells a HIPAA add-on for $297/month that includes a Business Associate Agreement, and it can't be switched off once it's on. If you plan to collect symptoms or insurance details in GHL, decide this with your compliance adviser before launch. We are not a compliance firm." },
+      { q: "Is GoHighLevel worth it for a chiropractor?", a: "It makes sense if you pay for leads or run a new patient offer and follow up by hand. If you only need online booking for existing patients, your practice software may already do that." },
+      { q: "Does GoHighLevel replace my practice software?", a: "No. GHL is a CRM and marketing tool. Keep your practice software for clinical notes and billing." },
+      { q: "Can it follow up with Facebook leads automatically?", a: "Yes. We connect your Facebook lead forms to GHL, and a workflow texts each new lead. Our guide on [why ad leads go cold](/guides/gohighlevel-ad-leads-not-converting) explains what usually breaks." },
+      { q: "Can we text new patients?", a: "Yes. Texting US numbers needs an approved A2P 10DLC registration first. Our free [A2P 10DLC checklist](/resources/a2p-10dlc-checklist) shows what gets checked, and we help with the registration as part of the setup." },
+      { q: "Can we set up GoHighLevel ourselves?", a: "Yes, if someone has the time to learn it. Our [setup guide](/guides/how-to-set-up-gohighlevel) covers the steps in order." },
+      { q: "What support do we get after launch?", a: "The first 14 days after launch include free changes, and if anything we built breaks within 90 days of launch, we repair it free. For new requests, the GHL Care Plan covers up to 5 requests a month for $297/month." },
+    ],
+    realAccounts:
+      "A chiropractic clinic was getting Facebook leads for a $49 new patient offer, with no consistent way to follow up. We built a text sequence that starts when someone submits the lead form. The first text asks about their condition and when they could come in. If they don't reply, up to four more go out: one offers to hold a spot that week, one asks if insurance is the issue, and the last checks in before closing their file. We also worked on the booking emails. Staff now have fewer leads to message by hand, and the appointment setters know what to ask before they book someone.",
+    relatedGuides: ["gohighlevel-ad-leads-not-converting", "gohighlevel-missed-call-text-back", "how-to-set-up-a2p-10dlc-gohighlevel"],
+    related: ["ghl-setup", "automation", "integrations"],
   },
   {
     slug: "migrations",

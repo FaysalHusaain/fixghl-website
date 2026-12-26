@@ -53,7 +53,7 @@ export function EmailAuthPanel() {
   );
 }
 
-// One pipeline board, shared by the sales pipeline (most services) and the solar installation pipeline.
+// One pipeline board, shared by the sales pipeline (most services), the solar installation pipeline and the chiropractic new patient pipeline.
 type Stage = { name: string; cards: string[] };
 function PipelineBoard({ title, status, caption, stages }: { title: string; status: string; caption: string; stages: Stage[] }) {
   return (
@@ -104,6 +104,22 @@ export function SolarPipelinePanel() {
         { name: "Permitting", cards: ["Permit submitted"] },
         { name: "Install scheduled", cards: ["Equipment confirmed"] },
         { name: "Installed", cards: ["Moved to Service"] },
+      ]}
+    />
+  );
+}
+
+export function NewPatientPanel() {
+  return (
+    <PipelineBoard
+      title="Opportunities · New patient pipeline"
+      status="Active"
+      caption="Illustration of a GHL new patient pipeline for a chiropractic clinic, from Facebook lead to first visit."
+      stages={[
+        { name: "New lead", cards: ["Facebook lead form", "New patient offer"] },
+        { name: "In conversation", cards: ["Insurance question answered"] },
+        { name: "Booked", cards: ["Calendar · Consultation"] },
+        { name: "First visit", cards: ["Reminder sent"] },
       ]}
     />
   );
@@ -254,6 +270,7 @@ export function FragmentFor({ kind }: { kind: Fragment }) {
     case "email": return <EmailAuthPanel />;
     case "pipeline": return <PipelinePanel />;
     case "solar": return <SolarPipelinePanel />;
+    case "newPatient": return <NewPatientPanel />;
     case "calendar": return <CalendarPanel />;
     case "saas": return <SaasPanel />;
     case "integrations": return <IntegrationsPanel />;

@@ -82,6 +82,7 @@ export const servicePriceLine: Record<string, string> = {
   "ghl-setup": SETUP,
   "gohighlevel-for-coaches": SETUP,
   "gohighlevel-for-solar": SETUP,
+  "gohighlevel-for-chiropractors": SETUP,
   migrations: MIGRATION,
   "clickfunnels-to-ghl": MIGRATION,
   "wix-to-ghl": MIGRATION,
