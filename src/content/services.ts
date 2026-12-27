@@ -91,6 +91,7 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: "Can you fix a GoHighLevel workflow that is not triggering?", a: "Yes. Most cases come down to the workflow being in draft, a trigger filter that no contact can meet, re-entry settings, or the wrong trigger type. We check each one in your account and fix the cause." },
+      { q: "Do you work with businesses in the United States?", a: "Yes. We work remotely with businesses in the US, as well as the UK, the EU and the Middle East. Calls are online, and the work is done inside your own GoHighLevel account." },
       { q: "Do you fix GHL email deliverability?", a: "Yes. We check the sending domain, SPF, DKIM and DMARC records, list hygiene and sending patterns, then fix what is wrong and set up a sensible warm-up." },
       { q: "How quickly can you start?", a: "Tell us how urgent it is when you book. We confirm on the call when we can start, and the start date goes into your written quote." },
       { q: "What does a fix cost?", a: "Fixes start at $99 and are fixed in 1–3 business days. You get a fixed price before we start, and if we can't fix it, you get a full refund. [See our full pricing page](/pricing)" },
@@ -137,6 +138,7 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: "What is included in a GoHighLevel setup?", a: "Domains, email authentication, calendars, a pipeline, forms, contact import and the core follow-up workflows. The exact scope is written into your quote." },
+      { q: "Do you work with businesses in the United States?", a: "Yes. We work remotely with businesses in the US, as well as the UK, the EU and the Middle East. Calls are online, and the work is done inside your own GoHighLevel account." },
       { q: "Can you set up GHL for an agency client?", a: "Yes. We can build inside a client sub-account under your agency, following your naming and snapshot conventions." },
       { q: "Do I need to buy GoHighLevel first?", a: "You need an active GHL account. If you do not have one yet, our trial page explains the options." },
     ],
@@ -195,6 +197,7 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: "How much does a GoHighLevel setup for coaches cost?", a: "It starts at $697, the same as our GHL Setup, for a fixed price agreed before we start. Several programs, a large members area or a move from another platform cost more, and you get the full price in writing after the call. [See our full pricing page](/pricing)" },
+      { q: "Do you work with businesses in the United States?", a: "Yes. We work remotely with businesses in the US, as well as the UK, the EU and the Middle East. Calls are online, and the work is done inside your own GoHighLevel account." },
       { q: "How long does it take?", a: "Most coaching setups go live in 7 to 14 days. Your written quote confirms the timeline once we have seen what you need." },
       { q: "Which GoHighLevel plan do I need?", a: "You need an active GoHighLevel account, which HighLevel bills directly, with plans from $97/month. We tell you on the call whether your plan covers what you want to run." },
       { q: "Can GoHighLevel host my course or group program?", a: "Yes. GHL Memberships hosts courses and members areas, and we set up access so it starts after payment." },
@@ -374,6 +377,7 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: "Which platforms can you migrate to GoHighLevel?", a: "We migrate from ClickFunnels, Wix, Kajabi and HubSpot, and from other CRMs and funnel builders after a scoping call." },
+      { q: "Do you work with businesses in the United States?", a: "Yes. We work remotely with businesses in the US, as well as the UK, the EU and the Middle East. Calls are online, and the work is done inside your own GoHighLevel account." },
       { q: "Can you migrate contacts without losing tags and custom fields?", a: "Yes. We create the custom fields in GHL first, map every column, and tag each import batch so it can be checked afterwards." },
       { q: "Do I need to cancel my old platform first?", a: "No. Keep it running until the new account is tested and live. We tell you when it is safe to cancel." },
     ],
@@ -452,6 +456,7 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: "How much does a ClickFunnels to GoHighLevel migration cost?", a: "Our migrations start at $997 for a fixed price agreed before we start. Accounts with many funnels, products or a large members area cost more, and you get the full price in writing after the call. You pay 50% to start and 50% once it's live and you've approved it. [See our full pricing page](/pricing)" },
+      { q: "Do you work with businesses in the United States?", a: "Yes. We work remotely with businesses in the US, as well as the UK, the EU and the Middle East. Calls are online, and the work is done inside your own GoHighLevel account." },
       { q: "How long does a ClickFunnels to GHL migration take?", a: "Most go live in 2 to 3 weeks. The number of funnels, products, sequences and courses sets the timeline, and your written quote confirms it." },
       { q: "Will my funnels go down during the migration?", a: "We plan for no downtime. ClickFunnels stays live while we build in GHL, and the domain moves in a planned window once everything is tested. DNS changes can take a while to reach everyone, so we pick a quiet time." },
       { q: "Will I lose my ClickFunnels contacts?", a: "No. We export them with their tags and custom fields, import them into GHL and check counts and samples against the original." },
