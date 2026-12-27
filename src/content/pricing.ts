@@ -80,6 +80,7 @@ export const servicePriceLine: Record<string, string> = {
   automation: FIX,
   integrations: FIX,
   "ghl-setup": SETUP,
+  "hire-a-gohighlevel-expert": "Fixes from $99 · setups from $697",
   "gohighlevel-for-coaches": SETUP,
   "gohighlevel-for-solar": SETUP,
   "gohighlevel-for-chiropractors": SETUP,

@@ -25,7 +25,7 @@ export const testimonials: Testimonial[] = [
     country: "United States",
     project: "GoHighLevel funnel",
     duration: "7 days",
-    services: ["funnels-websites"],
+    services: ["funnels-websites", "hire-a-gohighlevel-expert"],
     photo: "/testimonials/colt-blumenthal.webp",
   },
   {

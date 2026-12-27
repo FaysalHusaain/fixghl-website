@@ -103,6 +103,10 @@ export default function Page() {
             <Link href="/services/gohighlevel-for-solar" className="link font-medium text-ink-800">GoHighLevel setup for solar companies</Link> or{" "}
             <Link href="/services/gohighlevel-for-chiropractors" className="link font-medium text-ink-800">for chiropractors</Link>.
           </p>
+          <p className="mx-auto mt-2 max-w-[60ch] text-center text-small text-ink-600">
+            Not sure which one you need? See how to{" "}
+            <Link href="/services/hire-a-gohighlevel-expert" className="link font-medium text-ink-800">hire a GoHighLevel expert</Link>.
+          </p>
 
           <div className="on-dark mt-8 flex flex-col gap-4 rounded-[1.5rem] bg-ink-950 p-6 text-ink-50 md:flex-row md:items-center md:gap-10 md:p-8">
             <div className="flex shrink-0 items-baseline gap-3 md:flex-col md:gap-1">
