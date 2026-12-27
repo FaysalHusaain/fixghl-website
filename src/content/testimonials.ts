@@ -73,7 +73,7 @@ export const testimonials: Testimonial[] = [
     country: "Australia",
     project: "Website development",
     duration: "11 days",
-    services: [],
+    services: ["gohighlevel-for-coaches"],
     photo: "/testimonials/matthew-white.webp",
   },
   {
