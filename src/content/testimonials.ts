@@ -37,7 +37,7 @@ export const testimonials: Testimonial[] = [
     country: "United Kingdom",
     project: "Wix to GHL migration",
     duration: "2 weeks",
-    services: ["wix-to-ghl", "ghl-setup", "kajabi-to-ghl"],
+    services: ["wix-to-ghl", "ghl-setup"],
     photo: "/testimonials/kerry-moore.webp",
   },
   {
