@@ -26,6 +26,7 @@ const groups = [
       { href: "/how-it-works", label: "How it works" },
       { href: "/pricing", label: "Pricing" },
       { href: "/about", label: "About" },
+      { href: "/reviews", label: "Reviews" },
       { href: "/book", label: "Book a call" },
       { href: "/try-ghl", label: "Try GoHighLevel" },
     ],
