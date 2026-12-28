@@ -4,7 +4,6 @@
 
 The scheduled guide writer takes the first unchecked topic, writes it, and checks it off in the same pull request. Add new topics to the end. Volumes are Semrush US monthly searches (Oct 30, 2026), summed across spellings.
 
-- [ ] Where to get GoHighLevel fixed: your options compared (DIY with HighLevel support, Upwork/Fiverr freelancer, HighLevel Certified Admin directory, specialist studio) -> link /pricing and /guides/cost-to-hire-a-gohighlevel-expert. Name no competing agencies. Site rule: never mention Fiverr on the site, so on the page call that option "freelance marketplaces such as Upwork".
 - [ ] ClickFunnels to GoHighLevel migration: step-by-step and what breaks -> a guide already exists at /guides/migrate-clickfunnels-to-gohighlevel: expand and update that page (same slug, new `updated` date), don't publish a second URL. Link /services/migrations/clickfunnels-to-ghl.
 - [ ] Kajabi to GoHighLevel migration: what moves and what doesn't -> use slug `migrate-kajabi-to-gohighlevel`, link /services/migrations/kajabi-to-ghl.
 - [ ] Custom fields vs custom values in GoHighLevel
@@ -27,3 +26,4 @@ The scheduled guide writer takes the first unchecked topic, writes it, and check
 - GoHighLevel missed call text back: setup and send timing (/guides/gohighlevel-missed-call-text-back)
 - GoHighLevel workflow triggers not firing: expanded and updated /guides/ghl-workflow-not-triggering (2026-12-21)
 - GoHighLevel emails going to spam: expanded and updated /guides/ghl-emails-going-to-spam (2026-12-24)
+- Where to get GoHighLevel help: support, freelancers, partners or a studio (/guides/where-to-get-gohighlevel-help)
