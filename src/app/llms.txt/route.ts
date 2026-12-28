@@ -42,6 +42,7 @@ ${comparisons.map((c) => `- [${c.title}](${absoluteUrl(`/compare/${c.slug}`)}): 
 - [How we work](${absoluteUrl("/how-it-works")}): A free 30-minute call, a written scoped quote, the build or fix, and a handover with notes.
 - [Pricing](${absoluteUrl("/pricing")}): Fixes from $99, GHL setup from $697, migrations from $997, SaaS and white-label builds from $1,497, GHL Care Plan $297/month. Fixed price agreed before work starts. GHL Setup and Move to GHL include 14 days of free changes, then a 90-day build guarantee (covers our work as delivered; new requests and changes made after handover by the client, their team or HighLevel are not covered).
 - [Pricing in Markdown](${absoluteUrl("/pricing.md")}): The same prices and inclusions as plain text for machines.
+- [Reviews](${absoluteUrl("/reviews")}): Reviews from six named FixGHL clients, with the project and delivery time for each.
 - [FAQ](${absoluteUrl("/faq")}): Answers about working with FixGHL and about GoHighLevel.
 - [Book a call](${absoluteUrl("/book")}): Book a free 30-minute GHL call or send details in writing.
 

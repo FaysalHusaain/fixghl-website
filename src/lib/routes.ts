@@ -13,6 +13,7 @@ export const staticPages: RouteEntry[] = [
   { path: "/how-it-works", section: "Studio", title: "How we work", description: "From a 30-minute call to a documented handover." },
   { path: "/pricing", updated: "2026-11-13", section: "Studio", title: "Pricing", description: "Fixed prices for GoHighLevel fixes, setup and migrations." },
   { path: "/about", section: "Studio", title: "About FixGHL", description: "A specialist studio that works only on GoHighLevel." },
+  { path: "/reviews", updated: "2026-12-29", section: "Studio", title: "FixGHL reviews from real clients", description: "What FixGHL clients say, with the project and delivery time." },
   { path: "/faq", section: "Studio", title: "Frequently asked questions", description: "Answers about working with FixGHL." },
   { path: "/guides", section: "Guides", title: "GoHighLevel guides", description: "Fixes and how-tos for GHL." },
   { path: "/compare", section: "Compare", title: "GoHighLevel comparisons", description: "GHL compared with the platforms people move from." },
