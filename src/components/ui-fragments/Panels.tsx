@@ -53,7 +53,7 @@ export function EmailAuthPanel() {
   );
 }
 
-// One pipeline board, shared by the sales pipeline (most services), the solar installation pipeline and the chiropractic new patient pipeline.
+// One pipeline board, shared by the sales pipeline (most services), the solar installation pipeline, the chiropractic new patient pipeline and the med spa treatment pipeline.
 type Stage = { name: string; cards: string[] };
 function PipelineBoard({ title, status, caption, stages }: { title: string; status: string; caption: string; stages: Stage[] }) {
   return (
@@ -120,6 +120,22 @@ export function NewPatientPanel() {
         { name: "In conversation", cards: ["Insurance question answered"] },
         { name: "Booked", cards: ["Calendar · Consultation"] },
         { name: "First visit", cards: ["Reminder sent"] },
+      ]}
+    />
+  );
+}
+
+export function TreatmentPanel() {
+  return (
+    <PipelineBoard
+      title="Opportunities · Treatment bookings"
+      status="Active"
+      caption="Illustration of a GHL treatment booking pipeline for a med spa, from new enquiry to visit."
+      stages={[
+        { name: "New enquiry", cards: ["Phone call · Laser", "Website form · Skincare"] },
+        { name: "Treatment chosen", cards: ["Laser consultation"] },
+        { name: "Booked", cards: ["Calendar · Deposit paid"] },
+        { name: "Visit", cards: ["Reminder sent"] },
       ]}
     />
   );
@@ -271,6 +287,7 @@ export function FragmentFor({ kind }: { kind: Fragment }) {
     case "pipeline": return <PipelinePanel />;
     case "solar": return <SolarPipelinePanel />;
     case "newPatient": return <NewPatientPanel />;
+    case "treatment": return <TreatmentPanel />;
     case "calendar": return <CalendarPanel />;
     case "saas": return <SaasPanel />;
     case "integrations": return <IntegrationsPanel />;

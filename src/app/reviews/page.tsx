@@ -28,7 +28,7 @@ const faqs: QA[] = [
   { q: "Where do these reviews come from?", a: "Each quote is taken from a five-star review the client left on the freelance marketplace where they hired Faysal Husaain, who runs FixGHL. The words are theirs. We shortened some reviews to one or two sentences and use client names with permission." },
   { q: "Is FixGHL on Trustpilot or G2?", a: "Yes, on both. The profiles are new because the FixGHL name dates from 2026, so most of our client feedback so far is on this page." },
   { q: "What if I'm not happy with the work?", a: "If we can't fix a Quick Fix, you get a full refund. On setups and migrations you pay 50% to start and the rest once the work is live and you've approved it. Both include a 90-day build guarantee." },
-  { q: "Can I see work similar to my project?", a: "Tell us what you need and we will talk you through the closest project we have done. Two are described on our pages for [solar companies](/services/gohighlevel-for-solar) and [chiropractors](/services/gohighlevel-for-chiropractors)." },
+  { q: "Can I see work similar to my project?", a: "Tell us what you need and we will talk you through the closest project we have done. Three are described on our pages for [solar companies](/services/gohighlevel-for-solar), [chiropractors](/services/gohighlevel-for-chiropractors) and [med spas](/services/gohighlevel-for-med-spas)." },
   { q: "Is FixGHL part of HighLevel?", a: "No. FixGHL is independent and is not affiliated with or endorsed by HighLevel Inc." },
 ];
 
