@@ -2,7 +2,7 @@
 // Keep every claim verifiable. Timelines are set per project in the written quote.
 
 export type QA = { q: string; a: string };
-export type Fragment = "workflow" | "email" | "pipeline" | "calendar" | "saas" | "integrations" | "setup" | "funnel" | "solar" | "newPatient";
+export type Fragment = "workflow" | "email" | "pipeline" | "calendar" | "saas" | "integrations" | "setup" | "funnel" | "solar" | "newPatient" | "treatment";
 
 export type Service = {
   slug: string;
@@ -403,6 +403,72 @@ export const services: Service[] = [
     realAccounts:
       "A chiropractic clinic was getting Facebook leads for a $49 new patient offer, with no consistent way to follow up. We built a text sequence that starts when someone submits the lead form. The first text asks about their condition and when they could come in. If they don't reply, up to four more go out: one offers to hold a spot that week, one asks if insurance is the issue, and the last checks in before closing their file. We also worked on the booking emails. Staff now have fewer leads to message by hand, and the appointment setters know what to ask before they book someone.",
     relatedGuides: ["gohighlevel-ad-leads-not-converting", "gohighlevel-missed-call-text-back", "how-to-set-up-a2p-10dlc-gohighlevel"],
+    related: ["ghl-setup", "automation", "integrations"],
+  },
+  {
+    slug: "gohighlevel-for-med-spas",
+    path: "/services/gohighlevel-for-med-spas",
+    name: "GHL for med spas",
+    symptom: "Running a med spa on GHL",
+    h1: "GoHighLevel setup for med spas",
+    metaTitle: "GoHighLevel for Med Spas: Setup From $697 | FixGHL",
+    metaDescription:
+      "GoHighLevel built for med spas: treatment enquiries, booking calendars, deposits, no-show follow-up and optional AI phone answering. From $697.",
+    answer:
+      "GoHighLevel for med spas is our GHL Setup built around treatment bookings. Each enquiry is saved with the treatment they asked about, then goes to the right calendar with your deposit and cancellation terms. We can also add an AI assistant that answers calls and offers open times. From $697, with the AI assistant quoted separately.",
+    guarantee: "50% to start, 50% once it's live and you've approved it. 14 days of free changes after launch, then a 90-day build guarantee.",
+    minPrice: 697,
+    fragment: "treatment",
+    problems: [
+      "The phone rings while your team is with a client, and the caller tries another med spa.",
+      "Callers ask about injectables, laser and skincare, and each one needs a different answer and appointment length.",
+      "People book and don't show up, and nobody told them about the cancellation fee.",
+      "Treatment enquiries sit in texts, Instagram messages and voicemail, with no single list.",
+    ],
+    included: [
+      { title: "Treatment enquiries in one place", body: "Forms, calls and messages create a contact in GHL, with the treatment they asked about saved in its own field." },
+      { title: "Booking calendars", body: "Calendars that match your treatments and staff, with the right appointment lengths, confirmations and reminders by text and email." },
+      { title: "Deposits and cancellation terms", body: "Your deposit is taken when they book online, and your cancellation terms appear on the booking page and in the confirmation." },
+      { title: "Missed calls and no-shows", body: "A missed call gets a text back. A no-show gets a message with a link to pick a new time." },
+      { title: "A2P 10DLC registration help", body: "We help you register to text US numbers, including the consent wording on your forms and the SMS section of your privacy policy." },
+      { title: "AI phone assistant (quoted separately)", body: "An assistant that answers calls, asks which treatment the caller wants, takes their details and offers open times. We test it with you before it takes a real call." },
+    ],
+    process: commonProcess("Build"),
+    youSend: [
+      "A user on your GoHighLevel sub-account",
+      "Your treatment list, with prices and appointment lengths",
+      "Staff availability, and who does which treatment",
+      "Your deposit and cancellation terms",
+      "Your Stripe account, if you take deposits",
+      "Access to your domain's DNS",
+    ],
+    youGet: [
+      "Every new enquiry saved with the treatment they want",
+      "Booking calendars tested with real bookings, deposit included",
+      "Reminders, missed call texts and no-show follow-up",
+      "A recorded walkthrough of your account",
+      "14 days of free changes after launch, then a 90-day build guarantee",
+    ],
+    timeline: "",
+    questions: [
+      { q: "Will my front desk be able to use it?", a: "Yes. They get a recorded walkthrough and written notes, and the first 14 days after launch include free changes." },
+      { q: "Can we keep our med spa software?", a: "Yes. GHL handles enquiries, follow-up and booking requests. Charts, consent forms and treatment records stay in the software you use now." },
+      { q: "Who owns the account?", a: "You do. We build inside your GoHighLevel account and you keep full control after handover." },
+    ],
+    faqs: [
+      { q: "How much does a GoHighLevel setup for a med spa cost?", a: "It starts at $697, the same as our GHL Setup, for a fixed price agreed before we start. An AI phone assistant, several locations or a move from another CRM cost more, and you get the full price in writing after the call. [See our full pricing page](/pricing)" },
+      { q: "How long does it take?", a: "Most setups go live in 7 to 14 days. An AI phone assistant needs extra time for testing, and your written quote gives the dates for both." },
+      { q: "Can an AI answer my med spa's phone calls in GoHighLevel?", a: "Yes. A voice AI assistant can answer common questions, take the caller's name, phone number and email, and offer open times from your calendar. Medical questions should go to your team, so we set up what it won't answer and when it passes the call to a person." },
+      { q: "What does the AI phone assistant cost to run?", a: "HighLevel's own Voice AI can be paid by usage, or it's included in the AI Employee Unlimited plan at $97/month per sub-account under fair use. Phone charges are extra. [HighLevel: AI pricing](https://help.gohighlevel.com/support/solutions/articles/155000006652-ai-product-pricing)" },
+      { q: "Can GoHighLevel take a deposit for appointments?", a: "Yes. A GHL calendar can take full payment or a deposit when someone books, and shows the balance still due. [HighLevel: calendar payments](https://help.gohighlevel.com/support/solutions/articles/155000006098-payments-tab-in-calendars)" },
+      { q: "Is GoHighLevel HIPAA compliant?", a: "Not by default. HighLevel sells a HIPAA add-on for $297/month that includes a Business Associate Agreement, and it can't be switched off once it's on. If you plan to keep health details in GHL or have an AI ask about them, decide this with your compliance adviser before launch. We are not a compliance firm." },
+      { q: "Does GoHighLevel replace my med spa software?", a: "No. GHL is a CRM and marketing tool. Keep your med spa software for charts, consent forms and treatment records." },
+      { q: "Is GoHighLevel worth it for a med spa?", a: "It makes sense if you pay for leads, miss calls or follow up by hand. If your current software already handles enquiries, reminders and deposits well, you may not need it." },
+      { q: "What support do we get after launch?", a: "The first 14 days after launch include free changes, and if anything we built breaks within 90 days of launch, we repair it free. For new requests, the GHL Care Plan covers up to 5 requests a month for $297/month." },
+    ],
+    realAccounts:
+      "A US med spa offering injectables, laser treatments, skincare and wellness wanted an AI assistant for its incoming calls. We set up the GHL sub-account and built the assistant's conversation and booking logic. It asks which treatment the caller wants, takes their name, phone number and email, checks the calendar and offers open times. It also covers the booking rules: a $25 deposit, and a $50 fee for a no-show or a cancellation within 24 hours. With so many treatments, the hard part was getting it to understand what each caller meant. We also had to save the answers in the right fields and get the appointment onto the calendar. We kept the first version simple and prepared it for testing with Google Calendar, leaving extras like post-call analysis for later. Our part was the build and test setup, so we have no live call or booking numbers to share.",
+    relatedGuides: ["gohighlevel-missed-call-text-back", "gohighlevel-ad-leads-not-converting", "how-to-set-up-a2p-10dlc-gohighlevel"],
     related: ["ghl-setup", "automation", "integrations"],
   },
   {

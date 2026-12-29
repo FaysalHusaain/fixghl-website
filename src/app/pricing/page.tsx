@@ -100,9 +100,10 @@ export default function Page() {
             <Link href="/services/gohighlevel-for-coaches" className="link font-medium text-ink-800">GoHighLevel setup for coaches</Link>.
           </p>
           <p className="mx-auto mt-2 max-w-[60ch] text-center text-small text-ink-600">
-            Running a solar company or a chiropractic clinic? See{" "}
-            <Link href="/services/gohighlevel-for-solar" className="link font-medium text-ink-800">GoHighLevel setup for solar companies</Link> or{" "}
-            <Link href="/services/gohighlevel-for-chiropractors" className="link font-medium text-ink-800">for chiropractors</Link>.
+            Running a solar company, a chiropractic clinic or a med spa? See{" "}
+            <Link href="/services/gohighlevel-for-solar" className="link font-medium text-ink-800">GoHighLevel setup for solar companies</Link>,{" "}
+            <Link href="/services/gohighlevel-for-chiropractors" className="link font-medium text-ink-800">for chiropractors</Link> or{" "}
+            <Link href="/services/gohighlevel-for-med-spas" className="link font-medium text-ink-800">for med spas</Link>.
           </p>
           <p className="mx-auto mt-2 max-w-[60ch] text-center text-small text-ink-600">
             Not sure which one you need? See how to{" "}
