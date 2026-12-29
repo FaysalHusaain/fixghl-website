@@ -9,7 +9,7 @@ import { Promises } from "@/components/ui/Promises";
 import { promises } from "@/content/promises";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd, pricedService } from "@/lib/schema";
-import { plans, saasBuild, carePlan } from "@/content/pricing";
+import { plans, saasBuild, carePlan, migrationScopes } from "@/content/pricing";
 import type { QA } from "@/content/services";
 
 export const metadata: Metadata = pageMetadata({
@@ -21,6 +21,7 @@ export const metadata: Metadata = pageMetadata({
 const faqs: (QA & { id?: string })[] = [
   { q: "How much does it cost to hire a GoHighLevel expert?", a: "At FixGHL, single fixes start at $99, full account setups at $697 and migrations to GHL at $997. SaaS and white-label builds start at $1,497. Many GHL agencies charge $1,000 to $5,000 for a full build. We quote every job at a fixed price before work starts." },
   { q: "Why do the prices say \"from\"?", a: "The starting price covers a standard job. If your account needs more, such as extra pipelines, many workflows or a large contact list, we give you the full fixed price on the call before you pay anything." },
+  { q: "What does a $997 migration to GoHighLevel include?", a: "It depends on the platform you're leaving. From ClickFunnels, it covers up to 2 funnels with 10 pages, 3 products, 5,000 contacts and 5 email sequences. From Wix, up to 10 pages and 2,500 contacts. From Kajabi, one course of up to 30 lessons, 5 landing pages, 5,000 contacts and 5 email sequences. From HubSpot, up to 5,000 contacts, 2 pipelines and 5 workflows. Bigger accounts cost more, and you get the full fixed price before you pay anything." },
   { q: "What if you can't fix my issue?", a: "On a Quick Fix, you get a full refund. On setups and migrations, you pay the second half only after the work is live and you've approved it." },
   { q: "What does the 90-day guarantee cover?", a: "If anything we built breaks within 90 days of launch, we repair it free. It covers our work as delivered. New requests, and changes made after handover by you, your team or HighLevel, are quoted separately or covered by the GHL Care Plan." },
   { q: "Is the GoHighLevel subscription included?", a: "No. HighLevel bills your subscription directly, with plans from $97/month. You can start with a [30-day free trial](/try-ghl) through our link." },
@@ -118,6 +119,35 @@ export default function Page() {
               What&apos;s in the Care Plan <Icon name="arrow" className="size-4" />
             </a>
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="migration-scope" className="pb-[var(--section)]">
+        <div className="frame">
+          <h2 id="migration-scope" className="h-title">What a $997 migration covers</h2>
+          <p className="mt-4 max-w-[60ch] text-ink-700">
+            The starting price has set limits for each platform. If your account is bigger, we price the difference on the call and put it in your quote.
+          </p>
+          <ul className="mt-10 border-b border-ink-200">
+            {migrationScopes.map((m) => (
+              <li key={m.name} className="grid gap-4 border-t border-ink-200 py-6 md:grid-cols-12 md:gap-8 md:py-8">
+                <h3 className="h-sub md:col-span-3">
+                  <Link href={m.path} className="link">{m.name}</Link>
+                </h3>
+                <div className="md:col-span-5">
+                  <p className="text-small font-semibold text-ink-950">Included</p>
+                  <p className="mt-1 text-ink-700">{m.covers}</p>
+                </div>
+                <div className="md:col-span-4">
+                  <p className="text-small font-semibold text-ink-950">Quoted separately</p>
+                  <p className="mt-1 text-ink-700">{m.extra}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 max-w-[60ch] text-small text-ink-600">
+            A2P 10DLC registration for US texting is quoted separately on every migration. All four include 14 days of free changes after launch, then a 90-day build guarantee.
+          </p>
         </div>
       </section>
 

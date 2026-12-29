@@ -14,6 +14,8 @@ The scheduled guide writer takes the first unchecked topic, writes it, and check
 - [ ] Compare: GoHighLevel vs Kajabi
 - [ ] Compare: GoHighLevel vs Calendly
 - [ ] Compare: GoHighLevel vs Wix -> link /services/migrations/wix-to-ghl
+- [ ] GoHighLevel alternatives: an honest comparison of other platforms (ClickFunnels, HubSpot, Kajabi and similar) with current prices, who each one suits, and when GoHighLevel is the wrong choice. Compare software only, not GHL agencies, and don't rank FixGHL.
+- [ ] GoHighLevel mistakes to avoid when setting up an account -> link /guides/how-to-set-up-gohighlevel and /services/ghl-setup. Don't repeat the setup steps from that guide.
 
 ## Done
 - What is GoHighLevel, GoHighLevel cost, Is GoHighLevel down, Is GoHighLevel worth it, What GoHighLevel is used for, GoHighLevel snapshots, Workflow not triggering, Emails going to spam, ClickFunnels migration, Compare GHL vs ClickFunnels, How to set up GoHighLevel, Is GoHighLevel a good CRM, GoHighLevel SaaS mode explained, Cost to hire a GoHighLevel expert, GoHighLevel API key, Connect Twilio or LC Phone to GoHighLevel, Connect a custom domain to GoHighLevel, How to set up A2P 10DLC in GoHighLevel

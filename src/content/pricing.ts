@@ -51,7 +51,7 @@ export const plans: Plan[] = [
     price: "From $997",
     minPrice: 997,
     timeline: "Live in 2–3 weeks",
-    for: "Businesses moving from ClickFunnels, Wix or another platform.",
+    for: "Businesses moving from ClickFunnels, Wix, Kajabi, HubSpot or another platform.",
     includes: [
       "Funnels, pages, contacts and automations rebuilt in GHL",
       "Every old link checked against its new page before launch",
@@ -59,6 +59,34 @@ export const plans: Plan[] = [
       "14 days of free changes after launch, then a 90-day build guarantee",
     ],
     note: "50% to start, 50% once it's live and you've approved it.",
+  },
+];
+
+// What the $997 starting price covers per platform. Mirrors each migration page in services.ts; update both together.
+export const migrationScopes = [
+  {
+    name: "ClickFunnels",
+    path: "/services/migrations/clickfunnels-to-ghl",
+    covers: "Up to 2 funnels with 10 pages in total, 3 products with Stripe checkout, order bumps and upsells, 5,000 contacts, 5 email sequences, your domain and redirects.",
+    extra: "Courses, members areas and other automations.",
+  },
+  {
+    name: "Wix",
+    path: "/services/migrations/wix-to-ghl",
+    covers: "Up to 10 pages, 2,500 contacts, your forms, your booking calendar, your domain and redirects.",
+    extra: "Blog posts, a Wix store, courses and new automations.",
+  },
+  {
+    name: "Kajabi",
+    path: "/services/migrations/kajabi-to-ghl",
+    covers: "One course of up to 30 lessons, 5 landing pages, 5,000 contacts, 5 email sequences and a Stripe checkout.",
+    extra: "Quizzes that have to be rebuilt by hand, communities and moving active subscriptions.",
+  },
+  {
+    name: "HubSpot",
+    path: "/services/migrations/hubspot-to-ghl",
+    covers: "Up to 5,000 contacts, 2 pipelines and 5 standard workflows, with data checks and testing.",
+    extra: "Landing pages and funnels.",
   },
 ];
 
