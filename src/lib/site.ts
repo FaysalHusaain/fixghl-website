@@ -36,11 +36,11 @@ export const site = {
     photoSmall: "/brand/founder-128.webp", // guide and comparison bylines
     alt: "Faysal Husaain of FixGHL",
   },
-  // HighLevel Admin Certification: certificate issued to FixGHL. Remove or renew by 31 December 2027.
+  // HighLevel Admin Certification: certificate issued to FixGHL. Remove or renew by 30 December 2027.
   certification: {
     name: "HighLevel Admin Certification",
     url: "https://my-certificates.com/certificates/6b356583961d7c7a9fa46415",
-    validUntil: "2027-12-31",
+    validUntil: "2027-12-30",
   },
   legalEntity: "FixGHL",
   calendarUrl: process.env.NEXT_PUBLIC_GHL_CALENDAR_URL || "",
