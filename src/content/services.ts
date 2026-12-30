@@ -187,7 +187,7 @@ export const services: Service[] = [
     ],
     timeline: "",
     questions: [
-      { q: "Can you show me similar work?", a: "Tell us what you need and we will talk you through the closest project we have done. Two are described on our pages for [solar companies](/services/gohighlevel-for-solar) and [chiropractors](/services/gohighlevel-for-chiropractors)." },
+      { q: "Can you show me similar work?", a: "Tell us what you need and we will talk you through the closest project we have done. Three are described on our pages for [solar companies](/services/gohighlevel-for-solar), [chiropractors](/services/gohighlevel-for-chiropractors) and [med spas](/services/gohighlevel-for-med-spas)." },
       { q: "Will I own everything you build?", a: "Yes. We build inside your GoHighLevel account, and you keep all of it when the job ends." },
       { q: "What if I'm not happy with the build?", a: "On setups and migrations you pay 50% to start and the other 50% once it's live and you've approved it." },
     ],
@@ -198,6 +198,7 @@ export const services: Service[] = [
       { q: "How quickly can the work be done?", a: "Quick Fixes take 1 to 3 business days, setups go live in 7 to 14 days and migrations in 2 to 3 weeks. We confirm the start date on the call and put it in your quote." },
       { q: "Should I hire a freelancer, an agency or a studio like yours?", a: "A freelancer can be the cheapest choice for a small job you can describe exactly. A full-service agency makes sense if you also want ads and content. We fit when the job is GoHighLevel itself and you want a fixed price and cover afterwards." },
       { q: "Who will I be working with?", a: "FixGHL is run by Faysal Husaain, who has been building in GoHighLevel since 2019. You can read more on our [about page](/about)." },
+      { q: "Are you certified in GoHighLevel?", a: "Yes. FixGHL holds the HighLevel Admin Certification, issued in December 2026 and valid until December 2027. You can [verify the certificate online](https://my-certificates.com/certificates/6b356583961d7c7a9fa46415). We are an independent studio and are not part of HighLevel." },
       { q: "Can you take over an account someone else built?", a: "Yes. We go through the workflows and settings first, tell you what is worth keeping, and then fix or rebuild what isn't working." },
       { q: "Can agencies hire you for client accounts?", a: "Yes. We can build inside a client sub-account under your agency, following your naming and snapshot conventions." },
       { q: "Do I need my own GoHighLevel account?", a: "Yes. HighLevel bills you directly for it, with plans from $97/month. If you don't have one yet, we help you choose the plan on the call." },

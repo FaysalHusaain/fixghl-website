@@ -7,6 +7,7 @@ import { Faq } from "@/components/ui/Faq";
 import { testimonials } from "@/content/testimonials";
 import type { QA } from "@/content/services";
 import { pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 // Real reviews only (src/content/testimonials.ts). No star ratings, review counts or Review schema here:
 // Google does not show review stars for a business's own reviews on its own site.
@@ -18,13 +19,14 @@ export const metadata: Metadata = pageMetadata({
 
 const checks = [
   { t: "Our Zapier partner profile", b: <>Zapier lists FixGHL as a Silver-tier Solution Partner in its <a className="link" href="https://zapier.com/partnerdirectory/partner/fixghl" rel="noopener">partner directory</a>.</> },
+  { t: "Our HighLevel certificate", b: <>FixGHL holds the HighLevel Admin Certification, issued in December 2026. You can <a className="link" href={site.certification.url} rel="noopener">verify it online</a>.</> },
   { t: "Our prices", b: <>Every starting price, timeline and guarantee is on the <Link className="link" href="/pricing">pricing page</Link>. You get a fixed price in writing before you pay.</> },
   { t: "Who runs it", b: <>Faysal Husaain runs FixGHL and has been building in GoHighLevel since 2019. His photo and background are on the <Link className="link" href="/about">about page</Link>.</> },
   { t: "How we handle access", b: <>You add us as a user on your own account, so you never share a password. You can remove us whenever you like.</> },
 ];
 
 const faqs: QA[] = [
-  { q: "Is FixGHL legit?", a: "Yes. FixGHL started in 2019 as Faysal Husaain's GoHighLevel practice and took the FixGHL name in 2026. We have delivered more than 100 GHL projects, we are a Silver-tier Zapier Solution Partner, and our prices and terms are public on our [pricing page](/pricing)." },
+  { q: "Is FixGHL legit?", a: "Yes. FixGHL started in 2019 as Faysal Husaain's GoHighLevel practice and took the FixGHL name in 2026. We have delivered more than 100 GHL projects, we hold the HighLevel Admin Certification, we are a Silver-tier Zapier Solution Partner, and our prices and terms are public on our [pricing page](/pricing)." },
   { q: "Where do these reviews come from?", a: "Each quote is taken from a five-star review the client left on the freelance marketplace where they hired Faysal Husaain, who runs FixGHL. The words are theirs. We shortened some reviews to one or two sentences and use client names with permission." },
   { q: "Is FixGHL on Trustpilot or G2?", a: "Yes, on both. The profiles are new because the FixGHL name dates from 2026, so most of our client feedback so far is on this page." },
   { q: "What if I'm not happy with the work?", a: "If we can't fix a Quick Fix, you get a full refund. On setups and migrations you pay 50% to start and the rest once the work is live and you've approved it. Both include a 90-day build guarantee." },

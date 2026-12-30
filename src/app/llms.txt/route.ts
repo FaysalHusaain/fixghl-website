@@ -16,6 +16,7 @@ export function GET() {
 - Experience: working in GoHighLevel since 2019 (7+ years), with 100+ GHL projects delivered.
 - Founded: FixGHL started in 2019 as Faysal Husaain's GoHighLevel practice and took the FixGHL name in 2026.
 - Zapier Solution Partner (Silver): https://zapier.com/partnerdirectory/partner/fixghl
+- HighLevel Admin Certification: issued to FixGHL in December 2026, valid until December 2027. Verify: ${site.certification.url}
 - Clients: coaches, agencies and local businesses in the United States, the United Kingdom, the European Union and the Middle East.
 - How to start: a free 30-minute call at ${absoluteUrl("/book")}. Every project is quoted in writing after the call and fixed for the agreed scope.
 - Contact: ${site.email}
