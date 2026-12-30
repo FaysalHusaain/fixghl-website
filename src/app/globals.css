@@ -73,6 +73,8 @@
   .measure { max-width: 68ch; }
 
   .h-display { font-size: var(--text-display); font-weight: 600; line-height: 0.95; letter-spacing: -0.045em; }
+  .h-hero { font-size: clamp(2.75rem, 1.2rem + 6.2vw, 6.25rem); font-weight: 600; line-height: 0.98; letter-spacing: -0.045em; }
+  .hero-pad { padding-block: clamp(3.25rem, 13svh, 8.5rem) clamp(3.25rem, 12svh, 7.5rem); }
   .h-title { font-size: var(--text-title); font-weight: 600; line-height: 1.02; letter-spacing: -0.035em; }
   .h-sub { font-size: var(--text-lead); font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
   .t-lead { font-size: var(--text-lead); line-height: 1.45; }
