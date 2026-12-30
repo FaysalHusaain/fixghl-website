@@ -5,6 +5,7 @@ import { getGuide } from "@/content/guides";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FragmentFor } from "@/components/ui-fragments/Panels";
 import { Faq } from "@/components/ui/Faq";
+import { CertBadge } from "@/components/ui/CertBadge";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
 import { Icon } from "@/components/ui/Icon";
@@ -52,7 +53,8 @@ export function ServicePage({ s }: { s: Service }) {
               </Link>
               <Link href="/book#describe" className="btn btn-outline-light">Describe your project</Link>
             </div>
-            <p className="mt-6 text-small text-ink-600">7+ years in GHL · 100+ projects · US, UK, EU, Middle East</p>
+            {s.slug === "hire-a-gohighlevel-expert" && <CertBadge location="hire" className="mt-6" />}
+            <p className={`text-small text-ink-600 ${s.slug === "hire-a-gohighlevel-expert" ? "mt-3" : "mt-6"}`}>7+ years in GHL · 100+ projects · US, UK, EU, Middle East</p>
           </div>
           <div className="lg:col-span-5 lg:pt-20" data-reveal>
             <FragmentFor kind={s.fragment} />

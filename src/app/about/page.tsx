@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ProofStrip } from "@/components/ui/ProofStrip";
+import { CertBadge } from "@/components/ui/CertBadge";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -23,7 +24,9 @@ const principles = [
 export default function Page() {
   return (
     <>
-      <PageHeader crumbs={[{ name: "About", path: "/about" }]} title="A studio that works only on GoHighLevel" lead={site.oneLine} />
+      <PageHeader crumbs={[{ name: "About", path: "/about" }]} title="A studio that works only on GoHighLevel" lead={site.oneLine}>
+        <CertBadge location="about" className="mt-8" />
+      </PageHeader>
 
       <section id="founder" aria-labelledby="founder-title" className="scroll-mt-28 pb-[var(--section)]">
         <div className="frame">

@@ -49,6 +49,9 @@ export function Footer() {
               </a>
             </p>
             <p className="mt-4 text-small">{site.proof.years} · {site.proof.projects} · {site.proof.regions}</p>
+            <a href={site.certification.url} target="_blank" rel="noopener" data-track="certificate_click" data-track-location="footer" className="inline-flex min-h-11 items-center text-small transition-colors hover:text-ink-50">
+              HighLevel Admin Certified
+            </a>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 md:col-span-8">
             {groups.map((g) => (
