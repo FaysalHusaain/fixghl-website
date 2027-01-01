@@ -44,13 +44,13 @@ export function Footer() {
             </ScrollTopLink>
             <p className="mt-8 max-w-[30ch] text-lead leading-snug text-ink-100">{site.oneLine}</p>
             <p className="mt-6">
-              <a href={`mailto:${site.email}`} className="font-display text-[1.375rem] font-semibold tracking-[-0.02em] text-ink-50 transition-colors hover:text-gold-500">
+              <a href={`mailto:${site.email}`} data-track="email_click" data-track-location="footer" className="font-display text-[1.375rem] font-semibold tracking-[-0.02em] text-ink-50 transition-colors hover:text-gold-500">
                 {site.email}
               </a>
             </p>
             <p className="mt-4 text-small">{site.proof.years} · {site.proof.projects} · {site.proof.regions}</p>
             <a href={site.certification.url} target="_blank" rel="noopener" data-track="certificate_click" data-track-location="footer" className="inline-flex min-h-11 items-center text-small transition-colors hover:text-ink-50">
-              HighLevel Admin Certified
+              HighLevel Admin Certification
             </a>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 md:col-span-8">

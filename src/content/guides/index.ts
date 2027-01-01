@@ -361,7 +361,7 @@ export const guides: ArticleMeta[] = [
     updated: "2027-01-01",
     ctaLine: "Need calls and texts working in GoHighLevel? We'll set up the phone system with you. The first 30-minute call is free.",
     faqs: [
-      { q: "Is LC Phone the same as Twilio?", a: "LC Phone is HighLevel's built-in phone system. HighLevel says its pricing matches Twilio's rates, but numbers, billing and A2P registration are handled inside GoHighLevel instead of a separate Twilio account." },
+      { q: "Is LC Phone the same as Twilio?", a: "LC Phone is HighLevel's built-in phone system. HighLevel says its pricing matches Twilio's rates, but numbers, billing and A2P registration are handled inside GoHighLevel instead of a separate Twilio account. Twilio's US page lists $0.0093 per SMS segment, against $0.00747 in LC Phone." },
       { q: "Can I still use my own Twilio account with GoHighLevel?", a: "Yes. HighLevel says an individual sub-account can use its own Twilio account instead of LC Phone. New numbers for that sub-account are bought in the matching Twilio subaccount, not inside GoHighLevel." },
       { q: "How much does a phone number cost in GoHighLevel?", a: "On LC Phone, a US or Canadian local number costs $1.15 a month and a toll-free number $2.15 a month, as listed by HighLevel in January 2027. Calls and texts are billed per minute and per segment on top." },
       { q: "Does my A2P registration move from Twilio to LC Phone?", a: "The details can move, but the approval does not. HighLevel copies your latest approved brand and one approved campaign into the Trust Center, where you click Migrate A2P to submit them again. The standard fees apply again, and you wait for a new approval." },
@@ -494,8 +494,8 @@ export const guides: ArticleMeta[] = [
   },
   {
     slug: "gohighlevel-a2p-10dlc-fees",
-    title: "GoHighLevel A2P 10DLC fees in 2026: every registration, vetting and carrier cost",
-    metaTitle: "GoHighLevel A2P 10DLC Fees in 2026: Every Cost Listed",
+    title: "GoHighLevel A2P 10DLC fees in 2027: every registration, vetting and carrier cost",
+    metaTitle: "GoHighLevel A2P 10DLC Fees in 2027: Every Cost Listed",
     description:
       "Every GoHighLevel A2P 10DLC fee: one-time registration, monthly campaign fees, vetting, carrier fees per text, the 5% markup and a worked monthly total.",
     summary: "All A2P 10DLC costs in GHL: one-time registration, monthly campaign fees, extra campaigns, carrier fees, segment pricing, the 5% markup and a monthly total.",

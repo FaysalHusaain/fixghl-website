@@ -4,7 +4,7 @@ export const comparisons: ArticleMeta[] = [
   {
     slug: "gohighlevel-vs-clickfunnels",
     title: "GoHighLevel vs ClickFunnels: which fits your business?",
-    metaTitle: "GoHighLevel vs ClickFunnels (2026): Which Fits You?",
+    metaTitle: "GoHighLevel vs ClickFunnels (2027): Which Fits You?",
     description:
       "GoHighLevel vs ClickFunnels compared on price, CRM, funnels, email, calendars and agency features, with plan prices checked in January 2027.",
     summary: "A side-by-side comparison of GoHighLevel and ClickFunnels on price, CRM, funnels, automation and agency features.",
