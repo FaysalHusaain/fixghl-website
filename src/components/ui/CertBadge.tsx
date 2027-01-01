@@ -14,7 +14,7 @@ export function CertBadge({ location, onDark = false, className = "" }: { locati
       rel="noopener"
       data-track="certificate_click"
       data-track-location={location}
-      aria-label="HighLevel Admin Certified. Opens the certificate in a new tab."
+      aria-label="HighLevel Admin Certification. Opens the certificate in a new tab."
       className={`group inline-flex h-11 w-fit items-center gap-2 text-left md:gap-2.5 ${onDark ? "text-ink-50" : "text-ink-950"} ${className}`}
     >
       <svg viewBox="0 0 82.36 40" className="w-[1.625rem] shrink-0 md:w-[1.875rem]" fill="none" stroke="currentColor" aria-hidden="true">
@@ -28,7 +28,7 @@ export function CertBadge({ location, onDark = false, className = "" }: { locati
       <span className="leading-[1.2]">
         <span className={`block text-[0.75rem] md:text-[0.8125rem] ${onDark ? "text-ink-400" : "text-ink-600"}`}>HighLevel</span>
         <span className="block text-[0.875rem] font-semibold tracking-[-0.01em] underline-offset-4 group-hover:underline md:text-[0.9375rem]">
-          Admin Certified
+          Admin Certification
         </span>
       </span>
     </a>

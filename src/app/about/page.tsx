@@ -81,7 +81,7 @@ export default function Page() {
             </p>
             <h2>How do I contact FixGHL?</h2>
             <p>
-              Book a <Link href="/book">free 30-minute call</Link>, or email <a href="mailto:hello@fixghl.com">hello@fixghl.com</a>.
+              Book a <Link href="/book">free 30-minute call</Link>, or email <a href="mailto:hello@fixghl.com" data-track="email_click" data-track-location="about">hello@fixghl.com</a>.
             </p>
           </div>
           <div className="lg:col-span-5">

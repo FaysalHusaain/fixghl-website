@@ -27,7 +27,7 @@ export default function Page() {
             </div>
             <div className="rounded-2xl bg-ink-900 p-6 md:p-8">
               <h2 className="h-sub">If you sent details</h2>
-              <p className="mt-3 text-ink-300">We read every message and reply by email. If it is urgent, write to <a href="mailto:hello@fixghl.com" className="link text-ink-50">hello@fixghl.com</a>.</p>
+              <p className="mt-3 text-ink-300">We read every message and reply by email. If it is urgent, write to <a href="mailto:hello@fixghl.com" data-track="email_click" data-track-location="book_thanks" className="link text-ink-50">hello@fixghl.com</a>.</p>
             </div>
           </div>
         </div>

@@ -40,7 +40,7 @@ export default function Page() {
             ))}
           </ul>
           <p className="mt-10 text-ink-300">
-            Prefer email? Write to <a href="mailto:hello@fixghl.com" className="link font-medium text-ink-50">hello@fixghl.com</a>
+            Prefer email? Write to <a href="mailto:hello@fixghl.com" data-track="email_click" data-track-location="book" className="link font-medium text-ink-50">hello@fixghl.com</a>
           </p>
           <p className="mt-4 text-small text-ink-400">7+ years in GHL · 100+ projects · US, UK, EU, Middle East</p>
         </div>
