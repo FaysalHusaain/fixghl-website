@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CertBadge } from "@/components/ui/CertBadge";
+import { Credentials } from "@/components/ui/Credentials";
 import { Icon } from "@/components/ui/Icon";
 
 // One message, one action. Everything else about us has its own section further down.
@@ -22,7 +22,7 @@ export function Hero() {
             Describe your project <Icon name="chevron" className="size-4" />
           </Link>
         </div>
-        <CertBadge location="hero" onDark className="mt-8 max-md:mx-auto max-md:flex md:mt-12" />
+        <Credentials location="hero" className="mt-8 max-md:justify-center md:mt-12" />
       </div>
     </section>
   );
