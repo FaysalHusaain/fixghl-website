@@ -4,7 +4,6 @@
 
 The scheduled guide writer takes the first unchecked topic, writes it, and checks it off in the same pull request. Add new topics to the end. Volumes are Semrush US monthly searches (Oct 30, 2026), summed across spellings.
 
-- [ ] ClickFunnels to GoHighLevel migration: step-by-step and what breaks -> a guide already exists at /guides/migrate-clickfunnels-to-gohighlevel: expand and update that page (same slug, new `updated` date), don't publish a second URL. Link /services/migrations/clickfunnels-to-ghl.
 - [ ] Kajabi to GoHighLevel migration: what moves and what doesn't -> use slug `migrate-kajabi-to-gohighlevel`, link /services/migrations/kajabi-to-ghl.
 - [ ] Custom fields vs custom values in GoHighLevel
 - [ ] Trigger links in GoHighLevel: what they are and how to use them (~40)
@@ -29,3 +28,4 @@ The scheduled guide writer takes the first unchecked topic, writes it, and check
 - GoHighLevel workflow triggers not firing: expanded and updated /guides/ghl-workflow-not-triggering (2026-12-21)
 - GoHighLevel emails going to spam: expanded and updated /guides/ghl-emails-going-to-spam (2026-12-24)
 - Where to get GoHighLevel help: support, freelancers, partners or a studio (/guides/where-to-get-gohighlevel-help)
+- ClickFunnels to GoHighLevel migration: expanded and updated /guides/migrate-clickfunnels-to-gohighlevel (2026-12-31)

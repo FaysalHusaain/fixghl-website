@@ -1,66 +1,119 @@
-<p className="answer">You can migrate from ClickFunnels to GoHighLevel without losing data if you work in a set order: list everything you have, create custom fields in GHL first, import contacts with every column mapped, import or rebuild pages, rebuild checkout and email sequences, test it all, and only then move your domain. Keep ClickFunnels running until GHL is proven.</p>
+<p className="answer">To migrate from ClickFunnels to GoHighLevel, list everything you have, create custom fields in GHL, import contacts by CSV, import pages with GHL's ClickFunnels importer, then rebuild products, checkout, upsells, courses and email sequences. Test every path, move the domain with 301 redirects, and keep ClickFunnels running until GHL has handled real sales.</p>
 
-This guide gives the order of work we use for ClickFunnels migrations and the checks that catch lost data before it matters.
+GHL's importer brings pages across. Products, upsell paths, automations, course members and active subscriptions each need their own plan. This guide covers the order of work we use, what each step involves in HighLevel, and the things that break most often. Platform facts come from the HighLevel and ClickFunnels help centers, checked on 31 December 2026. Sources are at the end.
 
-## What moves, and what has to be rebuilt?
+## What moves from ClickFunnels to GoHighLevel, and what has to be rebuilt?
 
-Contacts move by CSV export and import. Some funnel pages can be imported by URL. Products, checkout, upsells, email sequences and automations do not transfer and have to be rebuilt in GHL.
+Contacts and products move by CSV. Funnel pages can be imported by URL, one page at a time. Order forms, bumps, upsells, email sequences, automations and membership areas don't transfer, so you rebuild them in GHL. Existing customer subscriptions don't move either, and need a decision before you cancel ClickFunnels.
 
-| ClickFunnels asset | How it gets into GHL |
-| --- | --- |
-| Contacts and tags | CSV export, then import with columns mapped to GHL fields |
-| Funnel pages | GHL's ClickFunnels importer, page by page, or rebuilt |
-| Products, order forms, bumps, upsells | Rebuilt in GHL and connected to your Stripe account |
-| Email sequences and automations | Rebuilt as GHL workflows |
-| Membership areas and courses | Rebuilt in GHL memberships, with member access re-created |
-| Domain | Pointed to GHL at cut-over, with redirects for changed URLs |
+| ClickFunnels asset | How it gets into GHL | What to watch |
+| --- | --- | --- |
+| Contacts and tags | Export as CSV from Customers > Contacts, then import into GHL | Custom fields must exist in GHL before you import |
+| Funnel pages | GHL's ClickFunnels importer, using each page's live link | One page at a time. Check buttons, forms and mobile layout |
+| Products | CSV export from ClickFunnels 2.0, then **Import as CSV** in GHL Payments > Products | Keep the sample file's headers exactly as they are |
+| Recurring prices in Stripe | **Import From Stripe** in GHL Payments > Products | Recurring prices only. One-time products are created in GHL |
+| Order forms, bumps, upsells, downsells | Rebuilt in GHL funnels and connected to Stripe, NMI or Authorize.net | Test the decline path as well as the buy path |
+| Email sequences, broadcasts, automations | Rebuilt as GHL workflows and email campaigns | Same timing and conditions, then test with a contact |
+| Courses and membership areas | Rebuilt in GHL Memberships, with member access set up again | The importer doesn't bring membership areas |
+| Active subscriptions | Don't transfer | Decide what happens to them before you cancel |
+| Domain | Connected to GHL at cut-over, with 301 redirects | Move it last |
 
-## How do you migrate, step by step?
+## Can GoHighLevel import ClickFunnels funnels?
 
-### Take an inventory
+Yes, page by page. HighLevel's importer works with ClickFunnels 1.0 and 2.0 funnels, including opt-in, sales and thank-you pages. You paste each page's publishable (live) link when you add a funnel step. The share link doesn't work, and membership areas don't import, so those are rebuilt in GHL Memberships.
 
-List every funnel, page, product, email sequence, automation, membership and integration in ClickFunnels, and mark each one as move, rebuild or retire. Most accounts have funnels nobody uses; retiring them now saves rebuilding them later.
+1. In GHL, go to **Funnels** and create a new funnel.
+2. Click **Add New Step** and enter the page name and path.
+3. Paste the page's live ClickFunnels URL, tick the confirmation box and create the step.
+4. Repeat for every page in the funnel.
+5. Open each imported page on a phone and fix spacing, fonts, forms and buttons.
+6. Check every button and link. Anything that still points to a ClickFunnels URL or checkout has to be changed.
 
-### Create custom fields and tags in GHL first
+If a page comes through badly, rebuilding it in GHL is usually faster than patching it.
 
-GHL ignores CSV columns that do not map to an existing field. Before importing, create a custom field in GHL for every piece of contact data you want to keep, and decide how ClickFunnels tags will map to GHL tags.
+## How do you migrate from ClickFunnels to GoHighLevel, step by step?
 
-### Export and import contacts
+Work in this order: take an inventory, set up custom fields, import contacts, bring pages across, rebuild products and checkout, rebuild sequences and courses, then test and switch the domain. The order matters because GHL only maps contact data to fields that already exist, and moving the domain early takes live funnels down while you fix things.
 
-Export contacts from ClickFunnels as a CSV, then clean the file: remove duplicates, standardize phone numbers to international format, and drop addresses that have bounced. Import into GHL, map every column, and add a tag such as `migrated-clickfunnels` to the whole batch so you can find and check it later.
+### 1. Take an inventory
 
-Respect consent. Contacts who unsubscribed in ClickFunnels must stay unsubscribed in GHL.
+List every funnel, page, product, order bump, upsell, email sequence, broadcast, automation, course and integration in ClickFunnels. Note each page's URL, tracking codes, forms, payment gateway and any custom CSS, since HighLevel's own migration guide says to document these first. Mark each item as move, rebuild or retire. Funnels nobody uses can be retired now instead of rebuilt.
 
-### Import or rebuild funnel pages
+### 2. Create custom fields and tags in GHL
 
-Try GHL's ClickFunnels import with the live page URL, one page at a time. Check each imported page on a phone: spacing, fonts, forms and buttons often need adjusting. Rebuild pages that do not import cleanly instead of patching them.
+HighLevel's import guide says you can only map CSV columns to fields that already exist. Before importing, create a GHL custom field for every piece of contact data you want to keep, and decide how ClickFunnels tags map to GHL tags.
 
-### Rebuild products, checkout and upsells
+### 3. Export and import contacts
 
-Connect Stripe to GHL, recreate each product and price, then rebuild order forms, order bumps and one-click upsells. Run a real test purchase through every path, including the upsell decline path, and refund it.
+In ClickFunnels 2.0, go to **Customers > Contacts**, select the contacts, choose **Bulk actions > Export**, pick the fields (add your custom fields too) and download the export when it's ready. Then clean the file before it goes into GHL:
 
-### Rebuild email sequences as workflows
+- Remove duplicate rows. GHL matches existing records by Contact ID, then email, then phone.
+- Put phone numbers in international format with the country code, such as +14155550123. Parentheses and dashes cause error 1013.
+- Make sure every row has a name, email or phone.
+- Keep the file small. HighLevel's import guide says under 30 MB, and its troubleshooting page says 20 MB or 10,000 rows. Split larger lists.
+- Mark contacts who unsubscribed in ClickFunnels. A DND column in the CSV sets those contacts to Do Not Disturb on all channels.
 
-Rewrite each ClickFunnels sequence as a GHL workflow with the same timing and conditions. This is a good moment to fix sequences that never worked well, but change one thing at a time so you can compare results.
+Import in GHL, map every column, and tag the whole batch, for example `migrated-clickfunnels`, so you can find and check it later.
 
-### Test everything before cut-over
+### 4. Import or rebuild funnel pages
 
-Submit every form, book every calendar, buy through every checkout, and follow a test contact through each workflow. Compare contact counts and spot-check records against the ClickFunnels export.
+Use the importer as described above, one page at a time. Rebuild anything that doesn't import cleanly. Our guide to [building a website on GoHighLevel](/guides/how-to-build-a-website-on-gohighlevel) covers the builder if you're starting pages from scratch.
 
-### Switch the domain and set redirects
+### 5. Rebuild products, checkout and upsells
 
-Point your domain to GHL in a quiet period, then set 301 redirects for any page whose URL changed so links and search rankings carry over. Keep ClickFunnels active until a full cycle of real leads and sales has run through GHL without problems.
+Connect Stripe under **Payments > Integrations** (NMI and Authorize.net are also supported). Bring products in with **Import as CSV** using HighLevel's sample file, or with **Import From Stripe** for recurring prices. Create one-time products directly in GHL. Then rebuild order forms, order bumps, upsells and downsells, add the products to each order form step, and run a real test purchase through every path. Refund the test orders afterwards.
+
+### 6. Rebuild email sequences, automations and courses
+
+Rebuild each ClickFunnels sequence as a GHL [workflow](/glossary/workflow) with the same timing and conditions. Save your email templates before you start, because they have to be recreated in GHL's template builder. Rebuild courses in GHL Memberships with the same modules, lessons and files, then check that members can log in and that completion tracking works.
+
+### 7. Test everything before cut-over
+
+Submit every form, book every calendar, buy through every checkout and follow a test contact through each workflow. Compare contact counts against the ClickFunnels export and spot-check a few records field by field. If a workflow doesn't fire, our [workflow not triggering guide](/guides/ghl-workflow-not-triggering) lists the causes in the order we check them.
+
+### 8. Switch the domain and set 301 redirects
+
+Connect your domain to GHL in a quiet period. Our guide to [connecting a custom domain to GoHighLevel](/guides/connect-domain-to-gohighlevel) has the DNS steps. Then add a 301 redirect for every page whose URL changed, under **Settings > Domains & URL Redirects > URL Redirects**. HighLevel says redirect paths shouldn't contain characters such as ?, %, &, = or #, so use clean slugs.
+
+## What breaks when you move from ClickFunnels to GoHighLevel?
+
+Most problems come from the order of work, and a few come from the tools. Data gets dropped when fields are created after the import. Unsubscribes get lost when opt-out status isn't carried over. Checkout breaks when imported pages still point to ClickFunnels. Live funnels go down when the domain moves before testing.
+
+| What breaks | Why it happens | How to prevent it |
+| --- | --- | --- |
+| Contact data missing after import | The custom field didn't exist when the CSV was imported | Create every custom field first, then import |
+| Phone numbers rejected | Numbers with parentheses, dashes or no country code (error 1013) | Convert to international format before importing |
+| Unsubscribed contacts getting emails again | Opt-out status wasn't carried into GHL | Add a DND column for those contacts in the CSV |
+| Buttons on imported pages going to ClickFunnels | Imported pages can keep links to old ClickFunnels pages and checkout | Click every button and link on every imported page |
+| Declined upsell leading to a dead page | Only the buy path was tested | Test buy, decline and downsell paths with real payments |
+| Members locked out of courses | Membership areas don't import | Rebuild in GHL Memberships and test a member login |
+| Subscribers still billed, or not billed at all | Existing subscriptions don't move to GHL | Plan active subscriptions before cancelling ClickFunnels |
+| Live funnels down for days | The domain was moved before testing | Test on GHL's default URL, move the domain last |
+| Emails landing in spam | No dedicated sending domain set up in GHL | Set up and warm the sending domain before the first send |
+
+For email delivery, our [emails going to spam guide](/guides/ghl-emails-going-to-spam) covers the sending domain records and warm-up limits.
+
+## What happens to active subscriptions and members?
+
+Existing subscriptions don't transfer to GHL. HighLevel says importing a Stripe price doesn't bring over existing Stripe customers or subscriptions. ClickFunnels says customer subscriptions keep charging after you cancel your account unless you cancel them first. Decide, subscription by subscription, where each one will bill from before you switch anything off.
+
+Course members need a plan too. Rebuild the course in GHL Memberships, give each current member access, and send them their new login details before the old membership area goes away.
 
 ## How long does a ClickFunnels migration take?
 
-It depends on how many funnels, products and sequences you have, and how much of it is being rebuilt rather than imported. A small account with one funnel moves much faster than a business with several products, a membership and years of sequences. The inventory step gives you a reliable estimate.
+It depends on how many funnels, products, sequences and courses you have, and how much is rebuilt rather than imported. Rebuilding automations and checkout usually takes longer than bringing pages across. A small account with one funnel moves much faster than a business with several products, a membership and years of sequences. The inventory gives you a real estimate.
 
-## What usually goes wrong?
+## When is it safe to cancel ClickFunnels?
 
-- **Custom fields created after the import**, so the data in those columns was dropped.
-- **Unsubscribed contacts re-subscribed** because opt-out status was not mapped.
-- **Upsell paths untested**, so a declined upsell leads to a dead page.
-- **The domain moved before testing**, which takes live funnels down while problems are fixed.
+Cancel once real leads and sales have run through GHL for a full cycle without problems, every subscription has a plan, and you have exports of contacts, products and email templates saved. ClickFunnels says cancelling deactivates your funnels, and the final confirmation button reads "Cancel My Account & Delete All My Content", so treat it as permanent.
+
+Before you cancel, check:
+
+1. Contacts, products and email templates are exported and saved.
+2. Every page and funnel you're keeping is live on GHL.
+3. Every redirect works from the old URLs.
+4. Active subscriptions are cancelled, moved or confirmed to keep billing where they are.
+5. Members can log in to the GHL course.
 
 ## What we see in real accounts
 
@@ -68,4 +121,26 @@ We moved a money coach from ClickFunnels to GoHighLevel. Her main website and si
 
 What broke was a form. The same form had been used by mistake in two funnels, so the automations behind them overlapped. The whole migration took about 10 to 12 days, and afterwards she had all her tools in one place.
 
-If you would rather not run the move yourself, our [ClickFunnels to GHL migration service](/services/migrations/clickfunnels-to-ghl) follows this plan with the testing done for you, and our [GoHighLevel migration service](/services/migrations) covers moves from Wix, Kajabi and HubSpot too. Still deciding between the two platforms? Read [GoHighLevel vs ClickFunnels](/compare/gohighlevel-vs-clickfunnels).
+When a client has active subscriptions or paying course members, we leave existing subscriptions billing where they are at first. New buyers go through GHL from day one. Existing members are imported, tagged by plan and given course access in GHL before anything is switched off. We then connect failed payments and cancellations on the old billing to GHL, so access stays correct.
+
+If the client wants everyone on one system, we move subscribers in small batches: set the new start date to their next renewal, confirm it's active, then cancel the old one. The main risks are double charges and members losing access, so we test with one or two accounts first.
+
+Still deciding between the two platforms? Read [GoHighLevel vs ClickFunnels](/compare/gohighlevel-vs-clickfunnels).
+
+## Rather have it set up for you?
+
+Our [ClickFunnels to GHL migration service](/services/migrations/clickfunnels-to-ghl) follows this plan with the testing done for you, and ClickFunnels stays live until GHL is proven. Moving from Wix, Kajabi or HubSpot instead? See our [GoHighLevel migration service](/services/migrations). The first 30-minute call is free.
+
+## Sources
+
+All checked on 31 December 2026.
+
+- [ClickFunnels to HighLevel Migration Guide](https://help.gohighlevel.com/support/solutions/articles/155000003389-clickfunnels-to-highlevel-migration-guide-), HighLevel help center, last modified 17 August 2026: what to document, product CSV export and import, payment gateways, courses, contacts.
+- [How to import a Funnel From ClickFunnels?](https://help.gohighlevel.com/support/solutions/articles/48000980322-how-to-import-a-funnel-from-clickfunnels-), HighLevel help center, last modified 21 April 2025: ClickFunnels 1.0 and 2.0 support, publishable link, membership areas not imported.
+- [Importing Contacts using a CSV file](https://help.gohighlevel.com/support/solutions/articles/155000004432-importing-contacts), HighLevel help center, last modified 18 March 2026: custom fields must exist first, required fields, matching order, 30 MB limit.
+- [Troubleshooting Bulk Imports Via CSV](https://help.gohighlevel.com/support/solutions/articles/48001223155), HighLevel help center, last modified 30 November 2026: error codes, phone format, DND column, 20 MB or 10,000 rows.
+- [How to Bulk Import Products into HighLevel](https://help.gohighlevel.com/support/solutions/articles/155000003715-how-to-bulk-import-products-into-highlevel), HighLevel help center, last modified 5 March 2026: Import as CSV steps and file rules.
+- [Import Products / Price From Stripe](https://help.gohighlevel.com/en/support/solutions/articles/48001202184), HighLevel help center, last modified 13 November 2026: recurring prices only, existing customers and subscriptions not transferred.
+- [How to Setup 301 URL Redirects](https://help.gohighlevel.com/support/solutions/articles/48001202713-how-to-setup-301-url-redirects), HighLevel help center, last modified 11 September 2026: menu path, path and domain redirects, character rules.
+- [Contacts: How to Export Contacts](https://support.myclickfunnels.com/support/solutions/articles/150000156760-contacts-how-to-export-contacts), ClickFunnels help center, last updated 30 September 2026: export steps and fields.
+- [Billing: Cancel a ClickFunnels Account](https://support.myclickfunnels.com/billing-cancel-a-clickfunnels-account), ClickFunnels help center, last updated 12 October 2026: customer subscriptions keep charging, funnels deactivated, content deleted.
