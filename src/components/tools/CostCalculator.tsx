@@ -400,7 +400,7 @@ export function CostCalculator() {
       `First year: ${usd(r.yearly)}`,
       "",
       ...r.groups.filter((g) => g.lines.length).flatMap((g) => [`${g.name}: ${usd(g.total)}`, ...g.lines.map((l) => `  ${l.label} (${l.detail}): ${usd(l.amount)}`), ""]),
-      "HighLevel's published US prices, checked 25 November 2026. Taxes not included.",
+      "HighLevel's published US prices, checked 1 January 2027. Taxes not included.",
       window.location.href,
     ].filter((l, idx, arr) => !(l === "" && arr[idx - 1] === ""));
     try { await navigator.clipboard.writeText(lines.join("\n")); flash("breakdown"); track("calculator_copy", { tool: "ghl_cost" }); } catch { flash("fail"); }
@@ -533,7 +533,7 @@ export function CostCalculator() {
               <div className="flex flex-col gap-6">
                 <Cards
                   legend="AI agents"
-                  hint={<>Conversation AI <Info term="convAi" /> replies to messages and Voice AI <Info term="voiceAi" /> answers calls. Writing help is free on every plan. Unlimited is subject to fair use <Info term="fairUse" /></>}
+                  hint={<>Conversation AI <Info term="convAi" /> replies to messages and Voice AI <Info term="voiceAi" /> answers calls. Content AI writing help is free for agency users and billed per use for sub-account users without an AI plan. Unlimited is subject to fair use <Info term="fairUse" /></>}
                   value={i.aiPlan}
                   onChange={(v) => update({ aiPlan: v })}
                   cols={i.plan === "founder" ? 4 : 3}
@@ -723,7 +723,7 @@ export function CostCalculator() {
             <span className="sr-only" role="status">{copied === "link" ? "Link copied" : copied === "breakdown" ? "Breakdown copied" : copied === "fail" ? "Copy failed" : ""}</span>
 
             <p className="mt-3 text-small leading-relaxed text-ink-400">
-              HighLevel&apos;s published US and Canada prices, checked 25 November 2026. Taxes not included.
+              HighLevel&apos;s published US and Canada prices, checked 1 January 2027. Taxes not included.
             </p>
           </div>
         </aside>

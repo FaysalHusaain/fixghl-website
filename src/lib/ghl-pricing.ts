@@ -1,9 +1,9 @@
 // HighLevel's published prices, used by the cost calculator and its tables. US and Canada rates, USD.
-// Checked 25 November 2026 against: gohighlevel.com/pricing, the HighLevel Pricing Guide (modified 29 Oct 2026),
-// the LC Phone Pricing & Billing Guide (12 Oct 2026), A2P 10DLC Messaging Fees (10 Nov 2026) and AI Product Pricing (23 Nov 2026).
+// Checked 1 January 2027 against: founder.gohighlevel.com (live plan page), the HighLevel Pricing Guide (modified 9 Dec 2026),
+// the LC Phone Pricing & Billing Guide (30 Dec 2026), A2P 10DLC Messaging Fees (10 Nov 2026) and AI Product Pricing (29 Dec 2026).
 // When HighLevel changes a price, change it here and update PRICES_CHECKED.
 
-export const PRICES_CHECKED = "2026-11-25";
+export const PRICES_CHECKED = "2027-01-01";
 
 export type PlanId = "starter" | "unlimited" | "founder";
 export const plans: Record<PlanId, { name: string; price: number; subAccounts: number | null; note: string }> = {
