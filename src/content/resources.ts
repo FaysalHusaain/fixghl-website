@@ -11,12 +11,12 @@ export const resources: ArticleMeta[] = [
     summary:
       "Free calculator for the real monthly cost of GoHighLevel: plan, phone numbers, SMS, calls, A2P, email, AI Employee plans and add-ons, at HighLevel's published US prices.",
     published: "2026-11-25",
-    updated: "2026-11-25",
+    updated: "2027-01-01",
     faqs: [
-      { q: "How much does GoHighLevel cost per month in total?", a: "The plan is $97, $297 or $497 a month. Usage comes on top: a single business with one number, 2,000 texts, 600 call minutes and 10,000 emails a month pays about $139 a month on Starter, at HighLevel's prices checked in November 2026." },
+      { q: "How much does GoHighLevel cost per month in total?", a: "The plan is $97, $297 or $497 a month. Usage comes on top: a single business with one number, 2,000 texts, 600 call minutes and 10,000 emails a month pays about $139 a month on Starter, at HighLevel's prices checked in January 2027." },
       { q: "Does GoHighLevel charge for text messages?", a: "Yes. On LC Phone each SMS segment costs $0.00747, sent or received, plus a carrier fee of roughly half a cent. A local number costs $1.15 a month, and texting US contacts needs A2P 10DLC registration." },
       { q: "Can I pass GoHighLevel usage costs on to my clients?", a: "On the $297 Unlimited plan you can rebill phone and email costs to each client at cost. On the $497 Founder plan you can add a markup and also rebill AI usage. Starter can't rebill." },
-      { q: "Is the GoHighLevel AI Employee included in the plan?", a: "Content AI and the AI builders are free on every plan. AI agents such as Conversation AI and Voice AI are paid per use, or through an AI Employee plan at $50 or $97 a month per sub-account. A $20 plan for AI assistants is available on the Founder plan only." },
+      { q: "Is the GoHighLevel AI Employee included in the plan?", a: "The funnel, email and workflow AI builders are free on every plan. Content AI is free for agency users, while sub-account users pay per use without an AI Employee plan. AI agents such as Conversation AI and Voice AI are paid per use, or through an AI Employee plan at $50 or $97 a month per sub-account. A $20 plan for AI assistants is available on the Founder plan only." },
     ],
     related: [
       { href: "/guides/how-much-does-gohighlevel-cost", label: "How much does GoHighLevel cost?" },
@@ -36,7 +36,7 @@ export const resources: ArticleMeta[] = [
     summary:
       "Free checklist for getting A2P 10DLC approved in GoHighLevel: brand, website, opt-in form and campaign checks, with copy-ready consent, privacy, terms, STOP and HELP text.",
     published: "2026-11-22",
-    updated: "2026-11-22",
+    updated: "2027-01-01",
     faqs: [],
     related: [
       { href: "/guides/connect-twilio-lc-phone-gohighlevel", label: "How to connect Twilio or LC Phone to GoHighLevel" },

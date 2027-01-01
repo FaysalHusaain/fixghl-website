@@ -16,9 +16,9 @@ export function generateMetadata(): Metadata {
 }
 
 const brand = [
-  "Pick the right brand type. Standard if the business has an EIN or tax ID. Sole Proprietor only if it has no tax ID. An LLC or Inc can't register as Sole Proprietor.",
+  "Pick the right brand type. Standard if the business has an EIN or tax ID. Sole Proprietor only if it has no tax ID and only one employee. An LLC or Inc can't register as Sole Proprietor.",
   "Copy the legal business name and EIN exactly as they appear on the IRS CP-575 or 147C letter. One missing letter or a missing \"LLC\" is enough for a rejection.",
-  "If the EIN is less than 15 days old, wait. HighLevel says new EINs may be rejected.",
+  "If the EIN is new, wait. HighLevel says EINs issued within the last 30 to 90 days may be rejected.",
   "Use a street address, not a P.O. box.",
   "Standard brands: use an email on your own domain. Free email addresses can slow approval.",
   "Sole Proprietor brands: use a public email (Gmail, Hotmail or Yahoo) and a US or Canada mobile number that can receive a code. VoIP and LeadConnector numbers aren't accepted.",
@@ -193,7 +193,7 @@ export default function Page() {
       </div>
       <p className="text-small text-ink-600">Some fixes need a new campaign of the right type instead of a resubmission (Twilio).</p>
 
-      <h2 id="sources">Sources (checked 22 November 2026)</h2>
+      <h2 id="sources">Sources (checked 1 January 2027)</h2>
       <ul>
         {sources.map((s) => (
           <li key={s.href}>

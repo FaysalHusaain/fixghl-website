@@ -27,11 +27,12 @@ const toc = [
 ];
 
 const sources = [
-  { label: "HighLevel pricing page", href: "https://www.gohighlevel.com/pricing", note: "plans, add-ons and the 14-day trial" },
-  { label: "HighLevel Pricing Guide", href: "https://help.gohighlevel.com/support/solutions/articles/155000001156-highlevel-pricing-guide", note: "help center, modified 29 October 2026: wallet, email, rebilling and add-on prices" },
-  { label: "LC Phone Pricing & Billing Guide", href: "https://help.gohighlevel.com/support/solutions/articles/48001223556", note: "help center, modified 12 October 2026: numbers, SMS, MMS, calls and carrier fees" },
+  { label: "HighLevel plan page", href: "https://founder.gohighlevel.com/", note: "plans and the 14-day trial" },
+  { label: "HighLevel pricing page", href: "https://www.gohighlevel.com/pricing", note: "usage fees during the trial, last checked 25 November 2026" },
+  { label: "HighLevel Pricing Guide", href: "https://help.gohighlevel.com/support/solutions/articles/155000001156-highlevel-pricing-guide", note: "help center, modified 9 December 2026: wallet, email, rebilling and add-on prices" },
+  { label: "LC Phone Pricing & Billing Guide", href: "https://help.gohighlevel.com/support/solutions/articles/48001223556", note: "help center, modified 30 December 2026: numbers, SMS, MMS, calls and carrier fees" },
   { label: "A2P 10DLC Messaging Fees", href: "https://help.gohighlevel.com/support/solutions/articles/155000005200-a2p-10dlc-messaging-fees-registration-monthly-and-carrier-costs", note: "help center, modified 10 November 2026: registration and campaign fees" },
-  { label: "HighLevel AI Products Pricing", href: "https://help.gohighlevel.com/support/solutions/articles/155000006652-ai-product-pricing", note: "help center, modified 23 November 2026: AI Employee plans and Voice AI rates" },
+  { label: "HighLevel AI Products Pricing", href: "https://help.gohighlevel.com/support/solutions/articles/155000006652-ai-product-pricing", note: "help center, modified 29 December 2026: AI Employee plans and Voice AI rates" },
 ];
 
 export default function Page() {
@@ -125,7 +126,7 @@ export default function Page() {
 
         <h2 id="rates">Which prices does the calculator use?</h2>
         <p>
-          Every rate comes from HighLevel&apos;s own pricing page and help center, checked on 25 November 2026. Usage rates are for the US and Canada
+          Every rate comes from HighLevel&apos;s own plan page and help center, checked on 1 January 2027. Usage rates are for the US and Canada
           in US dollars. The only figure that is ours is the carrier fee, an average of the per-carrier fees HighLevel lists, and you can switch it
           off.
         </p>
@@ -191,7 +192,7 @@ export default function Page() {
           one month while the agency owner was still left paying their usage bill.
         </p>
 
-        <h2 id="sources">Sources (checked 25 November 2026)</h2>
+        <h2 id="sources">Sources (checked 1 January 2027)</h2>
         <ul>
           {sources.map((s) => (
             <li key={s.href}>
