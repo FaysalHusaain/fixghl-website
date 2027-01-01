@@ -538,7 +538,7 @@ export const guides: ArticleMeta[] = [
       { href: "/services/ghl-fixes", label: "GHL fixes and troubleshooting" },
       { href: "/resources/a2p-10dlc-checklist", label: "A2P 10DLC checklist and templates" },
       { href: "/guides/how-to-set-up-a2p-10dlc-gohighlevel", label: "How to set up A2P 10DLC in GoHighLevel" },
-      { href: "/guides/gohighlevel-a2p-10dlc-fees", label: "GoHighLevel A2P 10DLC fees in 2026" },
+      { href: "/guides/gohighlevel-a2p-10dlc-fees", label: "GoHighLevel A2P 10DLC fees in 2027" },
       { href: "/guides/connect-twilio-lc-phone-gohighlevel", label: "How to connect Twilio or LC Phone to GoHighLevel" },
     ],
   },
