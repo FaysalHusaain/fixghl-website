@@ -170,11 +170,16 @@
 .ghl-panels { position: relative; overflow: clip; isolation: isolate; }
 .ghl-panel[data-active="false"] { position: absolute; inset: 0 0 auto 0; opacity: 0; pointer-events: none; z-index: -1; }
 [data-ghl] { position: relative; container-type: inline-size; display: grid; }
-[data-ghl] > .ghl-stage, [data-ghl] > .ghl-skeleton { grid-area: 1 / 1; min-width: 0; }
+[data-ghl] > .ghl-stage, [data-ghl] > .ghl-skeleton, [data-ghl] > .ghl-help { grid-area: 1 / 1; min-width: 0; }
 .ghl-stage { transition: opacity 360ms ease; }
 [data-ghl]:not([data-ready="true"]) > .ghl-stage { position: absolute; inset: 0 0 auto 0; opacity: 0; pointer-events: none; }
+/* form_embed.js parks each iframe at left:-9999px with opacity 0 until its resizer reports. The stage already hides a
+   loading widget, so those inline styles are overruled: if that report is late or lost, a ready widget is still seen. */
+.ghl-stage > iframe { position: relative !important; left: 0 !important; opacity: 1 !important; visibility: visible !important; }
+[data-ghl][data-ready="true"] > .ghl-stage > iframe { pointer-events: auto !important; } /* an inactive tab is inert */
+.ghl-help { position: relative; z-index: 1; }
 .ghl-skeleton { transition: opacity 360ms ease; } /* opacity only, so the fade stays on the compositor */
-[data-ghl][data-ready="true"] > .ghl-skeleton { opacity: 0; pointer-events: none; }
+[data-ghl]:is([data-ready="true"], [data-help="true"]) > .ghl-skeleton { opacity: 0; pointer-events: none; }
 .ghl-skeleton--calendar { min-height: 505px; } /* live GHL calendar: 505px wide, 455px under 450px; months with 6 weeks grow 54px */
 /* Safety net: the calendar iframe is never shorter than the widget itself, even if GHL's resizer does not report.
    It still grows when GHL reports more (time slots, the details step). */
@@ -195,7 +200,7 @@
   transform: translateX(-100%); will-change: transform;
   animation: ghl-sweep 1.4s ease-in-out infinite;
 }
-[data-ghl][data-ready="true"] > .ghl-skeleton > *::after { animation: none; }
+[data-ghl]:is([data-ready="true"], [data-help="true"]) > .ghl-skeleton > *::after { animation: none; }
 @keyframes ghl-sweep { to { transform: translateX(100%); } }
 @media (prefers-reduced-motion: reduce) { .ghl-skeleton > *::after { animation: none; display: none; } .ghl-skeleton, .ghl-stage { transition: none; } }
 

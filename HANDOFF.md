@@ -303,6 +303,12 @@ Added the Crunchbase URL to the Organization `sameAs`.
 - Kerry Moore's photo was replaced on 8 Nov: face-detected crop (YuNet), 320px for retina, brightness +4% and contrast +6%. Settings are in the script.
 - To add one: put `<first>-<last>.jpg` in `public/testimonials/`, add its crop to `scripts/testimonial-photos.py`, run it, and set `photo` on the entry.
 
+### Empty booking box fix (2 Jan 2027)
+- The skeleton now stays until GHL's own app says it has drawn: the calendar posts `highlevel.setHeight`, the form posts `iframeLoaded`. A height from the resizer alone is not proof: with GHL's CDN blocked, the blank calendar page still reports 700px.
+- Nothing drawn after 10s (15s if the page arrived but is still downloading): the iframe is replaced once, then a message shows with "Try again", a direct GHL link and the email. A late widget replaces the message.
+- `form_embed.js` parks each iframe at `left:-9999px; opacity:0` until its resizer reports. `globals.css` overrules that, because on a slow connection the old timeout showed the box with the iframe still parked.
+- To test: block `link.codenovahq.com` or `stcdn.leadconnectorhq.com`, and try a slow connection.
+
 ### Other sessions' work, for awareness
 - Booking (2 Nov):
   - The inactive booking tab stays laid out (out of flow, inert) instead of `display:none`.
