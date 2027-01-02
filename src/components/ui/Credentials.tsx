@@ -11,7 +11,7 @@ export function Credentials({ location, className = "" }: { location: string; cl
   return (
     <ul className={`flex items-center text-left ${className}`}>
       {items.map((c, i) => (
-        <li key={c.company} className={i ? "ml-5 border-l border-ink-700 pl-5 md:ml-8 md:pl-8" : ""}>
+        <li key={c.company} className={i ? "ml-5 border-l border-ink-700 pl-5 max-[359px]:ml-3.5 max-[359px]:pl-3.5 md:ml-8 md:pl-8" : ""}>
           <a
             href={c.href}
             target="_blank"

@@ -119,7 +119,7 @@ Our affiliate link lands on HighLevel's bootcamp page, which offers a **30-day f
 ### Booking speed
 - Preconnect to `link.codenovahq.com`. **Now exactly one preconnect**, at the owner's request.
 - `/book`: the calendar is injected as soon as the page hydrates. It is not in the server HTML, because that delayed first paint on mobile.
-- Homepage: the calendar loads when the booking module is within 1200px of the viewport, or 2s after load when idle.
+- Homepage: the calendar loads when the booking module is within 3000px of the viewport, or 2s after load when idle.
 - Form: loads on pointerenter, focus or touchstart of the "Send details" tab. `form_embed.js` loads once.
 - **Time until the calendar is usable:** about 10s before, about 4.3–5s after. GHL's widget itself needs about 4–5s and loads around 100 files.
 - **Form after opening the tab:** about 2.8s before, about 1.8s on desktop and about 2.3s on mobile after.
@@ -308,6 +308,13 @@ Added the Crunchbase URL to the Organization `sameAs`.
 - Nothing drawn after 10s (15s if the page arrived but is still downloading): the iframe is replaced once, then a message shows with "Try again", a direct GHL link and the email. A late widget replaces the message.
 - `form_embed.js` parks each iframe at `left:-9999px; opacity:0` until its resizer reports. `globals.css` overrules that, because on a slow connection the old timeout showed the box with the iframe still parked.
 - To test: block `link.codenovahq.com` or `stcdn.leadconnectorhq.com`, and try a slow connection.
+
+### Faster calendar (2 Jan 2027)
+- `/book`: the calendar iframe is in the server HTML, so it downloads alongside our JavaScript. `GhlEarly` keeps any message GHL sends before BookingModule is running.
+- Homepage: the calendar starts 3000px before the booking section instead of 1200px.
+- Tested and not worth it: a full `preconnect` to `stcdn` and `backend.leadconnectorhq.com` (browsers don't share those connections with an embedded site), and holding back GA4 (no effect on the calendar).
+- The rest is GHL's: about 1 MB of script in 90+ files, then a request for free slots.
+- **Measuring from the sandbox:** its proxy forces HTTP/1.1 in Chromium and makes GHL look about twice as slow. Record the responses and replay them over HTTP/2.
 
 ### Other sessions' work, for awareness
 - Booking (2 Nov):
