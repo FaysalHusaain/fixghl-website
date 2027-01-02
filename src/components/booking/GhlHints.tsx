@@ -13,3 +13,15 @@ export function GhlHints() {
     </>
   );
 }
+
+// For a page whose calendar iframe is in the server HTML. GHL can draw it before our JavaScript runs, and it reports that
+// only once, so keep its messages until BookingModule reads them.
+export function GhlEarly() {
+  return (
+    <script
+      dangerouslySetInnerHTML={{
+        __html: `window.__ghlEarly=[];addEventListener("message",function(e){if(e.origin==="${GHL_HOST}"&&window.__ghlEarly)window.__ghlEarly.push(e)})`,
+      }}
+    />
+  );
+}

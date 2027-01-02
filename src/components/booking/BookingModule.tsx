@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useId, useRef, useState, type ReactNode } from "react";
 import { track } from "@/lib/analytics";
 
 // Live GHL embeds. GHL's embed script (form_embed.js) talks to each widget's built-in resizer, so both iframes
@@ -17,8 +17,13 @@ const FORM_ID = "82ZHqKAiWU0WMYKDwZOr";
 // Booking and form messages arrive from these hosts.
 const GHL_ORIGIN = /(codenovahq\.com|leadconnectorhq\.com|msgsndr\.com|gohighlevel\.com|highlevel\.com)$/i;
 
+declare global {
+  interface Window {
+    __ghlEarly?: MessageEvent[];
+  }
+}
+
 type Tab = "call" | "write";
-const noop = () => () => {};
 
 const EMBED_SRC = `${GHL_HOST}/js/form_embed.js`;
 function runGhlEmbed() {
@@ -30,13 +35,13 @@ function runGhlEmbed() {
   document.body.appendChild(s);
 }
 
-// Digits only, like the ids in GHL's own embed code. The counter lives for the whole visit, so each iframe gets a new id.
+// Ids for iframes that replace one that failed. The counter lives for the whole visit, so each gets a new id.
 let mounts = 0;
 const newStamp = () => String(1793230740499 + ++mounts);
 
-// calendar="immediate": the calendar is the page's main job (/book), so its iframe is injected as soon as the page
-// hydrates. Keeping it out of the server HTML lets the page paint first instead of racing GHL's ~100 files. calendar="near": it loads
-// only when the module comes within 1200px of the viewport (homepage), so visitors who never scroll that far never download it.
+// calendar="immediate": the calendar is the page's main job (/book), so its iframe is in the server HTML and downloads
+// next to our own JavaScript instead of after it. The text above it has already painted by then. calendar="near": it loads
+// only when the module comes within 3000px of the viewport (homepage), so visitors who never scroll that far never download it.
 export function BookingModule({
   id = "book",
   headingLevel = 2,
@@ -49,9 +54,8 @@ export function BookingModule({
   const [tab, setTab] = useState<Tab>("call");
   const router = useRouter();
   const H = headingLevel === 2 ? "h2" : "h3";
-  const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const [nearOn, setNearOn] = useState(false);
-  const calendarOn = nearOn || (calendar === "immediate" && hydrated);
+  const calendarOn = nearOn || calendar === "immediate";
   const [formOn, setFormOn] = useState(false); // the form loads as the visitor reaches for "Send details"
   const loadForm = () => setFormOn(true);
   // Once the calendar has settled, load the form quietly in the background so "Send details" opens instantly.
@@ -231,15 +235,15 @@ function GhlFrame({
 }) {
   const box = useRef<HTMLDivElement>(null);
 
-  // Lazy widgets load only when their placeholder comes within 1200px of the viewport.
+  // Lazy widgets load only when their placeholder comes within 3000px of the viewport.
   useEffect(() => {
     if (!lazy || show || !onNear || !box.current) return;
-    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && onNear(), { rootMargin: "1200px 0px" });
+    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && onNear(), { rootMargin: "3000px 0px" });
     io.observe(box.current);
     return () => io.disconnect();
   }, [lazy, show, onNear]);
 
-  const [attempt, setAttempt] = useState(() => ({ stamp: newStamp(), last: false })); // last: no automatic retry after it
+  const [attempt, setAttempt] = useState({ stamp: useId(), last: false }); // last: no automatic retry after it
   const [help, setHelp] = useState(false);
   const [ready, setReady] = useState(false);
   const { stamp, last } = attempt;
@@ -291,7 +295,7 @@ function GhlFrame({
         window.clearInterval(poll);
         setHelp(false);
         setReady(true);
-      }, 100);
+      }, 50);
     };
 
     const onLoad = () => { loaded = true; };
@@ -310,6 +314,9 @@ function GhlFrame({
     };
     frame.addEventListener("load", onLoad);
     window.addEventListener("message", onMessage);
+    // Messages an iframe in the server HTML sent before this ran (see GhlEarly).
+    window.__ghlEarly?.forEach(onMessage);
+    window.__ghlEarly = undefined;
     return () => {
       window.clearTimeout(timer);
       window.clearInterval(poll);

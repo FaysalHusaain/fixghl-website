@@ -61,7 +61,7 @@ export function Header({ services, migrations }: { services: NavLink[]; migratio
           className={`frame pointer-events-none flex h-[var(--header-h)] items-center justify-between transition-[translate] duration-200 *:pointer-events-auto ${compact ? "translate-y-1" : ""}`}
         >
           <ScrollTopLink label="FixGHL home" className="inline-flex min-h-11 items-center">
-            <Logo className="w-[9.25rem] md:w-[10.25rem]" title={null} />
+            <Logo className="w-[9.25rem] max-[359px]:w-[7.25rem] md:w-[10.25rem]" title={null} />
           </ScrollTopLink>
 
           <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
@@ -114,7 +114,7 @@ export function Header({ services, migrations }: { services: NavLink[]; migratio
       >
         <div className={`frame flex shrink-0 items-center justify-between ${compact ? "h-15" : "h-[var(--header-h)]"}`}>
           <ScrollTopLink label="FixGHL home" className="inline-flex min-h-11 items-center">
-            <Logo className="w-[9.25rem] md:w-[10.25rem]" title={null} />
+            <Logo className="w-[9.25rem] max-[359px]:w-[7.25rem] md:w-[10.25rem]" title={null} />
           </ScrollTopLink>
           <div className="flex items-center gap-2">
             <Link href="/book" data-track="book_call_click" data-track-location="header_mobile" className="btn btn-gold min-h-11 px-4">
