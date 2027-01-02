@@ -9,7 +9,7 @@ import { track } from "@/lib/analytics";
 //
 // form_embed.js only registers the iframes that exist when it runs, and it tracks them by iframe id. Next keeps the
 // previous page mounted (hidden) during client navigation, so the homepage's calendar can still be in the document when
-// /book mounts its own. So every iframe gets an id unique to this mount, and the script runs again each time a GHL
+// /book mounts its own. So every iframe (a retry included) gets its own id, and the script runs again each time a GHL
 // iframe mounts (it skips iframes it already knows; the browser serves it from cache).
 const GHL_HOST = "https://link.codenovahq.com";
 const CALENDAR_ID = "EJK8Z8tRUS73r8KUbzFV";
@@ -30,7 +30,7 @@ function runGhlEmbed() {
   document.body.appendChild(s);
 }
 
-// Digits only, like the ids in GHL's own embed code. The counter lives for the whole visit, so each mount gets a new id.
+// Digits only, like the ids in GHL's own embed code. The counter lives for the whole visit, so each iframe gets a new id.
 let mounts = 0;
 const newStamp = () => String(1793230740499 + ++mounts);
 
@@ -47,7 +47,6 @@ export function BookingModule({
   calendar?: "immediate" | "near";
 }) {
   const [tab, setTab] = useState<Tab>("call");
-  const [stamp] = useState(newStamp); // unique iframe ids for this mount
   const router = useRouter();
   const H = headingLevel === 2 ? "h2" : "h3";
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
@@ -141,13 +140,12 @@ export function BookingModule({
         <H className="h-sub">Pick a time for a free 30-minute call</H>
         <p className="mt-2 max-w-[60ch] text-ink-700">After you pick a time, we ask your name, email, what you need and a line about your account.</p>
         <GhlFrame kind="calendar" className="-mx-3 mt-6 md:mx-0" show={calendarOn} lazy={calendar === "near"} onNear={() => setNearOn(true)} onSettled={preloadForm}>
-          {(onReady) => (
+          {(stamp) => (
             <iframe
               src={`${GHL_HOST}/widget/booking/${CALENDAR_ID}`}
               id={`${CALENDAR_ID}_${stamp}`}
               title="Book a free 30-minute GHL call with FixGHL"
               allow="payment"
-              onLoad={onReady}
               style={{ width: "100%", border: "none", overflow: "hidden" }}
             />
           )}
@@ -158,12 +156,11 @@ export function BookingModule({
         <H className="h-sub">Send us the details</H>
         <p className="mt-2 max-w-[60ch] text-ink-700">Tell us what is happening. We reply by email with next steps or a time to talk.</p>
         <GhlFrame kind="form" className="mt-4" show={formOn}>
-          {(onReady) => (
+          {(stamp) => (
             <iframe
               src={`${GHL_HOST}/widget/form/${FORM_ID}`}
               id={`inline-${FORM_ID}-${stamp}`}
               title="Send your project details to FixGHL"
-              onLoad={onReady}
               style={{ width: "100%", height: "100%", border: "none", borderRadius: 8 }}
               data-layout="{'id':'INLINE'}"
               data-trigger-type="alwaysShow"
@@ -187,10 +184,34 @@ export function BookingModule({
   );
 }
 
+// Timings (ms). SLOW is for a widget whose page has arrived but is still downloading: a restart would only set it back.
+const WAIT = 10_000;
+const WAIT_SLOW = 15_000;
+const WAIT_SIZE = 1_500;
+
+const HELP = {
+  calendar: {
+    title: "The calendar didn’t load",
+    body: "A slow connection or a content blocker in your browser can cause this. Try again, or open the calendar in a new tab.",
+    link: "Open the calendar",
+    href: `${GHL_HOST}/widget/booking/${CALENDAR_ID}`,
+    before: "Or email ",
+    after: " and we’ll agree a time.",
+  },
+  form: {
+    title: "The form didn’t load",
+    body: "A slow connection or a content blocker in your browser can cause this. Try again, or open the form in a new tab.",
+    link: "Open the form",
+    href: `${GHL_HOST}/widget/form/${FORM_ID}`,
+    before: "Or email your details to ",
+    after: ".",
+  },
+};
+
 // Holds a GHL iframe behind a skeleton the size of the real widget, so there is no blank gap and no jump.
-// The swap happens as soon as the widget has drawn real content (GHL reports a content height) and its height has held
-// for two checks. The iframe has a CSS minimum height matching the widget, so even if GHL's resizer never reports, the
-// fallback swap after 5s still shows the whole calendar, never a cut-off frame.
+// The skeleton stays until GHL's own app says it has drawn. A reported height alone is not proof: when GHL's code fails
+// to load, its empty page still reports 700px. If nothing is drawn in time the iframe is replaced once, then a message
+// takes the skeleton's place. The iframe keeps loading behind the message, so a late widget still replaces it.
 function GhlFrame({
   kind,
   show,
@@ -206,7 +227,7 @@ function GhlFrame({
   onNear?: () => void;
   onSettled?: () => void;
   className?: string;
-  children: (onReady: () => void) => ReactNode;
+  children: (stamp: string) => ReactNode;
 }) {
   const box = useRef<HTMLDivElement>(null);
 
@@ -217,76 +238,136 @@ function GhlFrame({
     io.observe(box.current);
     return () => io.disconnect();
   }, [lazy, show, onNear]);
-  const [drawn, setDrawn] = useState(false);
-  const [content, setContent] = useState(false); // GHL has reported a real content height for this iframe
+
+  const [attempt, setAttempt] = useState(() => ({ stamp: newStamp(), last: false })); // last: no automatic retry after it
+  const [help, setHelp] = useState(false);
   const [ready, setReady] = useState(false);
+  const { stamp, last } = attempt;
 
   // Register the new iframe with GHL's resizer.
   useEffect(() => {
     if (!show) return;
     const raf = requestAnimationFrame(runGhlEmbed);
     return () => cancelAnimationFrame(raf);
-  }, [show]);
+  }, [show, stamp]);
 
+  // Next hides a page it navigates away from and re-runs its effects when the visitor returns, so the time limit counts
+  // from the attempt's first run.
+  const started = useRef({ stamp: "", at: 0 });
   useEffect(() => {
-    if (!show || (drawn && content)) return;
-    // Backstop in case onload and GHL's message are both missed.
-    const backstop = window.setTimeout(() => setDrawn(true), 3000);
+    const frame = box.current?.querySelector("iframe");
+    if (!show || ready || !frame) return;
+    if (started.current.stamp !== stamp) started.current = { stamp, at: performance.now() };
+    const age = () => performance.now() - started.current.at;
+    let arrived = false; // the widget's page has answered
+    let loaded = false; // and has finished downloading
+    let app = false; // GHL's app is running in it
+    let drawnAt = 0;
+    let poll = 0;
+
+    const giveUp = () => {
+      if (last) return setHelp(true);
+      if (arrived && !loaded && age() < WAIT_SLOW) {
+        timer = window.setTimeout(giveUp, WAIT_SLOW - age());
+        return;
+      }
+      setAttempt({ stamp: newStamp(), last: true });
+    };
+    let timer = window.setTimeout(giveUp, Math.max(2000, WAIT - age()));
+
+    // Swap once GHL has sized the iframe and the height has held for two checks. Without a size (form_embed.js blocked)
+    // the CSS minimum height shows the widget, and it scrolls inside its own frame.
+    const settle = () => {
+      if (drawnAt) return;
+      window.clearTimeout(timer);
+      drawnAt = performance.now();
+      let height = -1;
+      let steady = 0;
+      poll = window.setInterval(() => {
+        const h = frame.getBoundingClientRect().height;
+        steady = frame.style.visibility === "visible" && h >= 400 && h === height ? steady + 1 : 0;
+        height = h;
+        if (steady < 2 && performance.now() - drawnAt < WAIT_SIZE) return;
+        window.clearInterval(poll);
+        setHelp(false);
+        setReady(true);
+      }, 100);
+    };
+
+    const onLoad = () => { loaded = true; };
     const onMessage = (e: MessageEvent) => {
-      const frame = box.current?.querySelector("iframe");
-      if (!frame || e.source !== frame.contentWindow) return;
-      if (Array.isArray(e.data) && e.data[0] === "iframeLoaded") setDrawn(true);
-      const raw = typeof e.data === "string" ? e.data : JSON.stringify(e.data ?? "");
-      // A content height from GHL: its own setHeight message, or a resizer report other than the first "init".
-      if (/highlevel\.setHeight/.test(raw) || /^\[iFrameSizer\][^:]+:\d+:\d+:(?!init)/.test(raw)) {
-        setDrawn(true);
-        setContent(true);
+      if (e.source !== frame.contentWindow) return;
+      arrived = true;
+      if (Array.isArray(e.data)) {
+        app = true;
+        // The form sends "iframeLoaded" and the calendar its content height once they have rendered.
+        if (e.data[0] === "iframeLoaded" || (e.data[0] === "highlevel.setHeight" && Number(e.data[1]?.height) >= 300)) settle();
+      } else if (app && typeof e.data === "string") {
+        // Backup, should GHL rename those: its app is running and the resizer reports a real height ("init" is its first guess).
+        const size = /^\[iFrameSizer\][^:]+:(\d+)[^:]*:[^:]+:(?!init)/.exec(e.data);
+        if (size && Number(size[1]) >= 300) settle();
       }
     };
+    frame.addEventListener("load", onLoad);
     window.addEventListener("message", onMessage);
     return () => {
-      window.clearTimeout(backstop);
+      window.clearTimeout(timer);
+      window.clearInterval(poll);
+      frame.removeEventListener("load", onLoad);
       window.removeEventListener("message", onMessage);
     };
-  }, [show, drawn, content]);
+  }, [show, ready, stamp, last]);
 
-  // Swap once there is real content and the height has held for two checks, or 5s after the frame loaded at most.
+  // While Next keeps the page hidden, GHL measures its content as 0 and shrinks the iframe to 5px, and sometimes never
+  // corrects it. Put the last real height back when the visitor returns.
+  const lastHeight = useRef("");
   useEffect(() => {
-    if (!drawn || ready) return;
-    let last = -1;
-    let steady = 0;
-    const started = Date.now();
-    const t = window.setInterval(() => {
-      const frame = box.current?.querySelector("iframe");
-      const h = frame?.getBoundingClientRect().height ?? 0;
-      const revealed = !!frame && frame.style.visibility !== "hidden"; // GHL's form_embed.js has finished its own reveal
-      steady = content && revealed && h >= 400 && h === last ? steady + 1 : 0;
-      last = h;
-      if (steady >= 2 || Date.now() - started > 5000) {
-        window.clearInterval(t);
-        // form_embed.js hides the iframe until its own resizer reports. If that report never comes, the widget would
-        // stay invisible behind a faded-out skeleton, so make sure it is visible before the swap.
-        if (frame && frame.style.visibility === "hidden") frame.style.visibility = "visible";
-        setReady(true);
-      }
-    }, 100);
-    return () => window.clearInterval(t);
-  }, [drawn, content, ready]);
+    const frame = box.current?.querySelector("iframe");
+    if (!ready || !frame) return;
+    if (lastHeight.current && parseFloat(frame.style.height) < 100) frame.style.height = lastHeight.current;
+    return () => {
+      if (parseFloat(frame.style.height) >= 300) lastHeight.current = frame.style.height;
+    };
+  }, [ready, stamp]);
 
   const fireSettled = useEffectEvent(() => onSettled?.());
   useEffect(() => {
     if (ready) fireSettled();
   }, [ready]);
 
-  const onLoad = () => setDrawn(true);
+  const tryAgain = () => {
+    setHelp(false);
+    setAttempt({ stamp: newStamp(), last: true });
+    box.current?.focus({ preventScroll: true }); // the button is about to go
+  };
 
+  const t = HELP[kind];
   return (
-    <div ref={box} className={className} data-ghl={kind} data-ready={ready}>
-      {show && <div className="ghl-stage">{children(onLoad)}</div>}
+    <div ref={box} tabIndex={-1} className={`outline-none ${className}`} data-ghl={kind} data-ready={ready} data-help={help}>
+      {show && <div key={stamp} className="ghl-stage" inert={!ready}>{children(stamp)}</div>}
       <div aria-hidden className={`ghl-skeleton ${kind === "calendar" ? "ghl-skeleton--calendar" : "ghl-skeleton--form"}`}>
         {kind === "calendar" ? <CalendarSkeleton /> : <FormSkeleton />}
       </div>
-      {!ready && <span className="sr-only" role="status">Loading the {kind === "calendar" ? "booking calendar" : "form"}</span>}
+      {help && (
+        <div className="ghl-help flex flex-col items-center justify-center rounded-[20px] border border-ink-200 bg-white px-5 py-8 text-center sm:px-8">
+          <p className="text-[1.375rem] font-semibold leading-tight tracking-[-0.02em]">{t.title}</p>
+          <p className="mt-3 max-w-[38ch] text-balance text-ink-700">{t.body}</p>
+          <div className="mt-7 flex w-full max-w-[20rem] flex-col gap-3">
+            <button type="button" onClick={tryAgain} className="btn btn-ink w-full">Try again</button>
+            <a href={t.href} target="_blank" rel="noopener" className="btn btn-outline-light w-full">
+              {t.link}<span className="sr-only"> in a new tab</span>
+            </a>
+          </div>
+          <p className="mt-7 max-w-[34ch] text-balance text-small text-ink-700">
+            {t.before}
+            <a href="mailto:hello@fixghl.com" data-track="email_click" data-track-location={`book_${kind}_help`} className="link font-medium text-ink-950">hello@fixghl.com</a>
+            {t.after}
+          </p>
+        </div>
+      )}
+      <span className="sr-only" role="status">
+        {ready ? "" : help ? `${t.title}. You can try again, open it in a new tab or email us.` : `Loading the ${kind === "calendar" ? "booking calendar" : "form"}`}
+      </span>
     </div>
   );
 }
@@ -295,7 +376,7 @@ const Bar = ({ className }: { className: string }) => <span className={`ghl-shim
 
 function CalendarSkeleton() {
   return (
-    <div className="rounded-[20px] border border-line bg-white px-5 py-6 sm:px-8">
+    <div className="rounded-[20px] border border-ink-200 bg-white px-5 py-6 sm:px-8">
       <div className="flex items-center justify-center gap-6">
         <Bar className="size-10 rounded-full" />
         <Bar className="h-5 w-32 rounded-full" />
